@@ -16,7 +16,7 @@ import { useDispatch } from "react-redux";
 import { clearOutlines, setPresentationId } from "@/store/slices/presentationGeneration";
 import { ConfigurationSelects } from "./ConfigurationSelects";
 import { PromptInput } from "./PromptInput";
-import {  LanguageType, PresentationConfig, ToneType, VerbosityType } from "../type";
+import { LanguageType, PresentationConfig, ToneType, VerbosityType } from "../type";
 import SupportingDoc from "./SupportingDoc";
 import { Button } from "@/components/ui/button";
 import { ChevronRight } from "lucide-react";
@@ -26,6 +26,10 @@ import { OverlayLoader } from "@/components/ui/overlay-loader";
 import Wrapper from "@/components/Wrapper";
 import { setPptGenUploadState } from "@/store/slices/presentationGenUpload";
 import { trackEvent, MixpanelEvent } from "@/utils/mixpanel";
+import { TemplateSelectorDialog } from "./TemplateSelectorDialog";
+import { setSelectedTemplateId } from "@/store/slices/presentationGeneration";
+import { useSelector } from "react-redux";
+import { RootState } from "@/store/store";
 
 // Types for loading state
 interface LoadingState {
@@ -204,10 +208,16 @@ const UploadPage = () => {
       />
       <div className="flex flex-col gap-4 md:items-center md:flex-row justify-between py-4">
         <p></p>
-        <ConfigurationSelects
-          config={config}
-          onConfigChange={handleConfigChange}
-        />
+        <div className="flex gap-2">
+          <TemplateSelectorDialog
+            selectedTemplateId={useSelector((state: RootState) => state.presentationGeneration.selectedTemplateId)}
+            onSelect={(id) => dispatch(setSelectedTemplateId(id))}
+          />
+          <ConfigurationSelects
+            config={config}
+            onConfigChange={handleConfigChange}
+          />
+        </div>
       </div>
 
       <div className="relative">

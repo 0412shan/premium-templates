@@ -23,6 +23,7 @@ interface PresentationGenerationState {
   presentationData: PresentationData | null;
   isSlidesRendered: boolean;
   isLayoutLoading: boolean;
+  selectedTemplateId: string | null;
 }
 
 const initialState: PresentationGenerationState = {
@@ -34,6 +35,7 @@ const initialState: PresentationGenerationState = {
   isStreaming: null,
   error: null,
   presentationData: null,
+  selectedTemplateId: null,
 };
 
 const presentationGenerationSlice = createSlice({
@@ -58,6 +60,10 @@ const presentationGenerationSlice = createSlice({
     // Slides rendereimport { useEffect } from "react"d
     setSlidesRendered: (state, action: PayloadAction<boolean>) => {
       state.isSlidesRendered = action.payload;
+    },
+    // Template ID
+    setSelectedTemplateId: (state, action: PayloadAction<string | null>) => {
+      state.selectedTemplateId = action.payload;
     },
     // Error
     setError: (state, action: PayloadAction<string>) => {
@@ -386,6 +392,7 @@ export const {
   setLayoutLoading,
   setPresentationId,
   setSlidesRendered,
+  setSelectedTemplateId,
   setError,
   clearPresentationData,
   clearOutlines,

@@ -15,15 +15,37 @@ import { useOutlineStreaming } from "../hooks/useOutlineStreaming";
 import { useOutlineManagement } from "../hooks/useOutlineManagement";
 import { usePresentationGeneration } from "../hooks/usePresentationGeneration";
 import TemplateSelection from "./TemplateSelection";
+import { useLayout } from "../../context/LayoutContext"; // Import useLayout
+import { useEffect } from "react";
 
 const OutlinePage: React.FC = () => {
-  const { presentation_id, outlines } = useSelector(
+  const { presentation_id, outlines, selectedTemplateId } = useSelector(
     (state: RootState) => state.presentationGeneration
   );
 
-  const [activeTab, setActiveTab] = useState<string>(TABS.OUTLINE);
+  const [activeTab, setActiveTab] = useState<string>(selectedTemplateId ? TABS.OUTLINE : TABS.OUTLINE);
   const [selectedTemplate, setSelectedTemplate] = useState<Template | null>(null);
-  // Custom hooks
+
+  // Sync with Redux stored template ID
+  const { getLayoutsByTemplateID, getTemplateSetting } = useLayout();
+
+  useEffect(() => {
+    if (selectedTemplateId && !selectedTemplate) {
+      const settings = getTemplateSetting(selectedTemplateId);
+      if (settings) {
+        const slides = getLayoutsByTemplateID(selectedTemplateId);
+        setSelectedTemplate({
+          id: selectedTemplateId,
+          name: settings.templateName || selectedTemplateId,
+          description: settings.description || "",
+          ordered: settings.ordered || false,
+          default: settings.default || false,
+          slides: slides
+        });
+      }
+    }
+  }, [selectedTemplateId, selectedTemplate, getLayoutsByTemplateID, getTemplateSetting]);
+
   const streamState = useOutlineStreaming(presentation_id);
   const { handleDragEnd, handleAddSlide } = useOutlineManagement(outlines);
   const { loadingState, handleSubmit } = usePresentationGeneration(
