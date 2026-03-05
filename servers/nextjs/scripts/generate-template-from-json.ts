@@ -25,9 +25,13 @@ const rootDir = path.resolve(__dirname, '..');
 interface ElementBase {
   type: string;
   field: string;
-  style?: Record<string, string>;
+  style?: Record<string, string | number>;
   bounds?: [number, number, number, number];  // [x%, y%, w%, h%]
   zIndex?: number;
+  opacity?: number;
+  borderRadius?: string;
+  border?: string;
+  shadow?: string;
 }
 
 interface HeadingElement extends ElementBase {
@@ -125,6 +129,7 @@ interface LayoutDefinition {
     elements?: LayoutElement[];  // For absolute positioning mode
     rows?: number;
     gap?: number;
+    background?: string;
   };
 
   // Styling
@@ -132,6 +137,7 @@ interface LayoutDefinition {
     fontFamily?: string;
     backgroundColor?: string;
     padding?: string;
+    accentColor?: string;
   };
 }
 
@@ -142,12 +148,12 @@ interface LayoutDefinition {
 function generateSchemaField(element: LayoutElement): string {
   switch (element.type) {
     case 'heading':
-      return `  ${element.field}: z.string().min(5).max(${(element.maxWords || 10) * 7}).default("${element.defaultValue || 'Heading Text'}").meta({
+      return `  ${element.field}: z.string().min(5).max(${(element.maxWords || 10) * 7}).default(${JSON.stringify(element.defaultValue || 'Heading Text')}).meta({
     description: "Main heading text. Max ${element.maxWords || 10} words",
   }),`;
 
     case 'text':
-      return `  ${element.field}: z.string().min(10).max(${(element.maxWords || 50) * 7}).default("${element.defaultValue || 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.'}").meta({
+      return `  ${element.field}: z.string().min(10).max(${(element.maxWords || 50) * 7}).default(${JSON.stringify(element.defaultValue || 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.')}).meta({
     description: "Descriptive text. Max ${element.maxWords || 50} words",
   }),`;
 
@@ -204,16 +210,17 @@ function generateSchemaField(element: LayoutElement): string {
 
     case 'chart':
       return `  ${element.field}: z.object({
+    title: z.string().optional().default("${(element as any).defaultValue?.title || 'Chart Title'}"),
     type: z.enum(${JSON.stringify(element.chartTypes || ['bar', 'line', 'pie'])}).default("${element.defaultType || 'bar'}"),
     data: z.array(z.object({
       label: z.string().min(1).max(20).default("A").meta({ description: "Data label" }),
-      value: z.number().min(0).max(1000).default(50).meta({ description: "Data value" }),
-    })).min(2).max(10).default([
-      { label: "A", value: 60 },
-      { label: "B", value: 45 },
-      { label: "C", value: 80 },
-      { label: "D", value: 35 },
-    ]),
+      value: z.number().min(0).max(10000).default(50).meta({ description: "Data value" }),
+    })).min(2).max(10).default(${JSON.stringify((element as any).defaultValue?.data || [
+        { label: "A", value: 60 },
+        { label: "B", value: 45 },
+        { label: "C", value: 80 },
+        { label: "D", value: 35 },
+      ])}),
   }).default({}).meta({
     description: "Chart configuration",
   }),`;
@@ -257,12 +264,12 @@ function generateElementRenderer(element: LayoutElement, indent: string = ''): s
       const Tag = `h${element.level || 1}`;
       const fontSize = element.level === 1 ? 'text-5xl' : element.level === 2 ? 'text-3xl' : 'text-xl';
       return `${i}<${Tag} className="${fontSize} font-bold mb-4" style={{ color: 'var(--text-heading-color, #111827)' }}>
-${i}  {data?.${element.field} || "${element.defaultValue || 'Heading'}"}
+${i}  {data?.${element.field} || ${JSON.stringify(element.defaultValue || 'Heading')}}
 ${i}</${Tag}>`;
 
     case 'text':
       return `${i}<p className="text-lg leading-relaxed mb-4" style={{ color: 'var(--text-body-color, #6B7280)' }}>
-${i}  {data?.${element.field} || "${element.defaultValue || 'Description text goes here.'}"}
+${i}  {data?.${element.field} || ${JSON.stringify(element.defaultValue || 'Description text goes here.')}}
 ${i}</p>`;
 
     case 'bullets':
@@ -308,8 +315,9 @@ ${i}    </div>
 ${i}  ))}
 ${i}</div>`;
 
-    case 'image':
-      return `${i}<div className="w-full h-full rounded-lg overflow-hidden" style={{ backgroundColor: 'var(--tertiary-accent-color, #E5E7EB)' }}>
+    case 'image': {
+      const borderRadius = (element as any).borderRadius || '0.5rem';
+      return `${i}<div className="w-full h-full overflow-hidden" style={{ backgroundColor: 'var(--tertiary-accent-color, #E5E7EB)', borderRadius: '${borderRadius}' }}>
 ${i}  {data?.${element.field}?.__image_url__ && (
 ${i}    <img
 ${i}      src={data.${element.field}.__image_url__}
@@ -318,6 +326,7 @@ ${i}      className="w-full h-full object-cover"
 ${i}    />
 ${i}  )}
 ${i}</div>`;
+    }
 
     case 'metrics':
       return `${i}<div className="grid grid-cols-3 gap-6">
@@ -420,26 +429,45 @@ ${i}</div>`;
 // ABSOLUTE POSITIONING HELPERS
 // ============================================
 
-function boundsToStyleString(bounds: [number, number, number, number], zIndex?: number): string {
-  const [x, y, w, h] = bounds;
-  let style = `position: 'absolute', left: '${x}%', top: '${y}%', width: '${w}%', height: '${h}%'`;
-  if (zIndex !== undefined) {
-    style += `, zIndex: ${zIndex}`;
+function boundsToStyleObject(element: any): string {
+  const [x, y, w, h] = element.bounds;
+  let styles: Record<string, any> = {
+    position: 'absolute',
+    left: `${x}%`,
+    top: `${y}%`,
+    width: `${w}%`,
+    height: `${h}%`,
+  };
+
+  if (element.zIndex !== undefined) styles.zIndex = element.zIndex;
+  if (element.opacity !== undefined) styles.opacity = element.opacity;
+  if (element.borderRadius) styles.borderRadius = element.borderRadius;
+  if (element.border) styles.border = element.border;
+  if (element.shadow) styles.boxShadow = element.shadow;
+
+  // Merge custom styles from JSON
+  if (element.style) {
+    styles = { ...styles, ...element.style };
   }
-  return style;
+
+  // Convert to JS object string for React
+  const entries = Object.entries(styles).map(([k, v]) => {
+    const val = typeof v === 'string' ? `'${v}'` : v;
+    return `${k}: ${val}`;
+  });
+  return entries.join(', ');
 }
 
 function generateAbsoluteElementRenderer(element: LayoutElement, indent: string): string {
   const i = indent;
   const bounds = (element as any).bounds as [number, number, number, number] | undefined;
-  const zIndex = (element as any).zIndex as number | undefined;
 
   if (!bounds) {
     // Fall back to flow-based rendering if no bounds
     return generateElementRenderer(element, indent);
   }
 
-  const posStyle = boundsToStyleString(bounds, zIndex);
+  const posStyle = boundsToStyleObject(element);
 
   switch (element.type) {
     case 'heading': {
@@ -448,7 +476,7 @@ function generateAbsoluteElementRenderer(element: LayoutElement, indent: string)
       const align = element.align || 'left';
       return `${i}<div style={{ ${posStyle} }}>
 ${i}  <${Tag} className="${fontSize} font-bold" style={{ color: 'var(--text-heading-color, #111827)', textAlign: '${align}' }}>
-${i}    {data?.${element.field} || "${element.defaultValue || 'Heading'}"}
+${i}    {data?.${element.field} || ${JSON.stringify(element.defaultValue || 'Heading')}}
 ${i}  </${Tag}>
 ${i}</div>`;
     }
@@ -463,16 +491,17 @@ ${i}</div>`;
         overflowStyle = `, fontSize: 'clamp(12px, 2vw, 18px)'`;
       }
       return `${i}<div style={{ ${posStyle} }}>
-${i}  <p className="text-lg leading-relaxed${overflowClass}" style={{ color: 'var(--text-body-color, #6B7280)'${overflowStyle} }}>
-${i}    {data?.${element.field} || "${element.defaultValue || 'Description text goes here.'}"}
+${i}  <p className="text-lg leading-relaxed${overflowClass}" style={{ color: 'var(--text-body-color, #6B7280)', textAlign: '${(element as any).align || 'left'}'${overflowStyle} }}>
+${i}    {data?.${element.field} || ${JSON.stringify(element.defaultValue || 'Description text goes here.')}}
 ${i}  </p>
 ${i}</div>`;
     }
 
     case 'image': {
       const fitMode = element.fitMode || 'cover';
+      const borderRadius = (element as any).borderRadius || '0px';
       return `${i}<div style={{ ${posStyle} }}>
-${i}  <div className="w-full h-full overflow-hidden" style={{ backgroundColor: 'var(--tertiary-accent-color, #E5E7EB)' }}>
+${i}  <div className="w-full h-full overflow-hidden" style={{ backgroundColor: 'var(--tertiary-accent-color, #E5E7EB)', borderRadius: '${borderRadius}' }}>
 ${i}    {data?.${element.field}?.__image_url__ && (
 ${i}      <img
 ${i}        src={data.${element.field}.__image_url__}
@@ -580,7 +609,7 @@ ${generateColumnContent(col, '          ')}
     const rightWidth = right?.width || '1fr';
 
     layoutContent = `
-        <div className="grid h-full" style={{ gridTemplateColumns: '${leftWidth} ${rightWidth}', gap: '${def.structure.gap || 0}px' }}>
+        <div className="grid h-full" style={{ gridTemplateColumns: '${leftWidth} ${rightWidth}', gap: '${def.structure.gap || 0}px', backgroundColor: '${def.structure.background || 'transparent'}' }}>
           {/* Left Column */}
           <div className="flex flex-col p-8 ${left?.justify ? `justify-${left.justify}` : ''}" style={{ backgroundColor: '${left?.background || 'transparent'}' }}>
 ${generateColumnContent(left || { elements: [] }, '            ')}
@@ -627,6 +656,13 @@ interface SlideLayoutProps {
 }
 
 const DynamicSlideLayout: React.FC<SlideLayoutProps> = ({ data }) => {
+  const localStyles = {
+    fontFamily: "var(--heading-font-family, ${def.style?.fontFamily || 'Inter'})",
+    backgroundColor: '${def.style?.backgroundColor || def.structure.background || '#FFFFFF'}',
+    '--primary-accent-color': '${def.style?.accentColor || '#9333ea'}',
+    '--card-background-color': '${def.style?.backgroundColor || def.structure.background || '#FFFFFF'}',
+  } as React.CSSProperties;
+
   return (
     <>
       <link
@@ -635,10 +671,7 @@ const DynamicSlideLayout: React.FC<SlideLayoutProps> = ({ data }) => {
       />
       <div
         className="w-full rounded-sm max-w-[1280px] shadow-lg max-h-[720px] aspect-video relative z-20 mx-auto overflow-hidden"
-        style={{
-          fontFamily: "var(--heading-font-family, ${def.style?.fontFamily || 'Inter'})",
-          backgroundColor: 'var(--card-background-color, ${def.style?.backgroundColor || '#FFFFFF'})',
-        }}
+        style={localStyles}
       >${layoutContent}
       </div>
     </>
@@ -669,10 +702,20 @@ async function main() {
 
   let jsonFiles: string[] = [];
 
+  function getJsonFiles(dir: string) {
+    const files = fs.readdirSync(dir);
+    for (const file of files) {
+      const fullPath = path.join(dir, file);
+      if (fs.statSync(fullPath).isDirectory()) {
+        getJsonFiles(fullPath);
+      } else if (file.endsWith('.json')) {
+        jsonFiles.push(fullPath);
+      }
+    }
+  }
+
   if (fs.statSync(inputPath).isDirectory()) {
-    jsonFiles = fs.readdirSync(inputPath)
-      .filter(f => f.endsWith('.json'))
-      .map(f => path.join(inputPath, f));
+    getJsonFiles(inputPath);
   } else {
     jsonFiles = [inputPath];
   }

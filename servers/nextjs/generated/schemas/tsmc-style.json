@@ -1,7 +1,63 @@
 {
   "name": "tsmc-style",
-  "ordered": true,
+  "ordered": false,
   "slides": [
+    {
+      "id": "tsmc-style:back-cover",
+      "name": "Back Cover",
+      "description": "Simple closing page with contact information.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "bg": {
+            "description": "Image with URL and prompt",
+            "default": {},
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Image generation prompt",
+                "default": "abstract digital network darker blue background",
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 100
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          },
+          "closing": {
+            "description": "Main heading text. Max 10 words",
+            "default": "Thank You",
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 70
+          },
+          "contact": {
+            "description": "Descriptive text. Max 30 words",
+            "default": "www.tsmc.com | esg@tsmc.com",
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 210
+          }
+        },
+        "required": [
+          "bg",
+          "closing",
+          "contact"
+        ],
+        "additionalProperties": false
+      }
+    },
     {
       "id": "tsmc-style:cover",
       "name": "TSMC Cover Page",
@@ -12,15 +68,18 @@
         "properties": {
           "logo": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "tsmc logo blue",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -34,27 +93,32 @@
           },
           "title": {
             "description": "Main heading text. Max 10 words",
+            "default": "2024 Sustainability Report",
             "type": "string",
             "minLength": 5,
             "maxLength": 70
           },
           "subtitle": {
             "description": "Descriptive text. Max 20 words",
+            "default": "Driving Innovation for a Sustainable Future.",
             "type": "string",
             "minLength": 10,
             "maxLength": 140
           },
           "hero_bg": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "futuristic chip wafer macro photography blue technology",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -68,6 +132,7 @@
           },
           "year": {
             "description": "Descriptive text. Max 2 words",
+            "default": "2024",
             "type": "string",
             "minLength": 10,
             "maxLength": 14
@@ -84,211 +149,6 @@
       }
     },
     {
-      "id": "tsmc-style:toc",
-      "name": "Table of Contents",
-      "description": "Clean list layout for report sections.",
-      "json_schema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "type": "object",
-        "properties": {
-          "page_title": {
-            "description": "Main heading text. Max 10 words",
-            "type": "string",
-            "minLength": 5,
-            "maxLength": 70
-          },
-          "chapters": {
-            "description": "List of bullet points",
-            "minItems": 1,
-            "maxItems": 5,
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "title": {
-                  "description": "Bullet title",
-                  "type": "string",
-                  "minLength": 3,
-                  "maxLength": 30
-                },
-                "description": {
-                  "description": "Bullet description",
-                  "type": "string",
-                  "minLength": 10,
-                  "maxLength": 150
-                }
-              },
-              "required": [
-                "title",
-                "description"
-              ],
-              "additionalProperties": false
-            }
-          },
-          "side_img": {
-            "description": "Image with URL and prompt",
-            "type": "object",
-            "properties": {
-              "__image_url__": {
-                "description": "Image URL",
-                "type": "string",
-                "format": "uri"
-              },
-              "__image_prompt__": {
-                "description": "Image generation prompt",
-                "type": "string",
-                "minLength": 10,
-                "maxLength": 100
-              }
-            },
-            "required": [
-              "__image_url__",
-              "__image_prompt__"
-            ],
-            "additionalProperties": false
-          }
-        },
-        "required": [
-          "page_title",
-          "chapters",
-          "side_img"
-        ],
-        "additionalProperties": false
-      }
-    },
-    {
-      "id": "tsmc-style:tsmc-metrics-chart",
-      "name": "Tech Sustainability Report",
-      "description": "High-tech style layout focusing on key performance indicators and data visualization.",
-      "json_schema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "type": "object",
-        "properties": {
-          "title": {
-            "description": "Main heading text. Max 10 words",
-            "type": "string",
-            "minLength": 5,
-            "maxLength": 70
-          },
-          "subtitle": {
-            "description": "Descriptive text. Max 30 words",
-            "type": "string",
-            "minLength": 10,
-            "maxLength": 210
-          },
-          "kpi_metrics": {
-            "description": "Key metrics to display",
-            "minItems": 1,
-            "maxItems": 3,
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "value": {
-                  "description": "Metric value",
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 10
-                },
-                "label": {
-                  "description": "Metric label",
-                  "type": "string",
-                  "minLength": 2,
-                  "maxLength": 20
-                },
-                "description": {
-                  "description": "Metric description",
-                  "type": "string",
-                  "maxLength": 100
-                }
-              },
-              "required": [
-                "value",
-                "label",
-                "description"
-              ],
-              "additionalProperties": false
-            }
-          },
-          "performance_chart": {
-            "description": "Chart configuration",
-            "type": "object",
-            "properties": {
-              "type": {
-                "type": "string",
-                "enum": [
-                  "bar",
-                  "line"
-                ]
-              },
-              "data": {
-                "minItems": 2,
-                "maxItems": 10,
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "label": {
-                      "description": "Data label",
-                      "type": "string",
-                      "minLength": 1,
-                      "maxLength": 20
-                    },
-                    "value": {
-                      "description": "Data value",
-                      "type": "number",
-                      "minimum": 0,
-                      "maximum": 1000
-                    }
-                  },
-                  "required": [
-                    "label",
-                    "value"
-                  ],
-                  "additionalProperties": false
-                }
-              }
-            },
-            "required": [
-              "type",
-              "data"
-            ],
-            "additionalProperties": false
-          },
-          "sidebar_bg": {
-            "description": "Image with URL and prompt",
-            "type": "object",
-            "properties": {
-              "__image_url__": {
-                "description": "Image URL",
-                "type": "string",
-                "format": "uri"
-              },
-              "__image_prompt__": {
-                "description": "Image generation prompt",
-                "type": "string",
-                "minLength": 10,
-                "maxLength": 100
-              }
-            },
-            "required": [
-              "__image_url__",
-              "__image_prompt__"
-            ],
-            "additionalProperties": false
-          }
-        },
-        "required": [
-          "title",
-          "subtitle",
-          "kpi_metrics",
-          "performance_chart",
-          "sidebar_bg"
-        ],
-        "additionalProperties": false
-      }
-    },
-    {
       "id": "tsmc-style:metrics",
       "name": "Key Performance Indicators",
       "description": "Data-heavy layout for showing ESG metrics.",
@@ -298,15 +158,22 @@
         "properties": {
           "title": {
             "description": "Main heading text. Max 10 words",
+            "default": "Environmental Performance",
             "type": "string",
             "minLength": 5,
             "maxLength": 70
           },
           "chart_1": {
             "description": "Chart configuration",
+            "default": {},
             "type": "object",
             "properties": {
+              "title": {
+                "default": "Chart Title",
+                "type": "string"
+              },
               "type": {
+                "default": "bar",
                 "type": "string",
                 "enum": [
                   "bar",
@@ -314,6 +181,24 @@
                 ]
               },
               "data": {
+                "default": [
+                  {
+                    "label": "A",
+                    "value": 60
+                  },
+                  {
+                    "label": "B",
+                    "value": 45
+                  },
+                  {
+                    "label": "C",
+                    "value": 80
+                  },
+                  {
+                    "label": "D",
+                    "value": 35
+                  }
+                ],
                 "minItems": 2,
                 "maxItems": 10,
                 "type": "array",
@@ -322,15 +207,17 @@
                   "properties": {
                     "label": {
                       "description": "Data label",
+                      "default": "A",
                       "type": "string",
                       "minLength": 1,
                       "maxLength": 20
                     },
                     "value": {
                       "description": "Data value",
+                      "default": 50,
                       "type": "number",
                       "minimum": 0,
-                      "maximum": 1000
+                      "maximum": 10000
                     }
                   },
                   "required": [
@@ -342,6 +229,7 @@
               }
             },
             "required": [
+              "title",
               "type",
               "data"
             ],
@@ -349,9 +237,15 @@
           },
           "chart_2": {
             "description": "Chart configuration",
+            "default": {},
             "type": "object",
             "properties": {
+              "title": {
+                "default": "Chart Title",
+                "type": "string"
+              },
               "type": {
+                "default": "pie",
                 "type": "string",
                 "enum": [
                   "pie",
@@ -359,6 +253,24 @@
                 ]
               },
               "data": {
+                "default": [
+                  {
+                    "label": "A",
+                    "value": 60
+                  },
+                  {
+                    "label": "B",
+                    "value": 45
+                  },
+                  {
+                    "label": "C",
+                    "value": 80
+                  },
+                  {
+                    "label": "D",
+                    "value": 35
+                  }
+                ],
                 "minItems": 2,
                 "maxItems": 10,
                 "type": "array",
@@ -367,15 +279,17 @@
                   "properties": {
                     "label": {
                       "description": "Data label",
+                      "default": "A",
                       "type": "string",
                       "minLength": 1,
                       "maxLength": 20
                     },
                     "value": {
                       "description": "Data value",
+                      "default": 50,
                       "type": "number",
                       "minimum": 0,
-                      "maximum": 1000
+                      "maximum": 10000
                     }
                   },
                   "required": [
@@ -387,6 +301,7 @@
               }
             },
             "required": [
+              "title",
               "type",
               "data"
             ],
@@ -394,9 +309,15 @@
           },
           "data_table": {
             "description": "Table data with headers and rows",
+            "default": {},
             "type": "object",
             "properties": {
               "headers": {
+                "default": [
+                  "Column 1",
+                  "Column 2",
+                  "Column 3"
+                ],
                 "minItems": 2,
                 "maxItems": 5,
                 "type": "array",
@@ -405,6 +326,18 @@
                 }
               },
               "rows": {
+                "default": [
+                  [
+                    "Row 1 Col 1",
+                    "Row 1 Col 2",
+                    "Row 1 Col 3"
+                  ],
+                  [
+                    "Row 2 Col 1",
+                    "Row 2 Col 2",
+                    "Row 2 Col 3"
+                  ]
+                ],
                 "minItems": 1,
                 "maxItems": 4,
                 "type": "array",
@@ -442,27 +375,32 @@
         "properties": {
           "title": {
             "description": "Main heading text. Max 10 words",
+            "default": "Advanced Manufacturing",
             "type": "string",
             "minLength": 5,
             "maxLength": 70
           },
           "body": {
             "description": "Descriptive text. Max 150 words",
+            "default": "TSMC leads the world in advanced process technology...",
             "type": "string",
             "minLength": 10,
             "maxLength": 1050
           },
           "diagram": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "semiconductor fabrication process diagram schematic blue styling",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -484,24 +422,78 @@
       }
     },
     {
-      "id": "tsmc-style:back-cover",
-      "name": "Back Cover",
-      "description": "Simple closing page with contact information.",
+      "id": "tsmc-style:toc",
+      "name": "Table of Contents",
+      "description": "Clean list layout for report sections.",
       "json_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
-          "bg": {
+          "page_title": {
+            "description": "Main heading text. Max 10 words",
+            "default": "Table of Contents",
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 70
+          },
+          "chapters": {
+            "description": "List of bullet points",
+            "default": [
+              {
+                "title": "Point One",
+                "description": "Description for the first point"
+              },
+              {
+                "title": "Point Two",
+                "description": "Description for the second point"
+              },
+              {
+                "title": "Point Three",
+                "description": "Description for the third point"
+              }
+            ],
+            "minItems": 1,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "description": "Bullet title",
+                  "default": "Point",
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 30
+                },
+                "description": {
+                  "description": "Bullet description",
+                  "default": "Description text",
+                  "type": "string",
+                  "minLength": 10,
+                  "maxLength": 150
+                }
+              },
+              "required": [
+                "title",
+                "description"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "side_img": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "clean laboratory cleanroom technology",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -512,24 +504,12 @@
               "__image_prompt__"
             ],
             "additionalProperties": false
-          },
-          "closing": {
-            "description": "Main heading text. Max 10 words",
-            "type": "string",
-            "minLength": 5,
-            "maxLength": 70
-          },
-          "contact": {
-            "description": "Descriptive text. Max 30 words",
-            "type": "string",
-            "minLength": 10,
-            "maxLength": 210
           }
         },
         "required": [
-          "bg",
-          "closing",
-          "contact"
+          "page_title",
+          "chapters",
+          "side_img"
         ],
         "additionalProperties": false
       }

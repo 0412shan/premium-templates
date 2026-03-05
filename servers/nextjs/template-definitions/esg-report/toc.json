@@ -16,11 +16,14 @@
                         "field": "toc_title",
                         "align": "left",
                         "level": 1,
+                        "maxWords": 10,
                         "defaultValue": "AGENDA"
                     },
                     {
                         "type": "text",
                         "field": "toc_subtitle",
+                        "maxWords": 30,
+                        "overflow": "shrink",
                         "defaultValue": "Overview of our 2024 sustainability journey."
                     }
                 ]

@@ -12,32 +12,39 @@
         "properties": {
           "title": {
             "description": "Main title of the slide",
+            "default": "Pitch Deck",
             "type": "string",
             "minLength": 2,
             "maxLength": 15
           },
           "description": {
             "description": "Description as per the design",
+            "default": "",
             "type": "string"
           },
           "contactNumber": {
             "description": "Contact phone number displayed in footer",
+            "default": "+123-456-7890",
             "type": "string"
           },
           "contactAddress": {
             "description": "Contact address displayed in footer",
+            "default": "123 Anywhere St., Any City, ST 123",
             "type": "string"
           },
           "contactWebsite": {
             "description": "Contact website URL displayed in footer",
+            "default": "www.reallygreatsite.com",
             "type": "string"
           },
           "companyName": {
             "description": "Company name displayed in header",
+            "default": "presenton",
             "type": "string"
           },
           "date": {
             "description": "Date of the presentation",
+            "default": "June 13, 2038",
             "type": "string"
           }
         },
@@ -63,24 +70,28 @@
         "properties": {
           "title": {
             "description": "Main title of the slide",
+            "default": "About Our Company",
             "type": "string",
             "minLength": 3,
             "maxLength": 30
           },
           "content": {
             "description": "Main content text describing the company or topic",
+            "default": "In the presentation session, the background/introduction can be filled with information that is arranged systematically and effectively with respect to an interesting topic to be used as material for discussion at the opening of the presentation session. The introduction can provide a general overview for those who are listening to your presentation so that the key words on the topic of discussion are emphasized during this background/introductory presentation session.",
             "type": "string",
             "minLength": 25,
             "maxLength": 400
           },
           "companyName": {
             "description": "Company name displayed in header",
+            "default": "presenton",
             "type": "string",
             "minLength": 2,
             "maxLength": 50
           },
           "date": {
             "description": "Today Date displayed in header",
+            "default": "June 13, 2038",
             "type": "string",
             "minLength": 5,
             "maxLength": 30
@@ -126,18 +137,54 @@
         "properties": {
           "title": {
             "description": "Main title of the problem statement slide",
+            "default": "Problem",
             "type": "string",
             "minLength": 3,
             "maxLength": 20
           },
           "description": {
             "description": "Main content text describing the problem statement",
+            "default": "A problem needs to be discussed further and in detail because this problem is the main foundation in the initial development of a product, service, and decision making. Without a well-defined problem, it will have an impact on a job that is unfocused, unmanaged, and less relevant.",
             "type": "string",
             "minLength": 50,
             "maxLength": 200
           },
           "problemCategories": {
             "description": "List of problem categories with titles, descriptions, and optional icons",
+            "default": [
+              {
+                "title": "Inefficiency",
+                "description": "Businesses struggle to find digital tools that meet their needs, causing operational slowdowns.",
+                "icon": {
+                  "__icon_url__": "/static/icons/placeholder.svg",
+                  "__icon_query__": "warning alert inefficiency"
+                }
+              },
+              {
+                "title": "High Costs",
+                "description": "Outdated systems increase expenses, while small businesses struggle to expand their market reach.",
+                "icon": {
+                  "__icon_url__": "/static/icons/placeholder.svg",
+                  "__icon_query__": "trending up costs chart"
+                }
+              },
+              {
+                "title": "Inefficiency",
+                "description": "Businesses struggle to find digital tools that meet their needs, causing operational slowdowns.",
+                "icon": {
+                  "__icon_url__": "/static/icons/placeholder.svg",
+                  "__icon_query__": "warning alert inefficiency"
+                }
+              },
+              {
+                "title": "Inefficiency",
+                "description": "Businesses struggle to find digital tools that meet their needs, causing operational slowdowns.",
+                "icon": {
+                  "__icon_url__": "/static/icons/placeholder.svg",
+                  "__icon_query__": "warning alert inefficiency"
+                }
+              }
+            ],
             "minItems": 2,
             "maxItems": 3,
             "type": "array",
@@ -186,12 +233,14 @@
           },
           "companyName": {
             "description": "Company name displayed in header",
+            "default": "presenton",
             "type": "string",
             "minLength": 2,
             "maxLength": 50
           },
           "date": {
             "description": "Today Date displayed in header",
+            "default": "June 13, 2038",
             "type": "string",
             "minLength": 5,
             "maxLength": 30
@@ -217,30 +266,68 @@
         "properties": {
           "companyName": {
             "description": "Company name displayed in header",
+            "default": "presenton",
             "type": "string",
             "minLength": 2,
             "maxLength": 50
           },
           "date": {
             "description": "Today Date displayed in header",
+            "default": "June 13, 2038",
             "type": "string",
             "minLength": 5,
             "maxLength": 30
           },
           "title": {
             "description": "Main title of the slide",
+            "default": "Businesses struggle",
             "type": "string",
             "minLength": 3,
             "maxLength": 25
           },
           "mainDescription": {
             "description": "Main content text describing the solution",
+            "default": "Show that we offer a solution that solves the problems previously described and identified. Make sure that the solutions we offer uphold the values of effectiveness, efficiency, and are highly relevant to the market situation and society is here and what is hsd sdksdf klfdslkf lkflkfsldkf.",
             "type": "string",
             "minLength": 20,
             "maxLength": 300
           },
           "sections": {
             "description": "List of solution sections with titles, descriptions, and optional icons",
+            "default": [
+              {
+                "title": "Market",
+                "description": "Innovative and widely accepted. Innovative and widely accepted. Innovative and widely accepted.",
+                "icon": {
+                  "__icon_query__": "market innovation",
+                  "__icon_url__": "/static/icons/placeholder.svg"
+                }
+              },
+              {
+                "title": "Industry",
+                "description": "Based on sound market decisions.",
+                "icon": {
+                  "__icon_query__": "industry building",
+                  "__icon_url__": "/static/icons/placeholder.svg"
+                }
+              },
+              {
+                "title": "SEM",
+                "description": "Driven by precise data and analysis.",
+                "icon": {
+                  "__icon_query__": "SEM data analysis",
+                  "__icon_url__": "/static/icons/placeholder.svg"
+                }
+              },
+              {
+                "title": "End User",
+                "description": "Focused on real user impact.",
+                "icon": {
+                  "__icon_query__": "end user impact",
+                  "__icon_url__": "/static/icons/placeholder.svg"
+                }
+              }
+            ],
             "minItems": 2,
             "maxItems": 3,
             "type": "array",
@@ -308,30 +395,54 @@
         "properties": {
           "companyName": {
             "description": "Company name displayed in header",
+            "default": "presenton",
             "type": "string",
             "minLength": 2,
             "maxLength": 50
           },
           "date": {
             "description": "Today Date displayed in header",
+            "default": "June 13, 2038",
             "type": "string",
             "minLength": 5,
             "maxLength": 50
           },
           "title": {
             "description": "Main title of the slide",
+            "default": "Product Overview",
             "type": "string",
             "minLength": 3,
             "maxLength": 40
           },
           "mainDescription": {
             "description": "Main content text describing the product overview",
+            "default": "Provide an explanation of the general profile of the services we have. Arrange information about our products services in a systematic and fact-based manner. Also express our pride in the service that we have done well.",
             "type": "string",
             "minLength": 50,
             "maxLength": 400
           },
           "products": {
             "description": "List of products or services to showcase",
+            "default": [
+              {
+                "title": "Internet of Things",
+                "description": "Detail and explain each product. Our examination of community and market issues increases with additional products/services.",
+                "image": {
+                  "__image_url__": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=300&h=200&fit=crop",
+                  "__image_prompt__": "Person working on electronics with headphones"
+                },
+                "isBlueBackground": true
+              },
+              {
+                "title": "Smart Home Platform",
+                "description": "Our alternate product category is available. Our products must work together to solve social and economic issues.",
+                "image": {
+                  "__image_url__": "https://images.unsplash.com/photo-1573164713988-8665fc963095?w=300&h=200&fit=crop",
+                  "__image_prompt__": "Woman working at computer with technical equipment"
+                },
+                "isBlueBackground": true
+              }
+            ],
             "minItems": 2,
             "maxItems": 2,
             "type": "array",
@@ -373,6 +484,7 @@
                 },
                 "isBlueBackground": {
                   "description": "Whether the product box has a blue background",
+                  "default": false,
                   "type": "boolean"
                 }
               },
@@ -406,23 +518,30 @@
         "properties": {
           "title": {
             "description": "Main slide title",
+            "default": "Market Size",
             "type": "string",
             "minLength": 3,
             "maxLength": 15
           },
           "companyName": {
             "description": "Company name displayed in header",
+            "default": "presenton",
             "type": "string",
             "minLength": 2,
             "maxLength": 50
           },
           "date": {
             "description": "Today Date displayed in header",
+            "default": "June 13, 2038",
             "type": "string",
             "minLength": 5,
             "maxLength": 50
           },
           "mapImage": {
+            "default": {
+              "__image_url__": "https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg",
+              "__image_prompt__": "World map with location pins or points"
+            },
             "type": "object",
             "properties": {
               "__image_url__": {
@@ -444,6 +563,23 @@
           },
           "marketStats": {
             "description": "Market statistics including TAM, SAM, and SOM with labels, values, and descriptions.",
+            "default": [
+              {
+                "label": "Total Available Market (TAM)",
+                "value": "1.4 Billion",
+                "description": "In the TAM Section, we can fill in the potential of any person who can buy an offer or the maximum amount of revenue a business can earn by selling their offer."
+              },
+              {
+                "label": "Serviceable Available Market (SAM)",
+                "value": "194 Million",
+                "description": "It is a part of TAM that has the potential to become a target market for the company by considering the type of product, technology available and geographical conditions."
+              },
+              {
+                "label": "Serviceable Obtainable Market (SOM)",
+                "value": "167 Million",
+                "description": "The SOM is a smaller fraction of the SAM that is the target of a serviceable and realistically achievable market in the short to medium term."
+              }
+            ],
             "minItems": 1,
             "maxItems": 3,
             "type": "array",
@@ -476,6 +612,7 @@
           },
           "description": {
             "description": "Main description text for the slide",
+            "default": "Market size is the total amount of all sales and customers that can be seen directly by stakeholders. This technique is usually calculated at the end of the year, the market size can be used by companies to determine the potential of their market and business in the future. This is very useful, especially for new companies that will offer services to those who are interested in our services.",
             "type": "string"
           }
         },
@@ -500,30 +637,51 @@
         "properties": {
           "companyName": {
             "description": "Company name displayed in header",
+            "default": "presenton",
             "type": "string",
             "minLength": 2,
             "maxLength": 50
           },
           "date": {
             "description": "Today Date displayed in header",
+            "default": "June 13, 2038",
             "type": "string",
             "minLength": 5,
             "maxLength": 50
           },
           "title": {
             "description": "Title of the slide",
+            "default": "Market Validation",
             "type": "string",
             "minLength": 3,
             "maxLength": 20
           },
           "description": {
             "description": "Main description text for the slide explaining market validation",
+            "default": "It’s a market testing stage to ensure that the products produced by the company can be accepted and effectively used by the broad market. For start-up companies, we can use data already achieved by similar products from other companies.",
             "type": "string",
             "minLength": 50,
             "maxLength": 400
           },
           "comparisonData": {
             "description": "Comparison data for market validation, allowing flexible labels and values",
+            "default": [
+              {
+                "label": "Thynk Unlimited",
+                "metricLabel": "Revenue ($K)",
+                "value": 2650
+              },
+              {
+                "label": "Salford & Co.",
+                "metricLabel": "Revenue ($K)",
+                "value": 1850
+              },
+              {
+                "label": "Liceria & Co.",
+                "metricLabel": "Revenue ($K)",
+                "value": 1010
+              }
+            ],
             "minItems": 2,
             "maxItems": 5,
             "type": "array",
@@ -598,28 +756,82 @@
         "properties": {
           "companyName": {
             "description": "Company name displayed in header",
+            "default": "presenton",
             "type": "string",
             "minLength": 2,
             "maxLength": 50
           },
           "date": {
             "description": "Today Date displayed in header",
+            "default": "June 13, 2038",
             "type": "string",
             "minLength": 5,
             "maxLength": 50
           },
           "title": {
             "description": "Main title of the slide",
+            "default": "Company Traction",
             "type": "string"
           },
           "description": {
             "description": "Main content text describing the company's traction and growth momentum.",
+            "default": "Traction is a period where the company is feeling momentum during its development period. If traction momentum is not harnessed, sales figures can decline and the customer base can shrink. In general, companies will judge success by the amount of revenue and new customers they receive.",
             "type": "string",
             "minLength": 3,
             "maxLength": 200
           },
           "growthStats": {
             "description": "Growth statistics for the company, used for chart visualization. Each entry is an object representing a specific year, with the 'year' key as a string (e.g., '2020'), and additional keys for each metric (such as 'artificialIntelligence', 'internetOfThings', 'others'), where the values are numbers representing the metric's value for that year. Example:\n\n[\n  { year: '2020', artificialIntelligence: 5, internetOfThings: 10, others: 8 },\n  { year: '2021', artificialIntelligence: 10, internetOfThings: 20, others: 15 },\n  ...\n]\nThis structure allows the chart to dynamically render multiple series over time, with each metric visualized as a separate line.",
+            "default": [
+              {
+                "year": "2020",
+                "artificialIntelligence": 5,
+                "internetOfThings": 10,
+                "others": 8
+              },
+              {
+                "year": "2021",
+                "artificialIntelligence": 10,
+                "internetOfThings": 20,
+                "others": 15
+              },
+              {
+                "year": "2022",
+                "artificialIntelligence": 20,
+                "internetOfThings": 30,
+                "others": 22
+              },
+              {
+                "year": "2023",
+                "artificialIntelligence": 28,
+                "internetOfThings": 38,
+                "others": 29
+              },
+              {
+                "year": "2024",
+                "artificialIntelligence": 35,
+                "internetOfThings": 45,
+                "others": 34
+              },
+              {
+                "year": "2025",
+                "artificialIntelligence": 45,
+                "internetOfThings": 53,
+                "others": 42
+              },
+              {
+                "year": "2026",
+                "artificialIntelligence": 55,
+                "internetOfThings": 65,
+                "others": 52
+              },
+              {
+                "year": "2029",
+                "artificialIntelligence": 55,
+                "internetOfThings": 65,
+                "others": 52
+              }
+            ],
             "minItems": 1,
             "maxItems": 20,
             "type": "array",
@@ -660,27 +872,53 @@
         "properties": {
           "companyName": {
             "description": "Company name displayed in header",
+            "default": "presenton",
             "type": "string",
             "minLength": 2,
             "maxLength": 50
           },
           "date": {
             "description": "Today Date displayed in header",
+            "default": "June 13, 2038",
             "type": "string",
             "minLength": 5,
             "maxLength": 50
           },
           "title": {
+            "default": "Business Model",
             "type": "string",
             "minLength": 3,
             "maxLength": 20
           },
           "description": {
             "description": "Description of the business model, monetization strategy, and customer acquisition costs.",
+            "default": "Describe how you monetize, who your customers are, your distribution channels or fee structure. The goal is to give an idea of how this business will sustain your product or service and explain how your company will make money and achieve its goals. This can be shown with graphs, statistics, or charts. Use the Lifetime Value (LTV) and Customer Acquisition Cost (CAC) metrics to provide a clearer picture.",
             "type": "string"
           },
           "cacChart": {
             "description": "Array of objects representing Customer Acquisition Cost (CAC) metrics for different business segments or channels. Each object should include a 'label' (the name of the segment or channel) and a 'percentage' (the CAC as a percentage value, from 0 to 100). This data is visualized in the bar chart to illustrate the distribution of CAC across various categories.",
+            "default": [
+              {
+                "label": "Internet of Things",
+                "percentage": 70
+              },
+              {
+                "label": "Artificial Intelligence",
+                "percentage": 60
+              },
+              {
+                "label": "Blockchain",
+                "percentage": 50
+              },
+              {
+                "label": "Cloud Computing",
+                "percentage": 40
+              },
+              {
+                "label": "Cybersecurity",
+                "percentage": 30
+              }
+            ],
             "minItems": 2,
             "maxItems": 5,
             "type": "array",
@@ -726,6 +964,7 @@
         "properties": {
           "title": {
             "description": "Main title of the slide",
+            "default": "Our Team",
             "type": "string",
             "minLength": 3,
             "maxLength": 15
@@ -738,6 +977,44 @@
           },
           "teamMembers": {
             "description": "List of team members with their information",
+            "default": [
+              {
+                "name": "Sarah Johnson",
+                "position": "CEO & Founder",
+                "description": "Strategic leader with 15+ years experience in technology and business development. Former VP at Fortune 500 company.",
+                "image": {
+                  "__image_url__": "https://plus.unsplash.com/premium_photo-1661589856899-6dd0871f9db6?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8YnVzaW5lc3N3b21lbnxlbnwwfHwwfHx8MA%3D%3D",
+                  "__image_prompt__": "Professional businesswoman CEO headshot"
+                }
+              },
+              {
+                "name": "Michael Chen",
+                "position": "CTO",
+                "description": "Technology expert specializing in scalable architecture and AI solutions. PhD in Computer Science from MIT.",
+                "image": {
+                  "__image_url__": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                  "__image_prompt__": "Professional businessman CTO headshot"
+                }
+              },
+              {
+                "name": "Emily Rodriguez",
+                "position": "VP of Sales",
+                "description": "Sales leader with proven track record of building high-performing teams and driving revenue growth in B2B markets.",
+                "image": {
+                  "__image_url__": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                  "__image_prompt__": "Professional businesswoman VP headshot"
+                }
+              },
+              {
+                "name": "David Kim",
+                "position": "Head of Product",
+                "description": "Product strategist focused on user experience and market-driven solutions. Former product manager at leading tech companies.",
+                "image": {
+                  "__image_url__": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                  "__image_prompt__": "Professional businessman product manager headshot"
+                }
+              }
+            ],
             "minItems": 2,
             "maxItems": 3,
             "type": "array",
@@ -798,12 +1075,14 @@
           },
           "companyName": {
             "description": "Company name displayed in header",
+            "default": "presenton",
             "type": "string",
             "minLength": 2,
             "maxLength": 50
           },
           "date": {
             "description": "Today Date displayed in header",
+            "default": "June 13, 2038",
             "type": "string",
             "minLength": 5,
             "maxLength": 50
@@ -828,48 +1107,56 @@
         "properties": {
           "title": {
             "description": "Main thank you message",
+            "default": "Thank You!",
             "type": "string",
             "minLength": 3,
             "maxLength": 30
           },
           "subtitle": {
             "description": "Optional subtitle or closing remark",
+            "default": "",
             "type": "string",
             "minLength": 0,
             "maxLength": 100
           },
           "companyName": {
             "description": "Company name displayed in header",
+            "default": "presenton",
             "type": "string",
             "minLength": 2,
             "maxLength": 50
           },
           "date": {
             "description": "Today Date displayed in header",
+            "default": "June 13, 2038",
             "type": "string",
             "minLength": 5,
             "maxLength": 50
           },
           "address": {
             "description": "Company address for contact section",
+            "default": "123 Anywhere St., Any City, ST 12345",
             "type": "string",
             "minLength": 5,
             "maxLength": 100
           },
           "phone": {
             "description": "Company phone number for contact section",
+            "default": "+123-456-7890",
             "type": "string",
             "minLength": 5,
             "maxLength": 30
           },
           "website": {
             "description": "Company website for contact section",
+            "default": "www.reallygreatsite.com",
             "type": "string",
             "minLength": 5,
             "maxLength": 100
           },
           "email": {
             "description": "Company email address for contact section",
+            "default": "info@reallygreatsite.com",
             "type": "string"
           }
         },

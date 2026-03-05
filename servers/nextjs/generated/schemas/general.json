@@ -12,18 +12,24 @@
         "properties": {
           "title": {
             "description": "Main title of the slide",
+            "default": "Product Overview",
             "type": "string",
             "minLength": 3,
             "maxLength": 40
           },
           "description": {
             "description": "Main description text content",
+            "default": "Our product offers customizable dashboards for real-time reporting and data-driven decisions. It integrates with third-party tools to enhance operations and scales with business growth for improved efficiency.",
             "type": "string",
             "minLength": 10,
             "maxLength": 150
           },
           "image": {
             "description": "Supporting image for the slide",
+            "default": {
+              "__image_url__": "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+              "__image_prompt__": "Business team in meeting room discussing product features and solutions"
+            },
             "type": "object",
             "properties": {
               "__image_url__": {
@@ -62,12 +68,17 @@
         "properties": {
           "title": {
             "description": "Main title of the slide",
+            "default": "Solutions",
             "type": "string",
             "minLength": 3,
             "maxLength": 40
           },
           "image": {
             "description": "Supporting image for the slide",
+            "default": {
+              "__image_url__": "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+              "__image_prompt__": "Business professionals collaborating and discussing solutions"
+            },
             "type": "object",
             "properties": {
               "__image_url__": {
@@ -89,6 +100,40 @@
           },
           "bulletPoints": {
             "description": "List of bullet points with icons and optional subtitles",
+            "default": [
+              {
+                "title": "Custom Software",
+                "subtitle": "We create tailored software to optimize processes and boost efficiency.",
+                "icon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/code-bold.svg",
+                  "__icon_query__": "code software development"
+                }
+              },
+              {
+                "title": "Digital Consulting",
+                "subtitle": "Our consultants guide organizations in leveraging the latest technologies.",
+                "icon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/users-four-bold.svg",
+                  "__icon_query__": "users consulting team"
+                }
+              },
+              {
+                "title": "Support Services",
+                "subtitle": "We provide ongoing support to help businesses adapt and maintain performance.",
+                "icon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/headphones-bold.svg",
+                  "__icon_query__": "headphones support service"
+                }
+              },
+              {
+                "title": "Scalable Marketing",
+                "subtitle": "Our data-driven strategies help businesses expand their reach and engagement.",
+                "icon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/code-bold.svg",
+                  "__icon_query__": "trending up marketing growth"
+                }
+              }
+            ],
             "minItems": 2,
             "maxItems": 3,
             "type": "array",
@@ -153,17 +198,23 @@
         "properties": {
           "title": {
             "description": "Main title of the slide",
+            "default": "Problem",
             "type": "string",
             "minLength": 3,
             "maxLength": 40
           },
           "description": {
             "description": "Main description text explaining the problem or topic",
+            "default": "Businesses face challenges with outdated technology and rising costs, limiting efficiency and growth in competitive markets.",
             "type": "string",
             "maxLength": 150
           },
           "image": {
             "description": "Supporting image for the slide",
+            "default": {
+              "__image_url__": "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+              "__image_prompt__": "Business people analyzing documents and charts in office"
+            },
             "type": "object",
             "properties": {
               "__image_url__": {
@@ -185,6 +236,24 @@
           },
           "bulletPoints": {
             "description": "List of bullet points with icons and descriptions",
+            "default": [
+              {
+                "title": "Inefficiency",
+                "description": "Businesses struggle to find digital tools that meet their needs, causing operational slowdowns.",
+                "icon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/checks-bold.svg",
+                  "__icon_query__": "warning alert inefficiency"
+                }
+              },
+              {
+                "title": "High Costs",
+                "description": "Outdated systems increase expenses, while small businesses struggle to expand their market reach.",
+                "icon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/fediverse-logo-bold.svg",
+                  "__icon_query__": "trending up costs chart"
+                }
+              }
+            ],
             "minItems": 1,
             "maxItems": 3,
             "type": "array",
@@ -251,17 +320,44 @@
         "properties": {
           "title": {
             "description": "Main title of the slide",
+            "default": "Market Size",
             "type": "string",
             "minLength": 3,
             "maxLength": 40
           },
           "description": {
             "description": "Description text below the title",
+            "default": "Businesses face challenges with outdated technology and rising costs, limiting efficiency and growth in competitive markets.",
             "type": "string",
             "minLength": 10,
             "maxLength": 150
           },
           "chartData": {
+            "default": {
+              "type": "scatter",
+              "data": [
+                {
+                  "x": 5,
+                  "y": 5
+                },
+                {
+                  "x": 10,
+                  "y": 12
+                },
+                {
+                  "x": 15,
+                  "y": 18
+                },
+                {
+                  "x": 20,
+                  "y": 23
+                },
+                {
+                  "x": 25,
+                  "y": 26
+                }
+              ]
+            },
             "anyOf": [
               {
                 "type": "object",
@@ -357,18 +453,47 @@
           },
           "color": {
             "description": "Primary color for chart elements",
+            "default": "#3b82f6",
             "type": "string"
           },
           "showLegend": {
             "description": "Whether to show chart legend",
+            "default": false,
             "type": "boolean"
           },
           "showTooltip": {
             "description": "Whether to show chart tooltip",
+            "default": true,
             "type": "boolean"
           },
           "bulletPoints": {
             "description": "List of bullet points with colored boxes and icons",
+            "default": [
+              {
+                "title": "Total Addressable Market",
+                "description": "Companies can use TAM to plan future expansion and investment.",
+                "icon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/chart-line-up-bold.svg",
+                  "__icon_query__": "target market scope"
+                }
+              },
+              {
+                "title": "Serviceable Available Market",
+                "description": "Indicates more measurable market segments for sales efforts.",
+                "icon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/chart-line-up-bold.svg",
+                  "__icon_query__": "pie chart analysis"
+                }
+              },
+              {
+                "title": "Serviceable Obtainable Market",
+                "description": "Help companies plan development strategies according to the market.",
+                "icon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/chart-line-up-bold.svg",
+                  "__icon_query__": "trending up growth"
+                }
+              }
+            ],
             "minItems": 1,
             "maxItems": 3,
             "type": "array",
@@ -438,30 +563,38 @@
         "properties": {
           "title": {
             "description": "Main title of the slide",
+            "default": "Product Overview",
             "type": "string",
             "minLength": 3,
             "maxLength": 40
           },
           "description": {
             "description": "Main description text content",
+            "default": "Our product offers customizable dashboards for real-time reporting and data-driven decisions. It integrates with third-party tools to enhance operations and scales with business growth for improved efficiency.",
             "type": "string",
             "minLength": 10,
             "maxLength": 150
           },
           "presenterName": {
             "description": "Name of the presenter",
+            "default": "John Doe",
             "type": "string",
             "minLength": 2,
             "maxLength": 50
           },
           "presentationDate": {
             "description": "Date of the presentation must be the latest date like today's date",
+            "default": "December 2025",
             "type": "string",
             "minLength": 2,
             "maxLength": 50
           },
           "image": {
             "description": "Supporting image for the slide",
+            "default": {
+              "__image_url__": "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+              "__image_prompt__": "Business team in meeting room discussing product features and solutions"
+            },
             "type": "object",
             "properties": {
               "__image_url__": {
@@ -502,12 +635,30 @@
         "properties": {
           "title": {
             "description": "Main title of the slide",
+            "default": "Company Traction",
             "type": "string",
             "minLength": 3,
             "maxLength": 100
           },
           "metrics": {
             "description": "List of key business metrics to display",
+            "default": [
+              {
+                "value": "150+",
+                "label": "Clients Onboarded",
+                "description": "Larana Inc. has successfully built a diverse client base, gaining trust across industries."
+              },
+              {
+                "value": "200+",
+                "label": "projects completed.",
+                "description": "Delivering over 200 projects, Larana Inc. consistently meets evolving client needs."
+              },
+              {
+                "value": "95%",
+                "label": "client satisfaction.",
+                "description": "With a strong focus on customer success, Larana Inc. has a 95% satisfaction rate."
+              }
+            ],
             "minItems": 2,
             "maxItems": 3,
             "type": "array",
@@ -559,18 +710,24 @@
         "properties": {
           "title": {
             "description": "Main title of the slide",
+            "default": "Competitive Advantage",
             "type": "string",
             "minLength": 3,
             "maxLength": 40
           },
           "description": {
             "description": "Description text below the title",
+            "default": "Ginyard International Co. stands out by offering custom digital solutions tailored to client needs, alongside long-term support to ensure lasting relationships and continuous adaptation.",
             "type": "string",
             "minLength": 10,
             "maxLength": 150
           },
           "image": {
             "description": "Supporting image for the slide",
+            "default": {
+              "__image_url__": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+              "__image_prompt__": "Person holding tablet with analytics dashboard and charts"
+            },
             "type": "object",
             "properties": {
               "__image_url__": {
@@ -592,6 +749,16 @@
           },
           "metrics": {
             "description": "List of key business metrics to display",
+            "default": [
+              {
+                "label": "Satisfied Clients",
+                "value": "200+"
+              },
+              {
+                "label": "Client Retention Rate",
+                "value": "95%"
+              }
+            ],
             "minItems": 1,
             "maxItems": 3,
             "type": "array",
@@ -638,12 +805,17 @@
         "properties": {
           "title": {
             "description": "Main title of the slide",
+            "default": "Market Validation",
             "type": "string",
             "minLength": 3,
             "maxLength": 40
           },
           "image": {
             "description": "Supporting image for the slide",
+            "default": {
+              "__image_url__": "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+              "__image_prompt__": "Business people analyzing charts and data on wall"
+            },
             "type": "object",
             "properties": {
               "__image_url__": {
@@ -665,6 +837,24 @@
           },
           "bulletPoints": {
             "description": "List of numbered bullet points with descriptions",
+            "default": [
+              {
+                "title": "Customer Insights",
+                "description": "Surveys reveal that 78% of businesses are planning to invest in digital solutions, with 85% preferring customized approaches."
+              },
+              {
+                "title": "Pilot Program Success",
+                "description": "The survey revealed that 78% of businesses plan to invest in digital solutions, and 85% prefer a tailored approach."
+              },
+              {
+                "title": "Pilot Program Success",
+                "description": "The survey revealed that 78% of businesses plan to invest in digital solutions, and 85% prefer a tailored approach."
+              },
+              {
+                "title": "Pilot Program Success",
+                "description": "The survey revealed that 78% of businesses plan to invest in digital solutions, and 85% prefer a tailored approach."
+              }
+            ],
             "minItems": 1,
             "maxItems": 3,
             "type": "array",
@@ -710,24 +900,31 @@
         "properties": {
           "heading": {
             "description": "Main heading of the slide",
+            "default": "Words of Wisdom",
             "type": "string",
             "minLength": 3,
             "maxLength": 60
           },
           "quote": {
             "description": "The main quote text content",
+            "default": "Success is not final, failure is not fatal: it is the courage to continue that counts. The future belongs to those who believe in the beauty of their dreams.",
             "type": "string",
             "minLength": 10,
             "maxLength": 200
           },
           "author": {
             "description": "Author of the quote",
+            "default": "Winston Churchill",
             "type": "string",
             "minLength": 2,
             "maxLength": 50
           },
           "backgroundImage": {
             "description": "Background image for the slide",
+            "default": {
+              "__image_url__": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2000&q=80",
+              "__image_prompt__": "Inspirational mountain landscape with dramatic sky and clouds"
+            },
             "type": "object",
             "properties": {
               "__image_url__": {
@@ -767,12 +964,47 @@
         "properties": {
           "title": {
             "description": "Main title of the slide",
+            "default": "Market Comparison",
             "type": "string",
             "minLength": 3,
             "maxLength": 40
           },
           "tableData": {
             "description": "Table structure with headers and rows",
+            "default": {
+              "headers": [
+                "Company",
+                "Revenue",
+                "Growth",
+                "Market Share"
+              ],
+              "rows": [
+                [
+                  "Company A",
+                  "$2.5M",
+                  "15%",
+                  "25%"
+                ],
+                [
+                  "Company B",
+                  "$1.8M",
+                  "12%",
+                  "18%"
+                ],
+                [
+                  "Company C",
+                  "$3.2M",
+                  "20%",
+                  "32%"
+                ],
+                [
+                  "Our Company",
+                  "$1.2M",
+                  "35%",
+                  "12%"
+                ]
+              ]
+            },
             "type": "object",
             "properties": {
               "headers": {
@@ -809,6 +1041,7 @@
           },
           "description": {
             "description": "Descriptive text that appears below the table",
+            "default": "This comparison shows our competitive position in the market. While we currently have a smaller market share, our growth rate significantly exceeds competitors, indicating strong potential for future expansion.",
             "type": "string",
             "minLength": 10,
             "maxLength": 200
@@ -832,6 +1065,58 @@
         "properties": {
           "sections": {
             "description": "List of table of contents sections",
+            "default": [
+              {
+                "number": 1,
+                "title": "Problem",
+                "pageNumber": "03"
+              },
+              {
+                "number": 2,
+                "title": "Solution",
+                "pageNumber": "04"
+              },
+              {
+                "number": 3,
+                "title": "Product Overview",
+                "pageNumber": "05"
+              },
+              {
+                "number": 4,
+                "title": "Market Size",
+                "pageNumber": "06"
+              },
+              {
+                "number": 5,
+                "title": "Market Validation",
+                "pageNumber": "07"
+              },
+              {
+                "number": 6,
+                "title": "Company Traction",
+                "pageNumber": "08"
+              },
+              {
+                "number": 7,
+                "title": "Product Performance",
+                "pageNumber": "09"
+              },
+              {
+                "number": 8,
+                "title": "Business Model",
+                "pageNumber": "10"
+              },
+              {
+                "number": 9,
+                "title": "Competitive Advantage",
+                "pageNumber": "11"
+              },
+              {
+                "number": 10,
+                "title": "Team Member",
+                "pageNumber": "12"
+              }
+            ],
             "type": "array",
             "items": {
               "type": "object",
@@ -879,18 +1164,58 @@
         "properties": {
           "title": {
             "description": "Main title of the slide",
+            "default": "Our Team Members",
             "type": "string",
             "minLength": 3,
             "maxLength": 40
           },
           "companyDescription": {
             "description": "Company description or team introduction text",
+            "default": "Ginyard International Co. is a leading provider of innovative digital solutions tailored for businesses. Our mission is to empower organizations to achieve their goals through cutting-edge technology and strategic partnerships.",
             "type": "string",
             "minLength": 10,
             "maxLength": 150
           },
           "teamMembers": {
             "description": "List of team members with their information",
+            "default": [
+              {
+                "name": "Juliana Silva",
+                "position": "CEO",
+                "description": "Strategic leader with 15+ years experience in digital transformation and business growth.",
+                "image": {
+                  "__image_url__": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                  "__image_prompt__": "Professional businesswoman CEO headshot"
+                }
+              },
+              {
+                "name": "Daniel Gallego",
+                "position": "CTO",
+                "description": "Technology expert specializing in scalable solutions and innovative software architecture.",
+                "image": {
+                  "__image_url__": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                  "__image_prompt__": "Professional businessman CTO headshot"
+                }
+              },
+              {
+                "name": "Ketut Susilo",
+                "position": "COO",
+                "description": "Operations leader focused on efficiency, process optimization, and team development.",
+                "image": {
+                  "__image_url__": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                  "__image_prompt__": "Professional businessman COO headshot"
+                }
+              },
+              {
+                "name": "Anna Robertson",
+                "position": "CMO",
+                "description": "Marketing strategist with expertise in brand development and customer engagement.",
+                "image": {
+                  "__image_url__": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                  "__image_prompt__": "Professional businesswoman CMO headshot"
+                }
+              }
+            ],
             "minItems": 2,
             "maxItems": 4,
             "type": "array",

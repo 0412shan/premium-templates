@@ -1,0 +1,1118 @@
+{
+  "name": "health-wellness",
+  "ordered": true,
+  "slides": [
+    {
+      "id": "health-wellness:health-cover",
+      "name": "01. Healthcare Cover",
+      "description": "Clean, teal-themed cover.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "year": {
+            "default": "2024",
+            "type": "string"
+          },
+          "title": {
+            "default": "Annual Impact Report",
+            "type": "string"
+          },
+          "subtitle": {
+            "default": "Advancing Health for Everyone, Everywhere.",
+            "type": "string"
+          },
+          "bg_image": {
+            "default": {
+              "__image_url__": "https://images.pexels.com/photos/356040/pexels-photo-356040.jpeg",
+              "__image_prompt__": "doctor holding hands with patient"
+            },
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "URL",
+                "default": "https://images.pexels.com/photos/356040/pexels-photo-356040.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Prompt",
+                "default": "doctor holding hands with patient",
+                "type": "string"
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "year",
+          "title",
+          "subtitle",
+          "bg_image"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "health-wellness:health-mission",
+      "name": "02. Mission Statement",
+      "description": "Centered text with DNA background.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "heading": {
+            "default": "Our Mission",
+            "type": "string"
+          },
+          "mission": {
+            "default": "To improve lives by delivering innovative medicines and compassionate care.",
+            "type": "string"
+          },
+          "values": {
+            "default": [
+              "Patient Focus",
+              "Innovation",
+              "Integrity"
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "heading",
+          "mission",
+          "values"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "health-wellness:health-map",
+      "name": "03. Global Health Reach",
+      "description": "World map with pulse points.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Global Reach",
+            "type": "string"
+          },
+          "description": {
+            "default": "Serving over 10 million patients across 5 continents.",
+            "type": "string"
+          },
+          "stats": {
+            "default": [
+              {
+                "val": "10M+",
+                "label": "Patients Served"
+              },
+              {
+                "val": "50+",
+                "label": "Countries"
+              },
+              {
+                "val": "200+",
+                "label": "R&D Labs"
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "val": {
+                  "default": "10M+",
+                  "type": "string"
+                },
+                "label": {
+                  "default": "Patients Served",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "val",
+                "label"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "description",
+          "stats"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "health-wellness:health-pipeline",
+      "name": "04. Drug/Tech Pipeline",
+      "description": "Gantt style funnel for R&D phases.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Innovation Pipeline",
+            "type": "string"
+          },
+          "stages": {
+            "default": [
+              "Discovery",
+              "Pre-Clinical",
+              "Phase I",
+              "Phase II",
+              "Phase III",
+              "Approval"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "drugs": {
+            "default": [
+              {
+                "name": "Cardio-X",
+                "area": "Cardiology",
+                "stage_idx": 4
+              },
+              {
+                "name": "Neuro-Z",
+                "area": "Neurology",
+                "stage_idx": 2
+              },
+              {
+                "name": "Immuno-A",
+                "area": "Oncology",
+                "stage_idx": 3
+              },
+              {
+                "name": "Vax-B",
+                "area": "Vaccines",
+                "stage_idx": 1
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "default": "Drug Name",
+                  "type": "string"
+                },
+                "area": {
+                  "default": "Therapeutic Area",
+                  "type": "string"
+                },
+                "stage_idx": {
+                  "default": 2,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "name",
+                "area",
+                "stage_idx"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "stages",
+          "drugs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "health-wellness:health-trials",
+      "name": "05. Clinical Trials Stats",
+      "description": "Grid of trial metrics.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Clinical Excellence",
+            "type": "string"
+          },
+          "stats": {
+            "default": [
+              {
+                "val": "45",
+                "label": "Active Trials",
+                "color": "teal"
+              },
+              {
+                "val": "12k",
+                "label": "Participants",
+                "color": "blue"
+              },
+              {
+                "val": "92%",
+                "label": "Retention Rate",
+                "color": "indigo"
+              },
+              {
+                "val": "15",
+                "label": "Countries",
+                "color": "cyan"
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "val": {
+                  "default": "0",
+                  "type": "string"
+                },
+                "label": {
+                  "default": "Metric",
+                  "type": "string"
+                },
+                "color": {
+                  "default": "teal",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "val",
+                "label",
+                "color"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "stats"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "health-wellness:health-story",
+      "name": "06. Patient Success Story",
+      "description": "Photo and quote for patient story.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "quote": {
+            "default": "Thanks to this new therapy, I have my life back. I can play with my grandchildren again.",
+            "type": "string"
+          },
+          "name": {
+            "default": "Maria Gonzales",
+            "type": "string"
+          },
+          "condition": {
+            "default": "Recovered from Heart Failure",
+            "type": "string"
+          },
+          "image": {
+            "default": "https://images.pexels.com/photos/1729931/pexels-photo-1729931.jpeg",
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "quote",
+          "name",
+          "condition",
+          "image"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "health-wellness:health-quality",
+      "name": "07. Quality Metrics",
+      "description": "Checklist style quality stats.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Uncompromising Quality",
+            "type": "string"
+          },
+          "metrics": {
+            "default": [
+              {
+                "label": "Patient Satisfaction",
+                "val": "98%"
+              },
+              {
+                "label": "Successful Surgeries",
+                "val": "99.5%"
+              },
+              {
+                "label": "ISO 13485 Certified",
+                "val": "Yes"
+              },
+              {
+                "label": "FDA Inspections Passed",
+                "val": "100%"
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "default": "Metric",
+                  "type": "string"
+                },
+                "val": {
+                  "default": "99%",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label",
+                "val"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "metrics"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "health-wellness:health-digital",
+      "name": "08. Digital Health Utilization",
+      "description": "Line chart for telehealth adoption.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Digital Health Adoption",
+            "type": "string"
+          },
+          "data": {
+            "default": [
+              {
+                "year": "2019",
+                "users": 100
+              },
+              {
+                "year": "2020",
+                "users": 500
+              },
+              {
+                "year": "2021",
+                "users": 800
+              },
+              {
+                "year": "2022",
+                "users": 950
+              },
+              {
+                "year": "2023",
+                "users": 1200
+              }
+            ],
+            "minItems": 5,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "year": {
+                  "type": "string"
+                },
+                "users": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "year",
+                "users"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "data"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "health-wellness:health-green",
+      "name": "09. Green Hospital Stats",
+      "description": "Bar chart for energy savings.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Sustainable Operations",
+            "type": "string"
+          },
+          "data": {
+            "default": [
+              {
+                "category": "Energy Saved",
+                "value": 25
+              },
+              {
+                "category": "Water Saved",
+                "value": 40
+              },
+              {
+                "category": "CO2 Reduced",
+                "value": 30
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "category": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "category",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "data"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "health-wellness:health-waste",
+      "name": "10. Medical Waste Management",
+      "description": "Donut chart for waste types.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Medical Waste Disposal",
+            "type": "string"
+          },
+          "data": {
+            "default": [
+              {
+                "name": "Incineration",
+                "value": 30,
+                "color": "#EF4444"
+              },
+              {
+                "name": "Sterilization",
+                "value": 50,
+                "color": "#3B82F6"
+              },
+              {
+                "name": "Recycling",
+                "value": 20,
+                "color": "#10B981"
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                },
+                "color": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "value",
+                "color"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "data"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "health-wellness:health-supply",
+      "name": "11. Cold Chain Logistics",
+      "description": "Flowchart for temperature controlled supply.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Resilient Supply Chain",
+            "type": "string"
+          },
+          "stages": {
+            "default": [
+              {
+                "label": "Manufacturing",
+                "temp": "Controlled Room Temp"
+              },
+              {
+                "label": "Cold Storage Hub",
+                "temp": "-20°C Deep Freeze"
+              },
+              {
+                "label": "Specialized Transport",
+                "temp": "2-8°C Refrigerated"
+              },
+              {
+                "label": "Patient Delivery",
+                "temp": "Last Mile Secure"
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "default": "Stage",
+                  "type": "string"
+                },
+                "temp": {
+                  "default": "-20°C",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label",
+                "temp"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "stages"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "health-wellness:health-training",
+      "name": "12. Medical Training",
+      "description": "Stats for staff development.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Investing in Expertise",
+            "type": "string"
+          },
+          "hours": {
+            "default": "40 Hours",
+            "type": "string"
+          },
+          "staff": {
+            "default": "2,500+ Staff",
+            "type": "string"
+          },
+          "programs": {
+            "default": [
+              "Clinical Leadership",
+              "Advanced Trauma Life Support",
+              "Digital Health Certification"
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "hours",
+          "staff",
+          "programs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "health-wellness:health-diversity",
+      "name": "13. Diverse Care Teams",
+      "description": "Gender and ethnicity charts.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Diversity in Care",
+            "type": "string"
+          },
+          "gender": {
+            "default": [
+              {
+                "name": "Female",
+                "value": 65,
+                "color": "#EC4899"
+              },
+              {
+                "name": "Male",
+                "value": 35,
+                "color": "#3B82F6"
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                },
+                "color": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "value",
+                "color"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "gender"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "health-wellness:health-community",
+      "name": "14. Community Health",
+      "description": "Grid of community initiatives.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Community Engagement",
+            "type": "string"
+          },
+          "programs": {
+            "default": [
+              {
+                "title": "Mobile Cancer Screening",
+                "impact": "5,000 Screenings",
+                "icon": "🚌"
+              },
+              {
+                "title": "Healthy Kids Nutrition",
+                "impact": "10,000 Meals",
+                "icon": "🍎"
+              },
+              {
+                "title": "Mental Health Hotline",
+                "impact": "24/7 Support",
+                "icon": "📞"
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "default": "Program",
+                  "type": "string"
+                },
+                "impact": {
+                  "default": "Impact",
+                  "type": "string"
+                },
+                "icon": {
+                  "default": "❤️",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "impact",
+                "icon"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "programs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "health-wellness:health-equity",
+      "name": "15. Health Equity Heatmap",
+      "description": "Map showing underserved areas.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Bridging the Gap",
+            "type": "string"
+          },
+          "subtitle": {
+            "default": "Targeting underserved regions to ensure equitable access.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "subtitle"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "health-wellness:health-pandemic",
+      "name": "16. Pandemic Response",
+      "description": "Timeline of rapid response.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Crisis Response Timeline",
+            "type": "string"
+          },
+          "events": {
+            "default": [
+              {
+                "month": "Jan",
+                "action": "Emergency Task Force Activated"
+              },
+              {
+                "month": "Mar",
+                "action": "Telehealth Capacity Double"
+              },
+              {
+                "month": "Jun",
+                "action": "Vaccine Distribution Hubs Live"
+              },
+              {
+                "month": "Dec",
+                "action": "1 Million Doses Administered"
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "month": {
+                  "default": "Month",
+                  "type": "string"
+                },
+                "action": {
+                  "default": "Action Taken",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "month",
+                "action"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "events"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "health-wellness:health-ethics",
+      "name": "17. Bioethics & Compliance",
+      "description": "Text blocks for ethical standards.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Ethics & Compliance",
+            "type": "string"
+          },
+          "points": {
+            "default": [
+              {
+                "title": "Patient Privacy (HIPAA/GDPR)",
+                "desc": "Rigorous data protection protocols for all patient records."
+              },
+              {
+                "title": "Clinical Integrity",
+                "desc": "Transparent reporting of all trial results, regardless of outcome."
+              },
+              {
+                "title": "Anti-Bribery",
+                "desc": "Zero tolerance policy for corruption in global procurement."
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "default": "Standard",
+                  "type": "string"
+                },
+                "desc": {
+                  "default": "Description",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "desc"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "points"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "health-wellness:health-board",
+      "name": "18. Medical Advisory Board",
+      "description": "Photos of doctors/directors.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Medical Advisory Board",
+            "type": "string"
+          },
+          "members": {
+            "default": [
+              {
+                "name": "Dr. Alicia Vance",
+                "title": "Chief Medical Officer",
+                "image": "https://images.pexels.com/photos/4173251/pexels-photo-4173251.jpeg"
+              },
+              {
+                "name": "Dr. James Wilson",
+                "title": "Head of Oncology",
+                "image": "https://images.pexels.com/photos/5452293/pexels-photo-5452293.jpeg"
+              },
+              {
+                "name": "Dr. Sato Tanaka",
+                "title": "VP of Research",
+                "image": "https://images.pexels.com/photos/4173239/pexels-photo-4173239.jpeg"
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "default": "Dr. Name",
+                  "type": "string"
+                },
+                "title": {
+                  "default": "Title",
+                  "type": "string"
+                },
+                "image": {
+                  "default": "https://images.pexels.com/photos/4173251/pexels-photo-4173251.jpeg",
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "name",
+                "title",
+                "image"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "members"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "health-wellness:health-finance",
+      "name": "19. R&D Investment",
+      "description": "Simple bar chart.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Reinvesting in Innovation",
+            "type": "string"
+          },
+          "data": {
+            "default": [
+              {
+                "year": "2019",
+                "investment": 15
+              },
+              {
+                "year": "2020",
+                "investment": 18
+              },
+              {
+                "year": "2021",
+                "investment": 22
+              },
+              {
+                "year": "2022",
+                "investment": 20
+              },
+              {
+                "year": "2023",
+                "investment": 25
+              }
+            ],
+            "minItems": 5,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "year": {
+                  "type": "string"
+                },
+                "investment": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "year",
+                "investment"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "data"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "health-wellness:health-back",
+      "name": "20. Back Cover",
+      "description": "Contact and emergency info.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "contact_text": {
+            "default": "For medical inquiries:",
+            "type": "string"
+          },
+          "email": {
+            "default": "medinfo@healthcorp.com",
+            "type": "string"
+          },
+          "emergency": {
+            "default": "24/7 Patient Hotline: 1-800-HEALTH-01",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contact_text",
+          "email",
+          "emergency"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

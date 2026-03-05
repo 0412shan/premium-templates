@@ -21,9 +21,9 @@
                     {
                         "type": "text",
                         "field": "msg_body",
-                        "maxWords": 300,
+                        "maxWords": 200,
                         "overflow": "scroll",
-                        "defaultValue": "Sustainability is not just a buzzword for us. It is the cornerstone of our business strategy..."
+                        "defaultValue": "Sustainability is not just a buzzword for us..."
                     },
                     {
                         "type": "text",

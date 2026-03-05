@@ -1,7 +1,37 @@
 {
   "name": "insurance-style",
-  "ordered": true,
+  "ordered": false,
   "slides": [
+    {
+      "id": "insurance-style:back-cover",
+      "name": "Report Back Cover",
+      "description": "Soft ending page.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "description": "Main heading text. Max 10 words",
+            "default": "Thank You for Your Trust",
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 70
+          },
+          "info": {
+            "description": "Descriptive text. Max 40 words",
+            "default": "Mercuries Life Insurance | CSR Department | www.mli.com.tw",
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 280
+          }
+        },
+        "required": [
+          "title",
+          "info"
+        ],
+        "additionalProperties": false
+      }
+    },
     {
       "id": "insurance-style:cover",
       "name": "Insurance CSR Cover",
@@ -12,15 +42,18 @@
         "properties": {
           "hero": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "happy multigenerational asian family bright park sunlight natural authentic",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -34,12 +67,14 @@
           },
           "title": {
             "description": "Main heading text. Max 10 words",
+            "default": "Protecting What Matters",
             "type": "string",
             "minLength": 5,
             "maxLength": 70
           },
           "subtitle": {
             "description": "Descriptive text. Max 15 words",
+            "default": "2024 Corporate Social Responsibility Report",
             "type": "string",
             "minLength": 10,
             "maxLength": 105
@@ -54,24 +89,27 @@
       }
     },
     {
-      "id": "insurance-style:toc",
-      "name": "Table of Contents",
-      "description": "Soft layout for chapter listing.",
+      "id": "insurance-style:full-image-quote",
+      "name": "Inspirational Quote",
+      "description": "Full background image with overlay text.",
       "json_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
-          "side_img": {
+          "bg": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "warm sunrise landscape peaceful view mountains",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -83,45 +121,25 @@
             ],
             "additionalProperties": false
           },
-          "title": {
+          "quote": {
             "description": "Main heading text. Max 10 words",
+            "default": "'To give real service you must add something which cannot be bought or measured with money.'",
             "type": "string",
             "minLength": 5,
             "maxLength": 70
           },
-          "list": {
-            "description": "List of bullet points",
-            "minItems": 1,
-            "maxItems": 5,
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "title": {
-                  "description": "Bullet title",
-                  "type": "string",
-                  "minLength": 3,
-                  "maxLength": 30
-                },
-                "description": {
-                  "description": "Bullet description",
-                  "type": "string",
-                  "minLength": 10,
-                  "maxLength": 150
-                }
-              },
-              "required": [
-                "title",
-                "description"
-              ],
-              "additionalProperties": false
-            }
+          "author": {
+            "description": "Descriptive text. Max 10 words",
+            "default": "- Douglas Adams",
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 70
           }
         },
         "required": [
-          "side_img",
-          "title",
-          "list"
+          "bg",
+          "quote",
+          "author"
         ],
         "additionalProperties": false
       }
@@ -136,21 +154,25 @@
         "properties": {
           "heading": {
             "description": "Main heading text. Max 10 words",
+            "default": "Our Commitment",
             "type": "string",
             "minLength": 5,
             "maxLength": 70
           },
           "img_1": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "community volunteers working together",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -164,21 +186,25 @@
           },
           "desc_1": {
             "description": "Descriptive text. Max 50 words",
+            "default": "Community Support Programs",
             "type": "string",
             "minLength": 10,
             "maxLength": 350
           },
           "img_2": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "doctor consultation senior citizen care",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -192,21 +218,25 @@
           },
           "desc_2": {
             "description": "Descriptive text. Max 50 words",
+            "default": "Elderly Care Initiatives",
             "type": "string",
             "minLength": 10,
             "maxLength": 350
           },
           "img_3": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "planting trees green environmental park",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -220,6 +250,7 @@
           },
           "desc_3": {
             "description": "Descriptive text. Max 50 words",
+            "default": "Environmental Stewardship",
             "type": "string",
             "minLength": 10,
             "maxLength": 350
@@ -238,30 +269,27 @@
       }
     },
     {
-      "id": "insurance-style:insurance-care-layout",
-      "name": "Insurance CSR Report",
-      "description": "Warm and human-centric layout for corporate social responsibility reports.",
+      "id": "insurance-style:toc",
+      "name": "Table of Contents",
+      "description": "Soft layout for chapter listing.",
       "json_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
-          "main_title": {
-            "description": "Main heading text. Max 10 words",
-            "type": "string",
-            "minLength": 5,
-            "maxLength": 70
-          },
-          "hero_image": {
+          "side_img": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "soft orange gradient abstract waves warm",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -273,8 +301,29 @@
             ],
             "additionalProperties": false
           },
-          "csr_highlights": {
-            "description": "List of bullet points with icons",
+          "title": {
+            "description": "Main heading text. Max 10 words",
+            "default": "Contents",
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 70
+          },
+          "list": {
+            "description": "List of bullet points",
+            "default": [
+              {
+                "title": "Point One",
+                "description": "Description for the first point"
+              },
+              {
+                "title": "Point Two",
+                "description": "Description for the second point"
+              },
+              {
+                "title": "Point Three",
+                "description": "Description for the third point"
+              }
+            ],
             "minItems": 1,
             "maxItems": 5,
             "type": "array",
@@ -283,35 +332,17 @@
               "properties": {
                 "title": {
                   "description": "Bullet title",
+                  "default": "Point",
                   "type": "string",
                   "minLength": 3,
                   "maxLength": 30
                 },
                 "description": {
                   "description": "Bullet description",
+                  "default": "Description text",
                   "type": "string",
                   "minLength": 10,
                   "maxLength": 150
-                },
-                "icon": {
-                  "type": "object",
-                  "properties": {
-                    "__icon_url__": {
-                      "description": "Icon URL",
-                      "type": "string"
-                    },
-                    "__icon_query__": {
-                      "description": "Icon search query",
-                      "type": "string",
-                      "minLength": 2,
-                      "maxLength": 20
-                    }
-                  },
-                  "required": [
-                    "__icon_url__",
-                    "__icon_query__"
-                  ],
-                  "additionalProperties": false
                 }
               },
               "required": [
@@ -320,114 +351,12 @@
               ],
               "additionalProperties": false
             }
-          },
-          "bg_pattern": {
-            "description": "Image with URL and prompt",
-            "type": "object",
-            "properties": {
-              "__image_url__": {
-                "description": "Image URL",
-                "type": "string",
-                "format": "uri"
-              },
-              "__image_prompt__": {
-                "description": "Image generation prompt",
-                "type": "string",
-                "minLength": 10,
-                "maxLength": 100
-              }
-            },
-            "required": [
-              "__image_url__",
-              "__image_prompt__"
-            ],
-            "additionalProperties": false
           }
         },
         "required": [
-          "main_title",
-          "hero_image",
-          "csr_highlights",
-          "bg_pattern"
-        ],
-        "additionalProperties": false
-      }
-    },
-    {
-      "id": "insurance-style:full-image-quote",
-      "name": "Inspirational Quote",
-      "description": "Full background image with overlay text.",
-      "json_schema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "type": "object",
-        "properties": {
-          "bg": {
-            "description": "Image with URL and prompt",
-            "type": "object",
-            "properties": {
-              "__image_url__": {
-                "description": "Image URL",
-                "type": "string",
-                "format": "uri"
-              },
-              "__image_prompt__": {
-                "description": "Image generation prompt",
-                "type": "string",
-                "minLength": 10,
-                "maxLength": 100
-              }
-            },
-            "required": [
-              "__image_url__",
-              "__image_prompt__"
-            ],
-            "additionalProperties": false
-          },
-          "quote": {
-            "description": "Main heading text. Max 10 words",
-            "type": "string",
-            "minLength": 5,
-            "maxLength": 70
-          },
-          "author": {
-            "description": "Descriptive text. Max 10 words",
-            "type": "string",
-            "minLength": 10,
-            "maxLength": 70
-          }
-        },
-        "required": [
-          "bg",
-          "quote",
-          "author"
-        ],
-        "additionalProperties": false
-      }
-    },
-    {
-      "id": "insurance-style:back-cover",
-      "name": "Report Back Cover",
-      "description": "Soft ending page.",
-      "json_schema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "type": "object",
-        "properties": {
-          "title": {
-            "description": "Main heading text. Max 10 words",
-            "type": "string",
-            "minLength": 5,
-            "maxLength": 70
-          },
-          "info": {
-            "description": "Descriptive text. Max 40 words",
-            "type": "string",
-            "minLength": 10,
-            "maxLength": 280
-          }
-        },
-        "required": [
+          "side_img",
           "title",
-          "info"
+          "list"
         ],
         "additionalProperties": false
       }

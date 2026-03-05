@@ -1,0 +1,523 @@
+Found 27 templates: agri-food, corporate-professional, creative-agency, creative-vibrant, custom, cyber-punk, esg-full-report, finance-trust, general, global-logistics, health-wellness, hospitality, insurance-style, manufacturing-industrial, minimal-luxury, modern, modern-minimalist, my-template, nature-organic, new, real-estate, retail-lifestyle, standard, swift, tech-innovator, tech-saas, tsmc-style
+
+Processing template: agri-food (20 layouts)
+  ??01_agri-coverLayout.tsx -> agri-food:agri-cover
+  ??02_agri-letterLayout.tsx -> agri-food:agri-letter
+  ??03_agri-mapLayout.tsx -> agri-food:agri-map
+  ??04_agri-regenLayout.tsx -> agri-food:agri-regen
+  ??05_agri-soilLayout.tsx -> agri-food:agri-soil
+  ??06_agri-waterLayout.tsx -> agri-food:agri-water
+  ??07_agri-bioLayout.tsx -> agri-food:agri-bio
+  ??08_agri-fertilizerLayout.tsx -> agri-food:agri-fertilizer
+  ??09_agri-fairtradeLayout.tsx -> agri-food:agri-fairtrade
+  ??10_agri-trainLayout.tsx -> agri-food:agri-train
+  ??11_agri-productLayout.tsx -> agri-food:agri-product
+  ??12_agri-qualityLayout.tsx -> agri-food:agri-quality
+  ??13_agri-packagingLayout.tsx -> agri-food:agri-packaging
+  ??14_agri-transportLayout.tsx -> agri-food:agri-transport
+  ??15_agri-upcycleLayout.tsx -> agri-food:agri-upcycle
+  ??16_agri-growthLayout.tsx -> agri-food:agri-growth
+  ??17_agri-cleanwaterLayout.tsx -> agri-food:agri-cleanwater
+  ??18_agri-futureLayout.tsx -> agri-food:agri-future
+  ??19_agri-pledgeLayout.tsx -> agri-food:agri-pledge
+  ??20_agri-backLayout.tsx -> agri-food:agri-back
+  Saved: C:\Users\User\Desktop\presenton\servers\nextjs\generated\schemas\agri-food.json (20 slides)
+
+Processing template: corporate-professional (10 layouts)
+  ??01_corp-coverLayout.tsx -> corporate-professional:corp-cover
+  ??02_corp-tocLayout.tsx -> corporate-professional:corp-toc
+  ??03_corp-letterLayout.tsx -> corporate-professional:corp-letter
+  ??04_corp-teamLayout.tsx -> corporate-professional:corp-team
+  ??05_corp-structureLayout.tsx -> corporate-professional:corp-structure
+  ??06_corp-statsLayout.tsx -> corporate-professional:corp-stats
+  ??07_corp-chartsLayout.tsx -> corporate-professional:corp-charts
+  ??08_corp-projectLayout.tsx -> corporate-professional:corp-project
+  ??09_corp-timelineLayout.tsx -> corporate-professional:corp-timeline
+  ??10_corp-backLayout.tsx -> corporate-professional:corp-back
+  Saved: C:\Users\User\Desktop\presenton\servers\nextjs\generated\schemas\corporate-professional.json (10 slides)
+
+Processing template: creative-agency (3 layouts)
+  ??01-coverLayout.tsx -> creative-agency:01_cover
+  ??02-team-bubblesLayout.tsx -> creative-agency:02_team_bubbles
+  ??03-portfolio-gridLayout.tsx -> creative-agency:03_portfolio_grid
+  Saved: C:\Users\User\Desktop\presenton\servers\nextjs\generated\schemas\creative-agency.json (3 slides)
+
+Processing template: creative-vibrant (10 layouts)
+  ??01_vibrant-coverLayout.tsx -> creative-vibrant:vibrant-cover
+  ??02_vibrant-tocLayout.tsx -> creative-vibrant:vibrant-toc
+  ??03_vibrant-letterLayout.tsx -> creative-vibrant:vibrant-letter
+  ??04_vibrant-teamLayout.tsx -> creative-vibrant:vibrant-team
+  ??05_vibrant-impactLayout.tsx -> creative-vibrant:vibrant-impact
+  ??06_vibrant-storyLayout.tsx -> creative-vibrant:vibrant-story
+  ??07_vibrant-visionLayout.tsx -> creative-vibrant:vibrant-vision
+  ??08_vibrant-galleryLayout.tsx -> creative-vibrant:vibrant-gallery
+  ??09_vibrant-actionLayout.tsx -> creative-vibrant:vibrant-action
+  ??10_vibrant-backLayout.tsx -> creative-vibrant:vibrant-back
+  Saved: C:\Users\User\Desktop\presenton\servers\nextjs\generated\schemas\creative-vibrant.json (10 slides)
+
+Processing template: custom (9 layouts)
+  ??data-tableLayout.tsx -> custom:data-table
+  ??gri-index-tableLayout.tsx -> custom:gri-index-table
+  ??hero-overlayLayout.tsx -> custom:hero-overlay
+  ??image-left-text-rightLayout.tsx -> custom:image-left-text-right
+  ??insurance-care-layoutLayout.tsx -> custom:insurance-care-layout
+  ??metrics-with-chartLayout.tsx -> custom:metrics-with-chart
+  ??sdgs-icons-gridLayout.tsx -> custom:sdgs-icons-grid
+  ??title-bullets-imageLayout.tsx -> custom:title-bullets-image
+  ??tsmc-metrics-chartLayout.tsx -> custom:tsmc-metrics-chart
+  Saved: C:\Users\User\Desktop\presenton\servers\nextjs\generated\schemas\custom.json (9 slides)
+
+Processing template: cyber-punk (3 layouts)
+  ??01-coverLayout.tsx -> cyber-punk:01_cover
+  ??02-grid-featuresLayout.tsx -> cyber-punk:02_grid_features
+  ??Error processing 03-data-streamLayout.tsx: Error [TransformError]: Transform failed with 1 error:
+C:\Users\User\Desktop\presenton\servers\nextjs\presentation-templates\cyber-punk\03-data-streamLayout.tsx:50:75: ERROR: Unterminated string literal
+    at failureErrorWithLog (C:\Users\User\Desktop\presenton\servers\nextjs\node_modules\tsx\node_modules\esbuild\lib\main.js:1467:15)
+    at C:\Users\User\Desktop\presenton\servers\nextjs\node_modules\tsx\node_modules\esbuild\lib\main.js:736:50
+    at responseCallbacks.<computed> (C:\Users\User\Desktop\presenton\servers\nextjs\node_modules\tsx\node_modules\esbuild\lib\main.js:603:9)
+    at handleIncomingPacket (C:\Users\User\Desktop\presenton\servers\nextjs\node_modules\tsx\node_modules\esbuild\lib\main.js:658:12)
+    at Socket.readFromStdout (C:\Users\User\Desktop\presenton\servers\nextjs\node_modules\tsx\node_modules\esbuild\lib\main.js:581:7)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+    at Readable.push (node:internal/streams/readable:390:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+  Saved: C:\Users\User\Desktop\presenton\servers\nextjs\generated\schemas\cyber-punk.json (2 slides)
+
+Processing template: esg-full-report (28 layouts)
+  ??01_esg-coverLayout.tsx -> esg-full-report:esg-cover
+  ??02_esg-scopeLayout.tsx -> esg-full-report:esg-scope
+  ??03_esg-stakeholderLayout.tsx -> esg-full-report:esg-stakeholder
+  ??04_esg-matrixLayout.tsx -> esg-full-report:esg-matrix
+  ??05_esg-sdgsLayout.tsx -> esg-full-report:esg-sdgs
+  ??06_esg-letterLayout.tsx -> esg-full-report:esg-letter
+  ??07_esg-strategyLayout.tsx -> esg-full-report:esg-strategy
+  ??08_esg-govLayout.tsx -> esg-full-report:esg-gov
+  ??09_esg-valueLayout.tsx -> esg-full-report:esg-value
+  ??10_esg-kpiLayout.tsx -> esg-full-report:esg-kpi
+  ??11_esg-tcfdLayout.tsx -> esg-full-report:esg-tcfd
+  ??12_esg-ghgLayout.tsx -> esg-full-report:esg-ghg
+  ??13_esg-energyLayout.tsx -> esg-full-report:esg-energy
+  ??14_esg-waterLayout.tsx -> esg-full-report:esg-water
+  ??15_esg-wasteLayout.tsx -> esg-full-report:esg-waste
+  ??16_esg-supplyLayout.tsx -> esg-full-report:esg-supply
+  ??17_esg-humanLayout.tsx -> esg-full-report:esg-human
+  ??18_esg-deiLayout.tsx -> esg-full-report:esg-dei
+  ??19_esg-socialLayout.tsx -> esg-full-report:esg-social
+  ??20_esg-indexLayout.tsx -> esg-full-report:esg-index
+  ??back-coverLayout.tsx -> esg-full-report:back-cover
+  ??coverLayout.tsx -> esg-full-report:cover
+  ??environment-chartLayout.tsx -> esg-full-report:environment-chart
+  ??gri-appendixLayout.tsx -> esg-full-report:gri-appendix
+  ??kpi-highlightsLayout.tsx -> esg-full-report:kpi-highlights
+  ??materiality-matrixLayout.tsx -> esg-full-report:materiality-matrix
+  ??social-impactLayout.tsx -> esg-full-report:social-impact
+  ??tocLayout.tsx -> esg-full-report:toc
+  Saved: C:\Users\User\Desktop\presenton\servers\nextjs\generated\schemas\esg-full-report.json (28 slides)
+
+Processing template: finance-trust (22 layouts)
+  ??01_fin-coverLayout.tsx -> finance-trust:fin-cover
+  ??02_fin-highlightsLayout.tsx -> finance-trust:fin-highlights
+  ??03_fin-letterLayout.tsx -> finance-trust:fin-letter
+  ??04_fin-modelLayout.tsx -> finance-trust:fin-model
+  ??05_fin-greenLayout.tsx -> finance-trust:fin-green
+  ??06_fin-portfolioLayout.tsx -> finance-trust:fin-portfolio
+  ??07_fin-digitalLayout.tsx -> finance-trust:fin-digital
+  ??08_fin-riskLayout.tsx -> finance-trust:fin-risk
+  ??09_fin-inclusionLayout.tsx -> finance-trust:fin-inclusion
+  ??10_fin-govLayout.tsx -> finance-trust:fin-gov
+  ??11_fin-tcfdLayout.tsx -> finance-trust:fin-tcfd
+  ??12_fin-securityLayout.tsx -> finance-trust:fin-security
+  ??13_fin-talentLayout.tsx -> finance-trust:fin-talent
+  ??14_fin-npsLayout.tsx -> finance-trust:fin-nps
+  ??15_fin-networkLayout.tsx -> finance-trust:fin-network
+  ??16_fin-bondsLayout.tsx -> finance-trust:fin-bonds
+  ??17_fin-complianceLayout.tsx -> finance-trust:fin-compliance
+  ??18_fin-outlookLayout.tsx -> finance-trust:fin-outlook
+  ??19_fin-dividendsLayout.tsx -> finance-trust:fin-dividends
+  ??20_fin-backLayout.tsx -> finance-trust:fin-back
+  ??annual-highlightLayout.tsx -> finance-trust:annual-highlight
+  ??coverLayout.tsx -> finance-trust:cover
+  Saved: C:\Users\User\Desktop\presenton\servers\nextjs\generated\schemas\finance-trust.json (22 slides)
+
+Processing template: general (12 layouts)
+  ??BasicInfoSlideLayout.tsx -> general:basic-info-slide
+  ??BulletIconsOnlySlideLayout.tsx -> general:bullet-icons-only-slide
+  ??BulletWithIconsSlideLayout.tsx -> general:bullet-with-icons-slide
+  ??ChartWithBulletsSlideLayout.tsx -> general:chart-with-bullets-slide
+  ??IntroSlideLayout.tsx -> general:general-intro-slide
+  ??MetricsSlideLayout.tsx -> general:metrics-slide
+  ??MetricsWithImageSlideLayout.tsx -> general:metrics-with-image-slide
+  ??NumberedBulletsSlideLayout.tsx -> general:numbered-bullets-slide
+  ??QuoteSlideLayout.tsx -> general:quote-slide
+  ??TableInfoSlideLayout.tsx -> general:table-info-slide
+  ??TableOfContentsSlideLayout.tsx -> general:table-of-contents-slide
+  ??TeamSlideLayout.tsx -> general:team-slide
+  Saved: C:\Users\User\Desktop\presenton\servers\nextjs\generated\schemas\general.json (12 slides)
+
+Processing template: global-logistics (20 layouts)
+  ??01_log-coverLayout.tsx -> global-logistics:log-cover
+  ??02_log-letterLayout.tsx -> global-logistics:log-letter
+  ??03_log-networkLayout.tsx -> global-logistics:log-network
+  ??04_log-evLayout.tsx -> global-logistics:log-ev
+  ??05_log-fuelLayout.tsx -> global-logistics:log-fuel
+  ??06_log-lastmileLayout.tsx -> global-logistics:log-lastmile
+  ??07_log-safetyLayout.tsx -> global-logistics:log-safety
+  ??08_log-riskLayout.tsx -> global-logistics:log-risk
+  ??09_log-packagingLayout.tsx -> global-logistics:log-packaging
+  ??10_log-scope12Layout.tsx -> global-logistics:log-scope12
+  ??11_log-scope3Layout.tsx -> global-logistics:log-scope3
+  ??12_log-diversityLayout.tsx -> global-logistics:log-diversity
+  ??13_log-techLayout.tsx -> global-logistics:log-tech
+  ??14_log-communityLayout.tsx -> global-logistics:log-community
+  ??15_log-revenueLayout.tsx -> global-logistics:log-revenue
+  ??16_log-isoLayout.tsx -> global-logistics:log-iso
+  ??17_log-partnerLayout.tsx -> global-logistics:log-partner
+  ??Error processing 18_log-droneLayout.tsx: Error [TransformError]: Transform failed with 1 error:
+C:\Users\User\Desktop\presenton\servers\nextjs\presentation-templates\global-logistics\18_log-droneLayout.tsx:49:28: ERROR: The character ">" is not valid inside a JSX element
+    at failureErrorWithLog (C:\Users\User\Desktop\presenton\servers\nextjs\node_modules\tsx\node_modules\esbuild\lib\main.js:1467:15)
+    at C:\Users\User\Desktop\presenton\servers\nextjs\node_modules\tsx\node_modules\esbuild\lib\main.js:736:50
+    at responseCallbacks.<computed> (C:\Users\User\Desktop\presenton\servers\nextjs\node_modules\tsx\node_modules\esbuild\lib\main.js:603:9)
+    at handleIncomingPacket (C:\Users\User\Desktop\presenton\servers\nextjs\node_modules\tsx\node_modules\esbuild\lib\main.js:658:12)
+    at Socket.readFromStdout (C:\Users\User\Desktop\presenton\servers\nextjs\node_modules\tsx\node_modules\esbuild\lib\main.js:581:7)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+    at Readable.push (node:internal/streams/readable:390:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+  ??19_log-roadmapLayout.tsx -> global-logistics:log-roadmap
+  ??Error processing 20_log-backLayout.tsx: Error [TransformError]: Transform failed with 1 error:
+C:\Users\User\Desktop\presenton\servers\nextjs\presentation-templates\global-logistics\20_log-backLayout.tsx:44:12: ERROR: The character ">" is not valid inside a JSX element
+    at failureErrorWithLog (C:\Users\User\Desktop\presenton\servers\nextjs\node_modules\tsx\node_modules\esbuild\lib\main.js:1467:15)
+    at C:\Users\User\Desktop\presenton\servers\nextjs\node_modules\tsx\node_modules\esbuild\lib\main.js:736:50
+    at responseCallbacks.<computed> (C:\Users\User\Desktop\presenton\servers\nextjs\node_modules\tsx\node_modules\esbuild\lib\main.js:603:9)
+    at handleIncomingPacket (C:\Users\User\Desktop\presenton\servers\nextjs\node_modules\tsx\node_modules\esbuild\lib\main.js:658:12)
+    at Socket.readFromStdout (C:\Users\User\Desktop\presenton\servers\nextjs\node_modules\tsx\node_modules\esbuild\lib\main.js:581:7)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+    at Readable.push (node:internal/streams/readable:390:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+  Saved: C:\Users\User\Desktop\presenton\servers\nextjs\generated\schemas\global-logistics.json (18 slides)
+
+Processing template: health-wellness (20 layouts)
+  ??01_health-coverLayout.tsx -> health-wellness:health-cover
+  ??02_health-missionLayout.tsx -> health-wellness:health-mission
+  ??03_health-mapLayout.tsx -> health-wellness:health-map
+  ??04_health-pipelineLayout.tsx -> health-wellness:health-pipeline
+  ??05_health-trialsLayout.tsx -> health-wellness:health-trials
+  ??06_health-storyLayout.tsx -> health-wellness:health-story
+  ??07_health-qualityLayout.tsx -> health-wellness:health-quality
+  ??08_health-digitalLayout.tsx -> health-wellness:health-digital
+  ??09_health-greenLayout.tsx -> health-wellness:health-green
+  ??10_health-wasteLayout.tsx -> health-wellness:health-waste
+  ??11_health-supplyLayout.tsx -> health-wellness:health-supply
+  ??12_health-trainingLayout.tsx -> health-wellness:health-training
+  ??13_health-diversityLayout.tsx -> health-wellness:health-diversity
+  ??14_health-communityLayout.tsx -> health-wellness:health-community
+  ??15_health-equityLayout.tsx -> health-wellness:health-equity
+  ??16_health-pandemicLayout.tsx -> health-wellness:health-pandemic
+  ??17_health-ethicsLayout.tsx -> health-wellness:health-ethics
+  ??18_health-boardLayout.tsx -> health-wellness:health-board
+  ??19_health-financeLayout.tsx -> health-wellness:health-finance
+  ??20_health-backLayout.tsx -> health-wellness:health-back
+  Saved: C:\Users\User\Desktop\presenton\servers\nextjs\generated\schemas\health-wellness.json (20 slides)
+
+Processing template: hospitality (20 layouts)
+  ??01_hosp-coverLayout.tsx -> hospitality:hosp-cover
+  ??02_hosp-letterLayout.tsx -> hospitality:hosp-letter
+  ??03_hosp-mapLayout.tsx -> hospitality:hosp-map
+  ??04_hosp-greenkeyLayout.tsx -> hospitality:hosp-greenkey
+  ??05_hosp-foodLayout.tsx -> hospitality:hosp-food
+  ??06_hosp-wasteLayout.tsx -> hospitality:hosp-waste
+  ??07_hosp-plasticLayout.tsx -> hospitality:hosp-plastic
+  ??08_hosp-roomLayout.tsx -> hospitality:hosp-room
+  ??09_hosp-waterLayout.tsx -> hospitality:hosp-water
+  ??10_hosp-teamLayout.tsx -> hospitality:hosp-team
+  ??11_hosp-cultureLayout.tsx -> hospitality:hosp-culture
+  ??12_hosp-wagesLayout.tsx -> hospitality:hosp-wages
+  ??13_hosp-reviewsLayout.tsx -> hospitality:hosp-reviews
+  ??14_hosp-sourcingLayout.tsx -> hospitality:hosp-sourcing
+  ??15_hosp-revparLayout.tsx -> hospitality:hosp-revpar
+  ??16_hosp-awardsLayout.tsx -> hospitality:hosp-awards
+  ??17_hosp-volunteerLayout.tsx -> hospitality:hosp-volunteer
+  ??18_hosp-natureLayout.tsx -> hospitality:hosp-nature
+  ??19_hosp-govLayout.tsx -> hospitality:hosp-gov
+  ??20_hosp-backLayout.tsx -> hospitality:hosp-back
+  Saved: C:\Users\User\Desktop\presenton\servers\nextjs\generated\schemas\hospitality.json (20 slides)
+
+Processing template: insurance-style (5 layouts)
+  ??back-coverLayout.tsx -> insurance-style:back-cover
+  ??coverLayout.tsx -> insurance-style:cover
+  ??full-image-quoteLayout.tsx -> insurance-style:full-image-quote
+  ??highlightsLayout.tsx -> insurance-style:highlights
+  ??tocLayout.tsx -> insurance-style:toc
+  Saved: C:\Users\User\Desktop\presenton\servers\nextjs\generated\schemas\insurance-style.json (5 slides)
+
+Processing template: manufacturing-industrial (20 layouts)
+  ??01_mfg-coverLayout.tsx -> manufacturing-industrial:mfg-cover
+  ??02_mfg-mapLayout.tsx -> manufacturing-industrial:mfg-map
+  ??03_mfg-processLayout.tsx -> manufacturing-industrial:mfg-process
+  ??04_mfg-hseLayout.tsx -> manufacturing-industrial:mfg-hse
+  ??05_mfg-sourcingLayout.tsx -> manufacturing-industrial:mfg-sourcing
+  ??06_mfg-lcaLayout.tsx -> manufacturing-industrial:mfg-lca
+  ??07_mfg-qualityLayout.tsx -> manufacturing-industrial:mfg-quality
+  ??08_mfg-energyLayout.tsx -> manufacturing-industrial:mfg-energy
+  ??09_mfg-waterLayout.tsx -> manufacturing-industrial:mfg-water
+  ??10_mfg-wasteLayout.tsx -> manufacturing-industrial:mfg-waste
+  ??11_mfg-carbonLayout.tsx -> manufacturing-industrial:mfg-carbon
+  ??12_mfg-rndLayout.tsx -> manufacturing-industrial:mfg-rnd
+  ??13_mfg-iotLayout.tsx -> manufacturing-industrial:mfg-iot
+  ??14_mfg-skillsLayout.tsx -> manufacturing-industrial:mfg-skills
+  ??15_mfg-incidentLayout.tsx -> manufacturing-industrial:mfg-incident
+  ??16_mfg-communityLayout.tsx -> manufacturing-industrial:mfg-community
+  ??17_mfg-boardLayout.tsx -> manufacturing-industrial:mfg-board
+  ??18_mfg-riskLayout.tsx -> manufacturing-industrial:mfg-risk
+  ??19_mfg-roadmapLayout.tsx -> manufacturing-industrial:mfg-roadmap
+  ??20_mfg-backLayout.tsx -> manufacturing-industrial:mfg-back
+  Saved: C:\Users\User\Desktop\presenton\servers\nextjs\generated\schemas\manufacturing-industrial.json (20 slides)
+
+Processing template: minimal-luxury (3 layouts)
+  ??Error processing 01-coverLayout.tsx: Error [TransformError]: Transform failed with 1 error:
+C:\Users\User\Desktop\presenton\servers\nextjs\presentation-templates\minimal-luxury\01-coverLayout.tsx:25:54: ERROR: Unterminated string literal
+    at failureErrorWithLog (C:\Users\User\Desktop\presenton\servers\nextjs\node_modules\tsx\node_modules\esbuild\lib\main.js:1467:15)
+    at C:\Users\User\Desktop\presenton\servers\nextjs\node_modules\tsx\node_modules\esbuild\lib\main.js:736:50
+    at responseCallbacks.<computed> (C:\Users\User\Desktop\presenton\servers\nextjs\node_modules\tsx\node_modules\esbuild\lib\main.js:603:9)
+    at handleIncomingPacket (C:\Users\User\Desktop\presenton\servers\nextjs\node_modules\tsx\node_modules\esbuild\lib\main.js:658:12)
+    at Socket.readFromStdout (C:\Users\User\Desktop\presenton\servers\nextjs\node_modules\tsx\node_modules\esbuild\lib\main.js:581:7)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+    at Readable.push (node:internal/streams/readable:390:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+  ??02-gallery-textLayout.tsx -> minimal-luxury:02_gallery_text
+  ??Error processing 03-quote-centerLayout.tsx: Error [TransformError]: Transform failed with 1 error:
+C:\Users\User\Desktop\presenton\servers\nextjs\presentation-templates\minimal-luxury\03-quote-centerLayout.tsx:10:45: ERROR: Expected ")" but found "Simplicity"
+    at failureErrorWithLog (C:\Users\User\Desktop\presenton\servers\nextjs\node_modules\tsx\node_modules\esbuild\lib\main.js:1467:15)
+    at C:\Users\User\Desktop\presenton\servers\nextjs\node_modules\tsx\node_modules\esbuild\lib\main.js:736:50
+    at responseCallbacks.<computed> (C:\Users\User\Desktop\presenton\servers\nextjs\node_modules\tsx\node_modules\esbuild\lib\main.js:603:9)
+    at handleIncomingPacket (C:\Users\User\Desktop\presenton\servers\nextjs\node_modules\tsx\node_modules\esbuild\lib\main.js:658:12)
+    at Socket.readFromStdout (C:\Users\User\Desktop\presenton\servers\nextjs\node_modules\tsx\node_modules\esbuild\lib\main.js:581:7)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+    at Readable.push (node:internal/streams/readable:390:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+  Saved: C:\Users\User\Desktop\presenton\servers\nextjs\generated\schemas\minimal-luxury.json (1 slides)
+
+Processing template: modern (11 layouts)
+  ??1IntroSlideLayout.tsx -> modern:intro-pitchdeck-slide
+  ??2AboutCompanySlideLayout.tsx -> modern:about-company-slide
+  ??3ProblemSlideLayout.tsx -> modern:problem-statement-slide
+  ??4SolutionSlideLayout.tsx -> modern:solution-slide
+  ??5ProductOverviewSlideLayout.tsx -> modern:product-overview-slide
+  ??6MarketSizeSlideLayout.tsx -> modern:market-size-pitchdeck-slide
+  ??7MarketValidationSlideLayout.tsx -> modern:market-validation-slide
+  ??8CompanyTractionSlideLayout.tsx -> modern:company-traction-slide
+  ??9BusinessModelSlideLayout.tsx -> modern:business-model-slide
+  ??z10TeamSlideLayout.tsx -> modern:modern-team-slide
+  ??z11ThankYouSlideLayout.tsx -> modern:thank-you-slide
+  Saved: C:\Users\User\Desktop\presenton\servers\nextjs\generated\schemas\modern.json (11 slides)
+
+Processing template: modern-minimalist (13 layouts)
+  ??01_minimal-coverLayout.tsx -> modern-minimalist:minimal-cover
+  ??02_minimal-tocLayout.tsx -> modern-minimalist:minimal-toc
+  ??03_minimal-contentLayout.tsx -> modern-minimalist:minimal-content
+  ??04_minimal-teamLayout.tsx -> modern-minimalist:minimal-team
+  ??05_minimal-strategyLayout.tsx -> modern-minimalist:minimal-strategy
+  ??06_minimal-statsLayout.tsx -> modern-minimalist:minimal-stats
+  ??07_minimal-chartsLayout.tsx -> modern-minimalist:minimal-charts
+  ??08_minimal-image-textLayout.tsx -> modern-minimalist:minimal-image-text
+  ??09_minimal-grid-textLayout.tsx -> modern-minimalist:minimal-grid-text
+  ??10_minimal-back-coverLayout.tsx -> modern-minimalist:minimal-back-cover
+  ??minimal-contentLayout.tsx -> modern-minimalist:minimal-content
+  ??minimal-coverLayout.tsx -> modern-minimalist:minimal-cover
+  ??minimal-statsLayout.tsx -> modern-minimalist:minimal-stats
+  Saved: C:\Users\User\Desktop\presenton\servers\nextjs\generated\schemas\modern-minimalist.json (13 slides)
+
+Processing template: my-template (1 layouts)
+  ??my-layoutLayout.tsx -> my-template:my-layout
+  Saved: C:\Users\User\Desktop\presenton\servers\nextjs\generated\schemas\my-template.json (1 slides)
+
+Processing template: nature-organic (13 layouts)
+  ??01_organic-coverLayout.tsx -> nature-organic:organic-cover
+  ??02_organic-tocLayout.tsx -> nature-organic:organic-toc
+  ??03_organic-letterLayout.tsx -> nature-organic:organic-letter
+  ??04_organic-teamLayout.tsx -> nature-organic:organic-team
+  ??05_organic-strategyLayout.tsx -> nature-organic:organic-strategy
+  ??06_organic-statsLayout.tsx -> nature-organic:organic-stats
+  ??07_organic-chartsLayout.tsx -> nature-organic:organic-charts
+  ??08_organic-photoLayout.tsx -> nature-organic:organic-photo
+  ??09_organic-initiativesLayout.tsx -> nature-organic:organic-initiatives
+  ??10_organic-back-coverLayout.tsx -> nature-organic:organic-back-cover
+  ??organic-coverLayout.tsx -> nature-organic:organic-cover
+  ??organic-gridLayout.tsx -> nature-organic:organic-grid
+  ??organic-storyLayout.tsx -> nature-organic:organic-story
+  Saved: C:\Users\User\Desktop\presenton\servers\nextjs\generated\schemas\nature-organic.json (13 slides)
+
+Processing template: new (43 layouts)
+  ??general-BasicInfoSlideLayout.tsx -> new:general-basic-info-slide
+  ??general-BulletIconsOnlySlideLayout.tsx -> new:general-bullet-icons-only-slide
+  ??general-BulletWithIconsSlideLayout.tsx -> new:general-bullet-with-icons-slide
+  ??general-ChartWithBulletsSlideLayout.tsx -> new:general-chart-with-bullets-slide
+  ??general-IntroSlideLayout.tsx -> new:general-intro-slide
+  ??general-MetricsSlideLayout.tsx -> new:general-metrics-slide
+  ??general-MetricsWithImageSlideLayout.tsx -> new:general-metrics-with-image-slide
+  ??general-NumberedBulletsSlideLayout.tsx -> new:general-numbered-bullets-slide
+  ??general-QuoteSlideLayout.tsx -> new:general-quote-slide
+  ??general-TableInfoSlideLayout.tsx -> new:general-table-info-slide
+  ??general-TableOfContentsSlideLayout.tsx -> new:general-table-of-contents-slide
+  ??general-TeamSlideLayout.tsx -> new:general-team-slide
+  ??modern-1IntroSlideLayout.tsx -> new:modern-intro-pitchdeck-slide
+  ??modern-2AboutCompanySlideLayout.tsx -> new:modern-about-company-slide
+  ??modern-3ProblemSlideLayout.tsx -> new:modern-problem-statement-slide
+  ??modern-4SolutionSlideLayout.tsx -> new:modern-solution-slide
+  ??modern-5ProductOverviewSlideLayout.tsx -> new:modern-product-overview-slide
+  ??modern-6MarketSizeSlideLayout.tsx -> new:modern-market-size-pitchdeck-slide
+  ??modern-7MarketValidationSlideLayout.tsx -> new:modern-market-validation-slide
+  ??modern-8CompanyTractionSlideLayout.tsx -> new:modern-company-traction-slide
+  ??modern-9BusinessModelSlideLayout.tsx -> new:modern-business-model-slide
+  ??modern-z10TeamSlideLayout.tsx -> new:modern-team-slide
+  ??modern-z11ThankYouSlideLayout.tsx -> new:modern-thank-you-slide
+  ??standard-ChartLeftTextRightLayout.tsx -> new:standard-chart-left-text-right-layout
+  ??standard-ContactLayout.tsx -> new:standard-header-left-media-contact-info-slide
+  ??standard-HeadingBulletImageDescriptionLayout.tsx -> new:standard-split-left-strip-header-title-subtitle-cards-slide
+  ??standard-IconBulletDescriptionLayout.tsx -> new:standard-header-bullets-title-description-image-slide
+  ??standard-IconImageDescriptionLayout.tsx -> new:standard-header-title-card-slide
+  ??standard-ImageListWithDescriptionLayout.tsx -> new:standard-header-smallbar-title-team-cards-slide
+  ??standard-IntroSlideLayout.tsx -> new:standard-header-counter-two-column-image-text-slide
+  ??standard-MetricsDescriptionLayout.tsx -> new:standard-header-tagline-cards-grid-slide
+  ??standard-NumberedBulletSingleImageLayout.tsx -> new:standard-header-bullets-image-split-slide
+  ??standard-TableOfContentsLayout.tsx -> new:standard-table-of-contents-layout
+  ??standard-VisualMetricsSlideLayout.tsx -> new:standard-visual-metrics
+  ??swift-BulletsWithIconsTitleDescription.tsx -> new:swift-bullet-with-icons-title-description
+  ??swift-IconBulletListDescription.tsx -> new:swift-icon-bullet-list-description-slide
+  ??swift-ImageListDescription.tsx -> new:swift-image-list-description-slide
+  ??swift-IntroSlideLayout.tsx -> new:swift-IntroSlideLayout
+  ??swift-MetricsNumbers.tsx -> new:swift-MetricsNumbers
+  ??swift-SimpleBulletPointsLayout.tsx -> new:swift-simple-bullet-points-layout
+  ??swift-TableOfContents.tsx -> new:swift-SwiftTableOfContents
+  ??swift-TableorChart.tsx -> new:swift-tableorChart
+  ??swift-Timeline.tsx -> new:swift-Timeline
+  Saved: C:\Users\User\Desktop\presenton\servers\nextjs\generated\schemas\new.json (43 slides)
+
+Processing template: real-estate (20 layouts)
+  ??01_re-coverLayout.tsx -> real-estate:re-cover
+  ??02_re-letterLayout.tsx -> real-estate:re-letter
+  ??03_re-mapLayout.tsx -> real-estate:re-map
+  ??04_re-leedLayout.tsx -> real-estate:re-leed
+  ??05_re-materialLayout.tsx -> real-estate:re-material
+  ??06_re-energyLayout.tsx -> real-estate:re-energy
+  ??07_re-resilienceLayout.tsx -> real-estate:re-resilience
+  ??08_re-housingLayout.tsx -> real-estate:re-housing
+  ??09_re-safetyLayout.tsx -> real-estate:re-safety
+  ??10_re-communityLayout.tsx -> real-estate:re-community
+  ??11_re-waterLayout.tsx -> real-estate:re-water
+  ??12_re-bioLayout.tsx -> real-estate:re-bio
+  ??13_re-smartLayout.tsx -> real-estate:re-smart
+  ??14_re-supplyLayout.tsx -> real-estate:re-supply
+  ??15_re-wasteLayout.tsx -> real-estate:re-waste-mgmt
+  ??16_re-financeLayout.tsx -> real-estate:re-finance
+  ??17_re-skillsLayout.tsx -> real-estate:re-skills
+  ??18_re-npsLayout.tsx -> real-estate:re-nps
+  ??19_re-visionLayout.tsx -> real-estate:re-vision
+  ??20_re-backLayout.tsx -> real-estate:re-back
+  Saved: C:\Users\User\Desktop\presenton\servers\nextjs\generated\schemas\real-estate.json (20 slides)
+
+Processing template: retail-lifestyle (20 layouts)
+  ??01_retail-coverLayout.tsx -> retail-lifestyle:retail-cover
+  ??02_retail-manifestoLayout.tsx -> retail-lifestyle:retail-manifesto
+  ??03_retail-productLayout.tsx -> retail-lifestyle:retail-product
+  ??04_retail-materialLayout.tsx -> retail-lifestyle:retail-material
+  ??05_retail-genzLayout.tsx -> retail-lifestyle:retail-genz
+  ??06_retail-omniLayout.tsx -> retail-lifestyle:retail-omni
+  ??07_retail-socialLayout.tsx -> retail-lifestyle:retail-social
+  ??08_retail-circularLayout.tsx -> retail-lifestyle:retail-circular
+  ??09_retail-traceLayout.tsx -> retail-lifestyle:retail-trace
+  ??10_retail-fairtradeLayout.tsx -> retail-lifestyle:retail-fairtrade
+  ??11_retail-storeLayout.tsx -> retail-lifestyle:retail-store
+  ??12_retail-appLayout.tsx -> retail-lifestyle:retail-app
+  ??13_retail-packagingLayout.tsx -> retail-lifestyle:retail-packaging
+  ??14_retail-inclusionLayout.tsx -> retail-lifestyle:retail-inclusion
+  ??15_retail-volunteerLayout.tsx -> retail-lifestyle:retail-volunteer
+  ??16_retail-crueltyLayout.tsx -> retail-lifestyle:retail-cruelty
+  ??17_retail-waterLayout.tsx -> retail-lifestyle:retail-water
+  ??18_retail-salesLayout.tsx -> retail-lifestyle:retail-sales
+  ??19_retail-futureLayout.tsx -> retail-lifestyle:retail-future
+  ??20_retail-backLayout.tsx -> retail-lifestyle:retail-back
+  Saved: C:\Users\User\Desktop\presenton\servers\nextjs\generated\schemas\retail-lifestyle.json (20 slides)
+
+Processing template: standard (11 layouts)
+  ??ChartLeftTextRightLayout.tsx -> standard:chart-left-text-right-layout
+  ??ContactLayout.tsx -> standard:header-left-media-contact-info-slide
+  ??HeadingBulletImageDescriptionLayout.tsx -> standard:split-left-strip-header-title-subtitle-cards-slide
+  ??IconBulletDescriptionLayout.tsx -> standard:header-bullets-title-description-image-slide
+  ??IconImageDescriptionLayout.tsx -> standard:header-title-card-slide
+  ??ImageListWithDescriptionLayout.tsx -> standard:header-smallbar-title-team-cards-slide
+  ??IntroSlideLayout.tsx -> standard:header-counter-two-column-image-text-slide
+  ??MetricsDescriptionLayout.tsx -> standard:header-tagline-cards-grid-slide
+  ??NumberedBulletSingleImageLayout.tsx -> standard:header-bullets-image-split-slide
+  ??TableOfContentsLayout.tsx -> standard:table-of-contents-layout
+  ??VisualMetricsSlideLayout.tsx -> standard:visual-metrics
+  Saved: C:\Users\User\Desktop\presenton\servers\nextjs\generated\schemas\standard.json (11 slides)
+
+Processing template: swift (9 layouts)
+  ??BulletsWithIconsTitleDescription.tsx -> swift:bullet-with-icons-title-description
+  ??IconBulletListDescription.tsx -> swift:icon-bullet-list-description-slide
+  ??ImageListDescription.tsx -> swift:image-list-description-slide
+  ??IntroSlideLayout.tsx -> swift:IntroSlideLayout
+  ??MetricsNumbers.tsx -> swift:MetricsNumbers
+  ??SimpleBulletPointsLayout.tsx -> swift:simple-bullet-points-layout
+  ??TableOfContents.tsx -> swift:SwiftTableOfContents
+  ??TableorChart.tsx -> swift:tableorChart
+  ??Timeline.tsx -> swift:Timeline
+  Saved: C:\Users\User\Desktop\presenton\servers\nextjs\generated\schemas\swift.json (9 slides)
+
+Processing template: tech-innovator (13 layouts)
+  ??01_tech-coverLayout.tsx -> tech-innovator:tech-cover
+  ??02_tech-tocLayout.tsx -> tech-innovator:tech-toc
+  ??03_tech-letterLayout.tsx -> tech-innovator:tech-letter
+  ??04_tech-teamLayout.tsx -> tech-innovator:tech-team
+  ??05_tech-strategyLayout.tsx -> tech-innovator:tech-strategy
+  ??06_tech-statsLayout.tsx -> tech-innovator:tech-stats
+  ??07_tech-chartsLayout.tsx -> tech-innovator:tech-charts
+  ??08_tech-photo-textLayout.tsx -> tech-innovator:tech-photo-text
+  ??09_tech-gridLayout.tsx -> tech-innovator:tech-grid
+  ??10_tech-backLayout.tsx -> tech-innovator:tech-back
+  ??content-splitLayout.tsx -> tech-innovator:content-split
+  ??coverLayout.tsx -> tech-innovator:cover
+  ??overviewLayout.tsx -> tech-innovator:overview
+  Saved: C:\Users\User\Desktop\presenton\servers\nextjs\generated\schemas\tech-innovator.json (13 slides)
+
+Processing template: tech-saas (20 layouts)
+  ??01_tech-coverLayout.tsx -> tech-saas:tech-cover
+  ??02_tech-letterLayout.tsx -> tech-saas:tech-letter
+  ??03_tech-stackLayout.tsx -> tech-saas:tech-stack
+  ??04_tech-privacyLayout.tsx -> tech-saas:tech-privacy
+  ??05_tech-greenLayout.tsx -> tech-saas:tech-green
+  ??06_tech-aiLayout.tsx -> tech-saas:tech-ai
+  ??07_tech-securityLayout.tsx -> tech-saas:tech-security
+  ??08_tech-diversityLayout.tsx -> tech-saas:tech-diversity
+  ??09_tech-remoteLayout.tsx -> tech-saas:tech-remote
+  ??10_tech-communityLayout.tsx -> tech-saas:tech-community
+  ??11_tech-scope3Layout.tsx -> tech-saas:tech-scope3
+  ??12_tech-wasteLayout.tsx -> tech-saas:tech-waste
+  ??13_tech-customerLayout.tsx -> tech-saas:tech-customer
+  ??14_tech-arrLayout.tsx -> tech-saas:tech-arr
+  ??15_tech-rndLayout.tsx -> tech-saas:tech-rnd
+  ??16_tech-complianceLayout.tsx -> tech-saas:tech-compliance
+  ??17_tech-roadmapLayout.tsx -> tech-saas:tech-roadmap
+  ??18_tech-boardLayout.tsx -> tech-saas:tech-board
+  ??19_tech-opensourceLayout.tsx -> tech-saas:tech-opensource
+  ??20_tech-backLayout.tsx -> tech-saas:tech-back
+  Saved: C:\Users\User\Desktop\presenton\servers\nextjs\generated\schemas\tech-saas.json (20 slides)
+
+Processing template: tsmc-style (5 layouts)
+  ??back-coverLayout.tsx -> tsmc-style:back-cover
+  ??coverLayout.tsx -> tsmc-style:cover
+  ??metricsLayout.tsx -> tsmc-style:metrics
+  ??split-contentLayout.tsx -> tsmc-style:split-content
+  ??tocLayout.tsx -> tsmc-style:toc
+  Saved: C:\Users\User\Desktop\presenton\servers\nextjs\generated\schemas\tsmc-style.json (5 slides)
+
+??Schema generation complete!

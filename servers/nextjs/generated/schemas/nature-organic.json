@@ -1,7 +1,757 @@
 {
   "name": "nature-organic",
-  "ordered": false,
+  "ordered": true,
   "slides": [
+    {
+      "id": "nature-organic:organic-cover",
+      "name": "01. Organic Cover",
+      "description": "Soft, natural cover design with organic shapes.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "year": {
+            "description": "Report year.",
+            "default": "2024",
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 10
+          },
+          "title": {
+            "description": "Main title.",
+            "default": "Sustainability Report",
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 50
+          },
+          "subtitle": {
+            "description": "Subtitle or slogan.",
+            "default": "Rooted in nature, growing for the future.",
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 100
+          },
+          "background_image": {
+            "description": "Cover background image",
+            "default": {
+              "__image_url__": "https://images.pexels.com/photos/1072824/pexels-photo-1072824.jpeg",
+              "__image_prompt__": "forest green leaves nature macro soft focus"
+            },
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "Background image URL",
+                "default": "https://images.pexels.com/photos/1072824/pexels-photo-1072824.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Image prompt",
+                "default": "forest green leaves nature macro soft focus",
+                "type": "string",
+                "minLength": 5,
+                "maxLength": 100
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "year",
+          "title",
+          "subtitle",
+          "background_image"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "nature-organic:organic-toc",
+      "name": "02. Organic TOC",
+      "description": "Table of contents with leaf-like markers.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "toc_title": {
+            "description": "TOC Heading.",
+            "default": "Contents",
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 30
+          },
+          "chapters": {
+            "description": "Chapters list",
+            "default": [
+              {
+                "number": "01",
+                "title": "Overview",
+                "page": "3"
+              },
+              {
+                "number": "02",
+                "title": "Environmental Stewardship",
+                "page": "8"
+              },
+              {
+                "number": "03",
+                "title": "Social Impact",
+                "page": "15"
+              },
+              {
+                "number": "04",
+                "title": "Corporate Governance",
+                "page": "22"
+              },
+              {
+                "number": "05",
+                "title": "Data & Metrics",
+                "page": "30"
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "number": {
+                  "default": "01",
+                  "type": "string"
+                },
+                "title": {
+                  "default": "Chapter Title",
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 50
+                },
+                "page": {
+                  "default": "3",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "number",
+                "title",
+                "page"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "side_image": {
+            "description": "Right side decorative image",
+            "default": {
+              "__image_url__": "https://images.pexels.com/photos/305821/pexels-photo-305821.jpeg",
+              "__image_prompt__": "green plant aesthetic minimalist"
+            },
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "Side image URL",
+                "default": "https://images.pexels.com/photos/305821/pexels-photo-305821.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Side image prompt",
+                "default": "green plant aesthetic minimalist",
+                "type": "string",
+                "minLength": 5,
+                "maxLength": 50
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "toc_title",
+          "chapters",
+          "side_image"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "nature-organic:organic-letter",
+      "name": "03. Organic Leader Letter",
+      "description": "Executive letter with natural framing.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "description": "Main heading.",
+            "default": "Message from Leadership",
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 70
+          },
+          "content": {
+            "description": "Main body text.",
+            "default": "We stand at a pivotal moment in our company's history. Recognizing the fragile state of our planet, we have committed to...",
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 1500
+          },
+          "leader_name": {
+            "description": "Name",
+            "default": "Sarah Green",
+            "type": "string"
+          },
+          "leader_title": {
+            "description": "Job title",
+            "default": "Chief Sustainability Officer",
+            "type": "string"
+          },
+          "leader_image": {
+            "description": "Leader portrait",
+            "default": {
+              "__image_url__": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+              "__image_prompt__": "professional woman outdoors nature background"
+            },
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "Leader photo URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Leader photo prompt",
+                "default": "professional woman outdoors nature background",
+                "type": "string",
+                "minLength": 5,
+                "maxLength": 50
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "title",
+          "content",
+          "leader_name",
+          "leader_title",
+          "leader_image"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "nature-organic:organic-team",
+      "name": "04. Organic Team",
+      "description": "Team introduction with circular frames.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "page_title": {
+            "description": "Page heading.",
+            "default": "Our Green Team",
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 50
+          },
+          "members": {
+            "description": "List of team members.",
+            "default": [
+              {
+                "name": "Alex Rivers",
+                "role": "Head of Environment",
+                "bio": "15 years experience in ecological restoration and policy.",
+                "image": {
+                  "__image_url__": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                  "__image_prompt__": "man portrait outdoors"
+                }
+              },
+              {
+                "name": "Jamie Woods",
+                "role": "Community Lead",
+                "bio": "Passionate about connecting local communities with green initiatives.",
+                "image": {
+                  "__image_url__": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                  "__image_prompt__": "woman portrait outdoors"
+                }
+              },
+              {
+                "name": "Morgan Field",
+                "role": "Tech Innovation",
+                "bio": "Developing smart solutions for energy efficiency.",
+                "image": {
+                  "__image_url__": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                  "__image_prompt__": "person portrait outdoors"
+                }
+              }
+            ],
+            "minItems": 1,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "default": "Name",
+                  "type": "string"
+                },
+                "role": {
+                  "default": "Role",
+                  "type": "string"
+                },
+                "bio": {
+                  "default": "Short bio about dedication to sustainability.",
+                  "type": "string"
+                },
+                "image": {
+                  "description": "Photo",
+                  "default": {
+                    "__image_url__": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                    "__image_prompt__": "portrait"
+                  },
+                  "type": "object",
+                  "properties": {
+                    "__image_url__": {
+                      "description": "URL",
+                      "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "__image_prompt__": {
+                      "description": "Prompt",
+                      "default": "portrait",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "__image_url__",
+                    "__image_prompt__"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "name",
+                "role",
+                "bio",
+                "image"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "page_title",
+          "members"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "nature-organic:organic-strategy",
+      "name": "05. Organic Strategy Pillars",
+      "description": "Strategy displayed as growing plants/cards.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "main_title": {
+            "default": "Sustainability Roadmap",
+            "type": "string"
+          },
+          "pillars": {
+            "description": "3 Strategic pillars",
+            "default": [
+              {
+                "title": "Preserve Nature",
+                "description": "Protecting biodiversity and restoring natural habitats.",
+                "icon": {
+                  "__icon_query__": "tree"
+                }
+              },
+              {
+                "title": "Empower People",
+                "description": "Supporting local farmers and fair trade practices.",
+                "icon": {
+                  "__icon_query__": "users"
+                }
+              },
+              {
+                "title": "Circular Economy",
+                "description": "Designing waste out of our production cycle.",
+                "icon": {
+                  "__icon_query__": "recycle"
+                }
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "default": "Pillar",
+                  "type": "string"
+                },
+                "description": {
+                  "default": "Strategic goal description.",
+                  "type": "string"
+                },
+                "icon": {
+                  "description": "Icon name",
+                  "default": {
+                    "__icon_query__": "leaf"
+                  },
+                  "type": "object",
+                  "properties": {
+                    "__icon_query__": {
+                      "default": "leaf",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "__icon_query__"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "title",
+                "description",
+                "icon"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "main_title",
+          "pillars"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "nature-organic:organic-stats",
+      "name": "06. Organic Key Stats",
+      "description": "Key statistics with soft colorful backgrounds.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Year in Numbers",
+            "type": "string"
+          },
+          "stats": {
+            "description": "3 Key statistics",
+            "default": [
+              {
+                "value": "40%",
+                "label": "Water Saved",
+                "description": "Reduction in consumption compared to last year.",
+                "color": "blue"
+              },
+              {
+                "value": "1m",
+                "label": "Trees Planted",
+                "description": "Across 5 critical deforestation zones.",
+                "color": "green"
+              },
+              {
+                "value": "100%",
+                "label": "Recyclable",
+                "description": "Packaging materials used in 2024.",
+                "color": "orange"
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "default": "100",
+                  "type": "string"
+                },
+                "label": {
+                  "default": "Label",
+                  "type": "string"
+                },
+                "description": {
+                  "default": "Short description",
+                  "type": "string"
+                },
+                "color": {
+                  "default": "green",
+                  "type": "string",
+                  "enum": [
+                    "green",
+                    "orange",
+                    "blue"
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "label",
+                "description",
+                "color"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "stats"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "nature-organic:organic-charts",
+      "name": "07. Organic Data Charts",
+      "description": "Data visualization with natural colors.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "chart_title": {
+            "default": "Environmental Metrics",
+            "type": "string"
+          },
+          "bar_data": {
+            "default": [
+              {
+                "name": "2021",
+                "val": 400
+              },
+              {
+                "name": "2022",
+                "val": 300
+              },
+              {
+                "name": "2023",
+                "val": 200
+              },
+              {
+                "name": "2024",
+                "val": 150
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "val": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "name",
+                "val"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "pie_data": {
+            "default": [
+              {
+                "name": "Solar",
+                "val": 45
+              },
+              {
+                "name": "Wind",
+                "val": 35
+              },
+              {
+                "name": "Hydro",
+                "val": 20
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "val": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "name",
+                "val"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "chart_title",
+          "bar_data",
+          "pie_data"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "nature-organic:organic-photo",
+      "name": "08. Organic Full Photo",
+      "description": "Full photo layout with quote overlay.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "image": {
+            "default": {
+              "__image_url__": "https://images.pexels.com/photos/1072824/pexels-photo-1072824.jpeg",
+              "__image_prompt__": "forest"
+            },
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "URL",
+                "default": "https://images.pexels.com/photos/1072824/pexels-photo-1072824.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Prompt",
+                "default": "forest",
+                "type": "string"
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          },
+          "quote": {
+            "default": "Nature does not hurry, yet everything is accomplished.",
+            "type": "string"
+          },
+          "author": {
+            "default": "Lao Tzu",
+            "type": "string"
+          }
+        },
+        "required": [
+          "image",
+          "quote",
+          "author"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "nature-organic:organic-initiatives",
+      "name": "09. Organic Initiatives",
+      "description": "Grid of action items with icons.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "section_title": {
+            "default": "Key Actions",
+            "type": "string"
+          },
+          "items": {
+            "default": [
+              {
+                "title": "Reforestation",
+                "text": "Planted 50,000 native trees in degraded areas to restore biodiversity."
+              },
+              {
+                "title": "Water Harvesting",
+                "text": "Installed rainwater harvesting systems in all 15 manufacturing plants."
+              },
+              {
+                "title": "Organic Farming",
+                "text": "Partnered with 200 local farmers to transition to organic agricultural practices."
+              },
+              {
+                "title": "Plastic Free",
+                "text": "Eliminated single-use plastics from our entire supply chain globally."
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "default": "Action",
+                  "type": "string"
+                },
+                "text": {
+                  "default": "Description of the action taken.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "section_title",
+          "items"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "nature-organic:organic-back-cover",
+      "name": "10. Organic Back Cover",
+      "description": "Simple closing page with contact info.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "closing_text": {
+            "default": "Together for a sustainable future.",
+            "type": "string"
+          },
+          "contact_info": {
+            "default": "contact@greencompany.com | www.greencompany.com",
+            "type": "string"
+          }
+        },
+        "required": [
+          "closing_text",
+          "contact_info"
+        ],
+        "additionalProperties": false
+      }
+    },
     {
       "id": "nature-organic:organic-cover",
       "name": "1. Nature Cover",
@@ -12,15 +762,18 @@
         "properties": {
           "bg_hero": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "lush forest peaceful morning sun",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -34,15 +787,17 @@
           },
           "report_title": {
             "description": "Main heading text. Max 10 words",
+            "default": "Harmony with Nature",
             "type": "string",
             "minLength": 5,
             "maxLength": 70
           },
           "report_subtitle": {
-            "description": "Descriptive text. Max 50 words",
+            "description": "Descriptive text. Max 15 words",
+            "default": "2024 CSR Report",
             "type": "string",
             "minLength": 10,
-            "maxLength": 350
+            "maxLength": 105
           }
         },
         "required": [
@@ -63,12 +818,57 @@
         "properties": {
           "grid_title": {
             "description": "Main heading text. Max 10 words",
+            "default": "Key Actions Taken",
             "type": "string",
             "minLength": 5,
             "maxLength": 70
           },
           "action_points": {
             "description": "List of bullet points with icons",
+            "default": [
+              {
+                "title": "Less Plastic",
+                "description": "Removed single-use plastics from cafeteria",
+                "icon": {
+                  "__icon_query__": "coffee"
+                }
+              },
+              {
+                "title": "Solar Roof",
+                "description": "Installed 200 panels",
+                "icon": {
+                  "__icon_query__": "sun"
+                }
+              },
+              {
+                "title": "Paperless",
+                "description": "Digtal-first policy saved 500 reams",
+                "icon": {
+                  "__icon_query__": "file"
+                }
+              },
+              {
+                "title": "Bike to Work",
+                "description": "Incentivized cycling",
+                "icon": {
+                  "__icon_query__": "bike"
+                }
+              },
+              {
+                "title": "Water Saving",
+                "description": "Smart taps installed",
+                "icon": {
+                  "__icon_query__": "droplet"
+                }
+              },
+              {
+                "title": "Local Food",
+                "description": "Canteens use local produce",
+                "icon": {
+                  "__icon_query__": "apple"
+                }
+              }
+            ],
             "minItems": 1,
             "maxItems": 5,
             "type": "array",
@@ -77,12 +877,14 @@
               "properties": {
                 "title": {
                   "description": "Bullet title",
+                  "default": "Point",
                   "type": "string",
                   "minLength": 3,
                   "maxLength": 30
                 },
                 "description": {
                   "description": "Bullet description",
+                  "default": "Description text",
                   "type": "string",
                   "minLength": 10,
                   "maxLength": 150
@@ -92,10 +894,12 @@
                   "properties": {
                     "__icon_url__": {
                       "description": "Icon URL",
+                      "default": "",
                       "type": "string"
                     },
                     "__icon_query__": {
                       "description": "Icon search query",
+                      "default": "star",
                       "type": "string",
                       "minLength": 2,
                       "maxLength": 20
@@ -133,15 +937,18 @@
         "properties": {
           "story_img": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "hands holding sapling soil nature",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -155,12 +962,14 @@
           },
           "story_title": {
             "description": "Main heading text. Max 10 words",
+            "default": "Rooted in Community",
             "type": "string",
             "minLength": 5,
             "maxLength": 70
           },
           "story_body": {
             "description": "Descriptive text. Max 200 words",
+            "default": "Just like a tree needs strong roots, our commitment to sustainability is grounded in local communities...",
             "type": "string",
             "minLength": 10,
             "maxLength": 1400

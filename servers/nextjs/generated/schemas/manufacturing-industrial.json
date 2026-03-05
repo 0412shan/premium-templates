@@ -1,0 +1,1267 @@
+{
+  "name": "manufacturing-industrial",
+  "ordered": true,
+  "slides": [
+    {
+      "id": "manufacturing-industrial:mfg-cover",
+      "name": "01. Industrial Cover",
+      "description": "Heavy industry cover with safety yellow accents.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "year": {
+            "default": "2024",
+            "type": "string"
+          },
+          "company": {
+            "default": "APEX Heavy Industries",
+            "type": "string"
+          },
+          "title": {
+            "default": "Operational Excellence Report",
+            "type": "string"
+          },
+          "subtitle": {
+            "default": "Engineering a Sustainable Future.",
+            "type": "string"
+          },
+          "bg_image": {
+            "default": {
+              "__image_url__": "https://images.pexels.com/photos/1267338/pexels-photo-1267338.jpeg",
+              "__image_prompt__": "industrial factory floor machinery"
+            },
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "URL",
+                "default": "https://images.pexels.com/photos/1267338/pexels-photo-1267338.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Prompt",
+                "default": "industrial factory floor machinery",
+                "type": "string"
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "year",
+          "company",
+          "title",
+          "subtitle",
+          "bg_image"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "manufacturing-industrial:mfg-map",
+      "name": "02. Global Footprint Map",
+      "description": "World map with factory locations.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Global Operations",
+            "type": "string"
+          },
+          "locations": {
+            "default": [
+              {
+                "name": "Detroit HQ",
+                "type": "R&D Center",
+                "x": 25,
+                "y": 35
+              },
+              {
+                "name": "Hamburg",
+                "type": "Logistics Hub",
+                "x": 52,
+                "y": 28
+              },
+              {
+                "name": "Shanghai",
+                "type": "Mega Factory",
+                "x": 82,
+                "y": 40
+              },
+              {
+                "name": "Sao Paulo",
+                "type": "Assembly",
+                "x": 32,
+                "y": 70
+              },
+              {
+                "name": "Mumbai",
+                "type": "IT Support",
+                "x": 70,
+                "y": 48
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "default": "Location Name",
+                  "type": "string"
+                },
+                "type": {
+                  "default": "Factory",
+                  "type": "string"
+                },
+                "x": {
+                  "default": 50,
+                  "type": "number"
+                },
+                "y": {
+                  "default": 50,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "name",
+                "type",
+                "x",
+                "y"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "locations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "manufacturing-industrial:mfg-process",
+      "name": "03. Production Process",
+      "description": "Step-by-step process flow.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Lean Manufacturing Process",
+            "type": "string"
+          },
+          "steps": {
+            "default": [
+              {
+                "num": "01",
+                "label": "Sourcing",
+                "desc": "Responsibly sourced raw materials."
+              },
+              {
+                "num": "02",
+                "label": "Processing",
+                "desc": "High-efficiency smelting and refining."
+              },
+              {
+                "num": "03",
+                "label": "Assembly",
+                "desc": "Automated precision assembly lines."
+              },
+              {
+                "num": "04",
+                "label": "QC Check",
+                "desc": "Rigorous ISO-standard testing."
+              },
+              {
+                "num": "05",
+                "label": "Logistics",
+                "desc": "Carbon-neutral global shipping."
+              }
+            ],
+            "minItems": 5,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "num": {
+                  "default": "01",
+                  "type": "string"
+                },
+                "label": {
+                  "default": "Stage Name",
+                  "type": "string"
+                },
+                "desc": {
+                  "default": "Description of this phase.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "num",
+                "label",
+                "desc"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "steps"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "manufacturing-industrial:mfg-hse",
+      "name": "04. HSE Safety Stats",
+      "description": "Health, Safety, Environment dashboard.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Safety First Culture",
+            "type": "string"
+          },
+          "stats": {
+            "default": [
+              {
+                "val": "0",
+                "label": "Fatalities",
+                "desc": "Zero harm goal achieved.",
+                "status": "Good"
+              },
+              {
+                "val": "0.45",
+                "label": "TRIR Rate",
+                "desc": "Total Recordable Incident Rate.",
+                "status": "Good"
+              },
+              {
+                "val": "100%",
+                "label": "Safety Training",
+                "desc": "Employees certified.",
+                "status": "Good"
+              },
+              {
+                "val": "24",
+                "label": "Safety Audits",
+                "desc": "Completed this quarter.",
+                "status": "Warning"
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "val": {
+                  "default": "0",
+                  "type": "string"
+                },
+                "label": {
+                  "default": "Metric",
+                  "type": "string"
+                },
+                "desc": {
+                  "default": "Description",
+                  "type": "string"
+                },
+                "status": {
+                  "default": "Good",
+                  "type": "string",
+                  "enum": [
+                    "Good",
+                    "Warning",
+                    "Critical"
+                  ]
+                }
+              },
+              "required": [
+                "val",
+                "label",
+                "desc",
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "stats"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "manufacturing-industrial:mfg-sourcing",
+      "name": "05. Supply Chain Sourcing",
+      "description": "Map of material origins.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Raw Material Sourcing",
+            "type": "string"
+          },
+          "description": {
+            "default": "Ensuring conflict-free and sustainable procurement from certified global partners.",
+            "type": "string"
+          },
+          "materials": {
+            "default": [
+              {
+                "name": "Steel",
+                "percent": "45%",
+                "origin": "North America"
+              },
+              {
+                "name": "Aluminum",
+                "percent": "25%",
+                "origin": "Australia"
+              },
+              {
+                "name": "Rare Earths",
+                "percent": "15%",
+                "origin": "Domestic Recycling"
+              },
+              {
+                "name": "Polymers",
+                "percent": "15%",
+                "origin": "Europe"
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "default": "Material",
+                  "type": "string"
+                },
+                "percent": {
+                  "default": "0%",
+                  "type": "string"
+                },
+                "origin": {
+                  "default": "Region",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "percent",
+                "origin"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "description",
+          "materials"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "manufacturing-industrial:mfg-lca",
+      "name": "06. Product Lifecycle (LCA)",
+      "description": "Circular economy lifecycle diagram.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Circular Lifecycle Assessment",
+            "type": "string"
+          },
+          "stages": {
+            "default": [
+              "Design",
+              "Manufacture",
+              "Distribution",
+              "Use Phase",
+              "End of Life / Recycling"
+            ],
+            "minItems": 5,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "stages"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "manufacturing-industrial:mfg-quality",
+      "name": "07. Quality Control Metrics",
+      "description": "Grid of quality assurance stats.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Quality Assurance",
+            "type": "string"
+          },
+          "defect_rate": {
+            "default": "0.02%",
+            "type": "string"
+          },
+          "customer_satisfaction": {
+            "default": "98/100",
+            "type": "string"
+          },
+          "iso_certified": {
+            "default": "ISO 9001:2015",
+            "type": "string"
+          },
+          "inspections": {
+            "default": "500+ Daily Checks",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "defect_rate",
+          "customer_satisfaction",
+          "iso_certified",
+          "inspections"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "manufacturing-industrial:mfg-energy",
+      "name": "08. Energy Efficiency",
+      "description": "Area chart for energy consumption.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Energy Intensity Reduction",
+            "type": "string"
+          },
+          "data": {
+            "default": [
+              {
+                "year": "2019",
+                "use": 1000
+              },
+              {
+                "year": "2020",
+                "use": 950
+              },
+              {
+                "year": "2021",
+                "use": 880
+              },
+              {
+                "year": "2022",
+                "use": 820
+              },
+              {
+                "year": "2023",
+                "use": 750
+              }
+            ],
+            "minItems": 5,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "year": {
+                  "type": "string"
+                },
+                "use": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "year",
+                "use"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "data"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "manufacturing-industrial:mfg-water",
+      "name": "09. Water Recycling",
+      "description": "Process diagram for water treatment.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Closed-Loop Water System",
+            "type": "string"
+          },
+          "stats": {
+            "default": {
+              "recycled": "85%",
+              "fresh": "15%",
+              "volume": "500ML"
+            },
+            "type": "object",
+            "properties": {
+              "recycled": {
+                "default": "85%",
+                "type": "string"
+              },
+              "fresh": {
+                "default": "15%",
+                "type": "string"
+              },
+              "volume": {
+                "default": "500ML",
+                "type": "string"
+              }
+            },
+            "required": [
+              "recycled",
+              "fresh",
+              "volume"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "title",
+          "stats"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "manufacturing-industrial:mfg-waste",
+      "name": "10. Waste Diversion",
+      "description": "Donut chart for waste streams.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Zero Waste to Landfill",
+            "type": "string"
+          },
+          "description": {
+            "default": "Through aggressive recycling and waste-to-energy programs, we have minimized our landfill impact.",
+            "type": "string"
+          },
+          "stats": {
+            "default": [
+              {
+                "label": "Recycled",
+                "percent": 75,
+                "color": "#22C55E"
+              },
+              {
+                "label": "Energy Recovery",
+                "percent": 20,
+                "color": "#F59E0B"
+              },
+              {
+                "label": "Landfill",
+                "percent": 5,
+                "color": "#EF4444"
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "default": "Stream",
+                  "type": "string"
+                },
+                "percent": {
+                  "default": 0,
+                  "type": "number"
+                },
+                "color": {
+                  "default": "#333",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label",
+                "percent",
+                "color"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "description",
+          "stats"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "manufacturing-industrial:mfg-carbon",
+      "name": "11. Carbon Footprint Breakdown",
+      "description": "Stacked bar for emissions by facility.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "GHG Emissions by Facility",
+            "type": "string"
+          },
+          "chart_data": {
+            "default": [
+              {
+                "facility": "Plant A (Smelting)",
+                "direct": 120,
+                "indirect": 30
+              },
+              {
+                "facility": "Plant B (Refining)",
+                "direct": 90,
+                "indirect": 50
+              },
+              {
+                "facility": "Plant C (Assembly)",
+                "direct": 40,
+                "indirect": 80
+              },
+              {
+                "facility": "Plant D (Packaging)",
+                "direct": 20,
+                "indirect": 20
+              },
+              {
+                "facility": "Logistics Hub",
+                "direct": 60,
+                "indirect": 10
+              }
+            ],
+            "minItems": 5,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "facility": {
+                  "type": "string"
+                },
+                "direct": {
+                  "type": "number"
+                },
+                "indirect": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "facility",
+                "direct",
+                "indirect"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "chart_data"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "manufacturing-industrial:mfg-rnd",
+      "name": "12. R&D Pipeline",
+      "description": "Progress bars for innovation projects.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Innovation Pipeline",
+            "type": "string"
+          },
+          "projects": {
+            "default": [
+              {
+                "name": "Hydrogen Furnace",
+                "phase": "Pilot Testing",
+                "progress": 80
+              },
+              {
+                "name": "Bio-Based Polymers",
+                "phase": "Lab Research",
+                "progress": 40
+              },
+              {
+                "name": "AI Predictive Maintenance",
+                "phase": "Deployment",
+                "progress": 95
+              },
+              {
+                "name": "Carbon Capture Tech",
+                "phase": "Feasibility",
+                "progress": 20
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "default": "Project",
+                  "type": "string"
+                },
+                "phase": {
+                  "default": "Phase",
+                  "type": "string"
+                },
+                "progress": {
+                  "default": 50,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "name",
+                "phase",
+                "progress"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "projects"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "manufacturing-industrial:mfg-iot",
+      "name": "13. Industry 4.0 Dashboard",
+      "description": "Tech grid for IoT stats.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Digital Transformation",
+            "type": "string"
+          },
+          "description": {
+            "default": "Integrating IoT sensors and AI analytics for maximum efficiency.",
+            "type": "string"
+          },
+          "stats": {
+            "default": [
+              {
+                "val": "50,000+",
+                "label": "Sensors Deployed",
+                "icon": "📡"
+              },
+              {
+                "val": "99.9%",
+                "label": "Uptime Guaranteed",
+                "icon": "⚡"
+              },
+              {
+                "val": "15%",
+                "label": "Maintenance Cost Reduction",
+                "icon": "📉"
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "val": {
+                  "default": "0",
+                  "type": "string"
+                },
+                "label": {
+                  "default": "Metric",
+                  "type": "string"
+                },
+                "icon": {
+                  "default": "📡",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "val",
+                "label",
+                "icon"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "description",
+          "stats"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "manufacturing-industrial:mfg-skills",
+      "name": "14. Skills Matrix",
+      "description": "Employee skill levels.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Workforce Capability",
+            "type": "string"
+          },
+          "skills": {
+            "default": [
+              {
+                "role": "Advanced Robotics Operation",
+                "level": 4
+              },
+              {
+                "role": "Lean Six Sigma Methodology",
+                "level": 3
+              },
+              {
+                "role": "Data Analytics & AI",
+                "level": 2
+              },
+              {
+                "role": "Safety Leadership",
+                "level": 5
+              },
+              {
+                "role": "Cross-Functional Management",
+                "level": 4
+              }
+            ],
+            "minItems": 5,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "default": "Role",
+                  "type": "string"
+                },
+                "level": {
+                  "default": 3,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "role",
+                "level"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "skills"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "manufacturing-industrial:mfg-incident",
+      "name": "15. Safety Incident Triangle",
+      "description": "Heinrich's pyramid visualization.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Incident Management",
+            "type": "string"
+          },
+          "level1": {
+            "default": "1 Fatalities",
+            "type": "string"
+          },
+          "level2": {
+            "default": "10 Lost Time Injuries",
+            "type": "string"
+          },
+          "level3": {
+            "default": "30 Minor Injuries",
+            "type": "string"
+          },
+          "level4": {
+            "default": "600 Near Misses",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "level1",
+          "level2",
+          "level3",
+          "level4"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "manufacturing-industrial:mfg-community",
+      "name": "16. Local Community",
+      "description": "Photo grid with text for community projects.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Community Partners",
+            "type": "string"
+          },
+          "project1_title": {
+            "default": "Apprenticeship Program",
+            "type": "string"
+          },
+          "project1_desc": {
+            "default": "Training 50 local students annually in advanced welding.",
+            "type": "string"
+          },
+          "project1_img": {
+            "default": "https://images.pexels.com/photos/3862632/pexels-photo-3862632.jpeg",
+            "type": "string",
+            "format": "uri"
+          },
+          "project2_title": {
+            "default": "Clean River Initiative",
+            "type": "string"
+          },
+          "project2_desc": {
+            "default": "Volunteers cleaning 10km of local waterways.",
+            "type": "string"
+          },
+          "project2_img": {
+            "default": "https://images.pexels.com/photos/957024/water-river-pollution-garbage-957024.jpeg",
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "title",
+          "project1_title",
+          "project1_desc",
+          "project1_img",
+          "project2_title",
+          "project2_desc",
+          "project2_img"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "manufacturing-industrial:mfg-board",
+      "name": "17. Board Structure",
+      "description": "Grid of board members with experience tags.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Board of Directors",
+            "type": "string"
+          },
+          "members": {
+            "default": [
+              {
+                "name": "John T. Steel",
+                "role": "Chairman",
+                "tag": "Industry Veteran"
+              },
+              {
+                "name": "Dr. Elena Wu",
+                "role": "Director",
+                "tag": "Sustainability"
+              },
+              {
+                "name": "Marcus Webb",
+                "role": "Indep. Director",
+                "tag": "Finance"
+              },
+              {
+                "name": "Sarah Connor",
+                "role": "Director",
+                "tag": "Technology"
+              },
+              {
+                "name": "David Chen",
+                "role": "Indep. Director",
+                "tag": "Legal"
+              },
+              {
+                "name": "Robert Key",
+                "role": "Director",
+                "tag": "Operations"
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "default": "Name",
+                  "type": "string"
+                },
+                "role": {
+                  "default": "Role",
+                  "type": "string"
+                },
+                "tag": {
+                  "default": "Expertise",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "role",
+                "tag"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "members"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "manufacturing-industrial:mfg-risk",
+      "name": "18. Risk Heatmap",
+      "description": "Grid heatmap for risk assessment.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Risk Management Framework",
+            "type": "string"
+          },
+          "cells": {
+            "default": [
+              {
+                "label": "Currency Fluctuation",
+                "level": "Med"
+              },
+              {
+                "label": "Supply Chain Disruption",
+                "level": "High"
+              },
+              {
+                "label": "Regulatory Change",
+                "level": "Med"
+              },
+              {
+                "label": "Cyber Security",
+                "level": "High"
+              },
+              {
+                "label": "Talent Retention",
+                "level": "Med"
+              },
+              {
+                "label": "Operational Safety",
+                "level": "Low"
+              },
+              {
+                "label": "Climate Transition",
+                "level": "High"
+              },
+              {
+                "label": "Market Demand",
+                "level": "Low"
+              },
+              {
+                "label": "Geopolitical",
+                "level": "Med"
+              }
+            ],
+            "minItems": 9,
+            "maxItems": 9,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "default": "Risk",
+                  "type": "string"
+                },
+                "level": {
+                  "default": "Low",
+                  "type": "string",
+                  "enum": [
+                    "Low",
+                    "Med",
+                    "High"
+                  ]
+                }
+              },
+              "required": [
+                "label",
+                "level"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "cells"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "manufacturing-industrial:mfg-roadmap",
+      "name": "19. Strategic Roadmap 2030",
+      "description": "Timeline for future goals.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Vision 2030 Roadmap",
+            "type": "string"
+          },
+          "milestones": {
+            "default": [
+              {
+                "year": "2024",
+                "goal": "Launch Smart Factory Pilot"
+              },
+              {
+                "year": "2025",
+                "goal": "Achieve 50% Renewable Energy"
+              },
+              {
+                "year": "2026",
+                "goal": "Zero Waste Certification Global"
+              },
+              {
+                "year": "2028",
+                "goal": "Net Zero Operations (Scope 1+2)"
+              },
+              {
+                "year": "2030",
+                "goal": "Fully Circular Product Line"
+              }
+            ],
+            "minItems": 5,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "year": {
+                  "default": "Year",
+                  "type": "string"
+                },
+                "goal": {
+                  "default": "Goal",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "year",
+                "goal"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "milestones"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "manufacturing-industrial:mfg-back",
+      "name": "20. Back Cover",
+      "description": "Contact info and certifications.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "contact_email": {
+            "default": "investor.relations@apexindustries.com",
+            "type": "string"
+          },
+          "website": {
+            "default": "www.apexindustries.com",
+            "type": "string"
+          },
+          "address": {
+            "default": "100 Industrial Parkway, Detroit, MI 48201",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contact_email",
+          "website",
+          "address"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

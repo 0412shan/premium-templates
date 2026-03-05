@@ -1,0 +1,730 @@
+{
+  "name": "global-logistics",
+  "ordered": true,
+  "slides": [
+    {
+      "id": "global-logistics:log-cover",
+      "name": "01. Logistics Cover",
+      "description": "Motion blur container ship.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "year": {
+            "default": "2024",
+            "type": "string"
+          },
+          "company": {
+            "default": "TRANS_GLOBAL",
+            "type": "string"
+          },
+          "title": {
+            "default": "Sustainability Report",
+            "type": "string"
+          },
+          "tagline": {
+            "default": "Delivering a Greener Tomorrow.",
+            "type": "string"
+          },
+          "bg_image": {
+            "default": {
+              "__image_url__": "https://images.pexels.com/photos/2800100/pexels-photo-2800100.jpeg",
+              "__image_prompt__": "container ship aerial view ocean blue"
+            },
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "URL",
+                "default": "https://images.pexels.com/photos/2800100/pexels-photo-2800100.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Prompt",
+                "default": "container ship aerial view ocean blue",
+                "type": "string"
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "year",
+          "company",
+          "title",
+          "tagline",
+          "bg_image"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "global-logistics:log-letter",
+      "name": "02. CEO Letter",
+      "description": "Text over map.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Moving Forward",
+            "type": "string"
+          },
+          "p1": {
+            "default": "The global supply chain is under pressure to decarbonize. At Trans_Global, we are not waiting for the changing tides—we are steering the ship.",
+            "type": "string"
+          },
+          "p2": {
+            "default": "We commit to reducing our absolute Scope 1 emissions by 40% by 2030.",
+            "type": "string"
+          },
+          "name": {
+            "default": "Capt. James Hook",
+            "type": "string"
+          },
+          "role": {
+            "default": "Chief Executive Officer",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "p1",
+          "p2",
+          "name",
+          "role"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "global-logistics:log-network",
+      "name": "03. Global Network",
+      "description": "World map with routes.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Connected World",
+            "type": "string"
+          },
+          "hubs": {
+            "default": "150+ Distribution Hubs",
+            "type": "string"
+          },
+          "routes": {
+            "default": "2,000+ Daily Routes",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "hubs",
+          "routes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "global-logistics:log-ev",
+      "name": "04. EV Fleet",
+      "description": "Truck photo with stats.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Fleet Electrification",
+            "type": "string"
+          },
+          "ev_percent": {
+            "default": "25%",
+            "type": "string"
+          },
+          "target": {
+            "default": "Target: 100% by 2035",
+            "type": "string"
+          },
+          "img": {
+            "default": "https://images.pexels.com/photos/93398/pexels-photo-93398.jpeg",
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "title",
+          "ev_percent",
+          "target",
+          "img"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "global-logistics:log-fuel",
+      "name": "05. Alternative Fuels",
+      "description": "Icon grid for fuels.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Beyond Diesel",
+            "type": "string"
+          },
+          "fuels": {
+            "default": [
+              "Sustainable Aviation Fuel (SAF)",
+              "Green Hydrogen (H2)",
+              "Bio-LNG (Biomethane)"
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "fuels"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "global-logistics:log-lastmile",
+      "name": "06. Last Mile",
+      "description": "City map route.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Last Mile Efficiency",
+            "type": "string"
+          },
+          "drop_rate": {
+            "default": "+15%",
+            "type": "string"
+          },
+          "stat_desc": {
+            "default": "Deliveries per Hour",
+            "type": "string"
+          },
+          "img": {
+            "default": "https://images.pexels.com/photos/4604663/pexels-photo-4604663.jpeg",
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "title",
+          "drop_rate",
+          "stat_desc",
+          "img"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "global-logistics:log-safety",
+      "name": "07. Driver Safety",
+      "description": "Dashboard gauges.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Safety Dashboard",
+            "type": "string"
+          },
+          "training": {
+            "default": "98%",
+            "type": "string"
+          },
+          "incidents": {
+            "default": "0",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "training",
+          "incidents"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "global-logistics:log-risk",
+      "name": "08. Resilience",
+      "description": "Heatmap grid.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Supply Chain Risk",
+            "type": "string"
+          },
+          "risks": {
+            "default": [
+              {
+                "name": "Geopolitical",
+                "level": "High"
+              },
+              {
+                "name": "Climate Disruption",
+                "level": "Med"
+              },
+              {
+                "name": "Cybersecurity",
+                "level": "High"
+              },
+              {
+                "name": "Labor Shortage",
+                "level": "Med"
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "level": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "level"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "risks"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "global-logistics:log-packaging",
+      "name": "09. Circular Packaging",
+      "description": "Box illustration.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Re-Use Revolution",
+            "type": "string"
+          },
+          "description": {
+            "default": "Switching from single-use pallets to reusable, tracking-enabled smart containers.",
+            "type": "string"
+          },
+          "stat": {
+            "default": "-500 Tons of Waste",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "description",
+          "stat"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "global-logistics:log-scope12",
+      "name": "10. Scope 1 & 2",
+      "description": "Grouped bar chart.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Operational Emissions",
+            "type": "string"
+          },
+          "data": {
+            "default": [
+              {
+                "year": "2022",
+                "scope1": 50,
+                "scope2": 20
+              },
+              {
+                "year": "2023",
+                "scope1": 45,
+                "scope2": 15
+              },
+              {
+                "year": "2024",
+                "scope1": 35,
+                "scope2": 10
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "year": {
+                  "type": "string"
+                },
+                "scope1": {
+                  "type": "number"
+                },
+                "scope2": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "year",
+                "scope1",
+                "scope2"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "data"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "global-logistics:log-scope3",
+      "name": "11. Scope 3 Breakdown",
+      "description": "Donut chart for value chain.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Value Chain Impact",
+            "type": "string"
+          },
+          "data": {
+            "default": [
+              {
+                "name": "Purchased Goods",
+                "value": 40,
+                "color": "#1e293b"
+              },
+              {
+                "name": "Sub-contracted Transport",
+                "value": 35,
+                "color": "#ea580c"
+              },
+              {
+                "name": "Fuel & Energy Activities",
+                "value": 15,
+                "color": "#94a3b8"
+              },
+              {
+                "name": "Waste & Other",
+                "value": 10,
+                "color": "#cbd5e1"
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                },
+                "color": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "value",
+                "color"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "data"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "global-logistics:log-diversity",
+      "name": "12. Women in Logistics",
+      "description": "Photo with stat overlay.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Breaking Barriers",
+            "type": "string"
+          },
+          "percent": {
+            "default": "30%",
+            "type": "string"
+          },
+          "label": {
+            "default": "Women in Management",
+            "type": "string"
+          },
+          "img": {
+            "default": "https://images.pexels.com/photos/1267338/pexels-photo-1267338.jpeg",
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "title",
+          "percent",
+          "label",
+          "img"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "global-logistics:log-tech",
+      "name": "13. AI Logistics",
+      "description": "Network nodes style.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Smart Routing",
+            "type": "string"
+          },
+          "efficiency": {
+            "default": "+20%",
+            "type": "string"
+          },
+          "desc": {
+            "default": "Fuel Efficiency via AI Optimization",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "efficiency",
+          "desc"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "global-logistics:log-community",
+      "name": "14. Disaster Relief",
+      "description": "Photo card.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Delivering Hope",
+            "type": "string"
+          },
+          "stat": {
+            "default": "500 Tons",
+            "type": "string"
+          },
+          "label": {
+            "default": "Aid Delivered",
+            "type": "string"
+          },
+          "img": {
+            "default": "https://images.pexels.com/photos/6348124/pexels-photo-6348124.jpeg",
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "title",
+          "stat",
+          "label",
+          "img"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "global-logistics:log-revenue",
+      "name": "15. Regional Revenue",
+      "description": "Stacked bar chart.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Global Growth",
+            "type": "string"
+          },
+          "data": {
+            "default": [
+              {
+                "region": "North America",
+                "revenue": 450
+              },
+              {
+                "region": "Europe",
+                "revenue": 380
+              },
+              {
+                "region": "Asia Pacific",
+                "revenue": 520
+              },
+              {
+                "region": "LatAm",
+                "revenue": 150
+              },
+              {
+                "region": "MEA",
+                "revenue": 100
+              }
+            ],
+            "minItems": 5,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "region": {
+                  "type": "string"
+                },
+                "revenue": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "region",
+                "revenue"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "data"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "global-logistics:log-iso",
+      "name": "16. ISO Certification",
+      "description": "Badge display.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Certified Standards",
+            "type": "string"
+          },
+          "badges": {
+            "default": [
+              "ISO 14001: Environmental",
+              "ISO 9001: Quality",
+              "ISO 45001: Safety"
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "badges"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "global-logistics:log-partner",
+      "name": "17. Strategic Partners",
+      "description": "Logo grid.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Partners in Sustainability",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "global-logistics:log-roadmap",
+      "name": "19. 2050 Roadmap",
+      "description": "Arrow timeline.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Course to Net Zero",
+            "type": "string"
+          },
+          "milestones": {
+            "default": [
+              "2030: 40% Emissions Cut",
+              "2040: Carbon Neutral Operations",
+              "2050: Net Zero Value Chain"
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "milestones"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

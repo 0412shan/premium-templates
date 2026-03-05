@@ -12,18 +12,24 @@
         "properties": {
           "title": {
             "description": "Main title of the slide",
+            "default": "Product Overview",
             "type": "string",
             "minLength": 3,
             "maxLength": 40
           },
           "description": {
             "description": "Main description text content",
+            "default": "Our product offers customizable dashboards for real-time reporting and data-driven decisions. It integrates with third-party tools to enhance operations and scales with business growth for improved efficiency.",
             "type": "string",
             "minLength": 10,
             "maxLength": 150
           },
           "image": {
             "description": "Supporting image for the slide",
+            "default": {
+              "__image_url__": "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+              "__image_prompt__": "Business team in meeting room discussing product features and solutions"
+            },
             "type": "object",
             "properties": {
               "__image_url__": {
@@ -62,12 +68,17 @@
         "properties": {
           "title": {
             "description": "Main title of the slide",
+            "default": "Solutions",
             "type": "string",
             "minLength": 3,
             "maxLength": 40
           },
           "image": {
             "description": "Supporting image for the slide",
+            "default": {
+              "__image_url__": "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+              "__image_prompt__": "Business professionals collaborating and discussing solutions"
+            },
             "type": "object",
             "properties": {
               "__image_url__": {
@@ -89,6 +100,40 @@
           },
           "bulletPoints": {
             "description": "List of bullet points with icons and optional subtitles",
+            "default": [
+              {
+                "title": "Custom Software",
+                "subtitle": "We create tailored software to optimize processes and boost efficiency.",
+                "icon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/code-bold.svg",
+                  "__icon_query__": "code software development"
+                }
+              },
+              {
+                "title": "Digital Consulting",
+                "subtitle": "Our consultants guide organizations in leveraging the latest technologies.",
+                "icon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/users-four-bold.svg",
+                  "__icon_query__": "users consulting team"
+                }
+              },
+              {
+                "title": "Support Services",
+                "subtitle": "We provide ongoing support to help businesses adapt and maintain performance.",
+                "icon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/headphones-bold.svg",
+                  "__icon_query__": "headphones support service"
+                }
+              },
+              {
+                "title": "Scalable Marketing",
+                "subtitle": "Our data-driven strategies help businesses expand their reach and engagement.",
+                "icon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/code-bold.svg",
+                  "__icon_query__": "trending up marketing growth"
+                }
+              }
+            ],
             "minItems": 2,
             "maxItems": 3,
             "type": "array",
@@ -153,17 +198,23 @@
         "properties": {
           "title": {
             "description": "Main title of the slide",
+            "default": "Problem",
             "type": "string",
             "minLength": 3,
             "maxLength": 40
           },
           "description": {
             "description": "Main description text explaining the problem or topic",
+            "default": "Businesses face challenges with outdated technology and rising costs, limiting efficiency and growth in competitive markets.",
             "type": "string",
             "maxLength": 150
           },
           "image": {
             "description": "Supporting image for the slide",
+            "default": {
+              "__image_url__": "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+              "__image_prompt__": "Business people analyzing documents and charts in office"
+            },
             "type": "object",
             "properties": {
               "__image_url__": {
@@ -185,6 +236,24 @@
           },
           "bulletPoints": {
             "description": "List of bullet points with icons and descriptions",
+            "default": [
+              {
+                "title": "Inefficiency",
+                "description": "Businesses struggle to find digital tools that meet their needs, causing operational slowdowns.",
+                "icon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/checks-bold.svg",
+                  "__icon_query__": "warning alert inefficiency"
+                }
+              },
+              {
+                "title": "High Costs",
+                "description": "Outdated systems increase expenses, while small businesses struggle to expand their market reach.",
+                "icon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/fediverse-logo-bold.svg",
+                  "__icon_query__": "trending up costs chart"
+                }
+              }
+            ],
             "minItems": 1,
             "maxItems": 3,
             "type": "array",
@@ -251,17 +320,44 @@
         "properties": {
           "title": {
             "description": "Main title of the slide",
+            "default": "Market Size",
             "type": "string",
             "minLength": 3,
             "maxLength": 40
           },
           "description": {
             "description": "Description text below the title",
+            "default": "Businesses face challenges with outdated technology and rising costs, limiting efficiency and growth in competitive markets.",
             "type": "string",
             "minLength": 10,
             "maxLength": 150
           },
           "chartData": {
+            "default": {
+              "type": "scatter",
+              "data": [
+                {
+                  "x": 5,
+                  "y": 5
+                },
+                {
+                  "x": 10,
+                  "y": 12
+                },
+                {
+                  "x": 15,
+                  "y": 18
+                },
+                {
+                  "x": 20,
+                  "y": 23
+                },
+                {
+                  "x": 25,
+                  "y": 26
+                }
+              ]
+            },
             "anyOf": [
               {
                 "type": "object",
@@ -357,18 +453,47 @@
           },
           "color": {
             "description": "Primary color for chart elements",
+            "default": "#3b82f6",
             "type": "string"
           },
           "showLegend": {
             "description": "Whether to show chart legend",
+            "default": false,
             "type": "boolean"
           },
           "showTooltip": {
             "description": "Whether to show chart tooltip",
+            "default": true,
             "type": "boolean"
           },
           "bulletPoints": {
             "description": "List of bullet points with colored boxes and icons",
+            "default": [
+              {
+                "title": "Total Addressable Market",
+                "description": "Companies can use TAM to plan future expansion and investment.",
+                "icon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/chart-line-up-bold.svg",
+                  "__icon_query__": "target market scope"
+                }
+              },
+              {
+                "title": "Serviceable Available Market",
+                "description": "Indicates more measurable market segments for sales efforts.",
+                "icon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/chart-line-up-bold.svg",
+                  "__icon_query__": "pie chart analysis"
+                }
+              },
+              {
+                "title": "Serviceable Obtainable Market",
+                "description": "Help companies plan development strategies according to the market.",
+                "icon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/chart-line-up-bold.svg",
+                  "__icon_query__": "trending up growth"
+                }
+              }
+            ],
             "minItems": 1,
             "maxItems": 3,
             "type": "array",
@@ -438,30 +563,38 @@
         "properties": {
           "title": {
             "description": "Main title of the slide",
+            "default": "Product Overview",
             "type": "string",
             "minLength": 3,
             "maxLength": 40
           },
           "description": {
             "description": "Main description text content",
+            "default": "Our product offers customizable dashboards for real-time reporting and data-driven decisions. It integrates with third-party tools to enhance operations and scales with business growth for improved efficiency.",
             "type": "string",
             "minLength": 10,
             "maxLength": 150
           },
           "presenterName": {
             "description": "Name of the presenter",
+            "default": "John Doe",
             "type": "string",
             "minLength": 2,
             "maxLength": 50
           },
           "presentationDate": {
             "description": "Date of the presentation must be the latest date like today's date",
+            "default": "December 2025",
             "type": "string",
             "minLength": 2,
             "maxLength": 50
           },
           "image": {
             "description": "Supporting image for the slide",
+            "default": {
+              "__image_url__": "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+              "__image_prompt__": "Business team in meeting room discussing product features and solutions"
+            },
             "type": "object",
             "properties": {
               "__image_url__": {
@@ -502,12 +635,30 @@
         "properties": {
           "title": {
             "description": "Main title of the slide",
+            "default": "Company Traction",
             "type": "string",
             "minLength": 3,
             "maxLength": 100
           },
           "metrics": {
             "description": "List of key business metrics to display",
+            "default": [
+              {
+                "value": "150+",
+                "label": "Clients Onboarded",
+                "description": "Larana Inc. has successfully built a diverse client base, gaining trust across industries."
+              },
+              {
+                "value": "200+",
+                "label": "projects completed.",
+                "description": "Delivering over 200 projects, Larana Inc. consistently meets evolving client needs."
+              },
+              {
+                "value": "95%",
+                "label": "client satisfaction.",
+                "description": "With a strong focus on customer success, Larana Inc. has a 95% satisfaction rate."
+              }
+            ],
             "minItems": 2,
             "maxItems": 3,
             "type": "array",
@@ -559,18 +710,24 @@
         "properties": {
           "title": {
             "description": "Main title of the slide",
+            "default": "Competitive Advantage",
             "type": "string",
             "minLength": 3,
             "maxLength": 40
           },
           "description": {
             "description": "Description text below the title",
+            "default": "Ginyard International Co. stands out by offering custom digital solutions tailored to client needs, alongside long-term support to ensure lasting relationships and continuous adaptation.",
             "type": "string",
             "minLength": 10,
             "maxLength": 150
           },
           "image": {
             "description": "Supporting image for the slide",
+            "default": {
+              "__image_url__": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+              "__image_prompt__": "Person holding tablet with analytics dashboard and charts"
+            },
             "type": "object",
             "properties": {
               "__image_url__": {
@@ -592,6 +749,16 @@
           },
           "metrics": {
             "description": "List of key business metrics to display",
+            "default": [
+              {
+                "label": "Satisfied Clients",
+                "value": "200+"
+              },
+              {
+                "label": "Client Retention Rate",
+                "value": "95%"
+              }
+            ],
             "minItems": 1,
             "maxItems": 3,
             "type": "array",
@@ -638,12 +805,17 @@
         "properties": {
           "title": {
             "description": "Main title of the slide",
+            "default": "Market Validation",
             "type": "string",
             "minLength": 3,
             "maxLength": 40
           },
           "image": {
             "description": "Supporting image for the slide",
+            "default": {
+              "__image_url__": "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+              "__image_prompt__": "Business people analyzing charts and data on wall"
+            },
             "type": "object",
             "properties": {
               "__image_url__": {
@@ -665,6 +837,24 @@
           },
           "bulletPoints": {
             "description": "List of numbered bullet points with descriptions",
+            "default": [
+              {
+                "title": "Customer Insights",
+                "description": "Surveys reveal that 78% of businesses are planning to invest in digital solutions, with 85% preferring customized approaches."
+              },
+              {
+                "title": "Pilot Program Success",
+                "description": "The survey revealed that 78% of businesses plan to invest in digital solutions, and 85% prefer a tailored approach."
+              },
+              {
+                "title": "Pilot Program Success",
+                "description": "The survey revealed that 78% of businesses plan to invest in digital solutions, and 85% prefer a tailored approach."
+              },
+              {
+                "title": "Pilot Program Success",
+                "description": "The survey revealed that 78% of businesses plan to invest in digital solutions, and 85% prefer a tailored approach."
+              }
+            ],
             "minItems": 1,
             "maxItems": 3,
             "type": "array",
@@ -710,24 +900,31 @@
         "properties": {
           "heading": {
             "description": "Main heading of the slide",
+            "default": "Words of Wisdom",
             "type": "string",
             "minLength": 3,
             "maxLength": 60
           },
           "quote": {
             "description": "The main quote text content",
+            "default": "Success is not final, failure is not fatal: it is the courage to continue that counts. The future belongs to those who believe in the beauty of their dreams.",
             "type": "string",
             "minLength": 10,
             "maxLength": 200
           },
           "author": {
             "description": "Author of the quote",
+            "default": "Winston Churchill",
             "type": "string",
             "minLength": 2,
             "maxLength": 50
           },
           "backgroundImage": {
             "description": "Background image for the slide",
+            "default": {
+              "__image_url__": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2000&q=80",
+              "__image_prompt__": "Inspirational mountain landscape with dramatic sky and clouds"
+            },
             "type": "object",
             "properties": {
               "__image_url__": {
@@ -767,12 +964,47 @@
         "properties": {
           "title": {
             "description": "Main title of the slide",
+            "default": "Market Comparison",
             "type": "string",
             "minLength": 3,
             "maxLength": 40
           },
           "tableData": {
             "description": "Table structure with headers and rows",
+            "default": {
+              "headers": [
+                "Company",
+                "Revenue",
+                "Growth",
+                "Market Share"
+              ],
+              "rows": [
+                [
+                  "Company A",
+                  "$2.5M",
+                  "15%",
+                  "25%"
+                ],
+                [
+                  "Company B",
+                  "$1.8M",
+                  "12%",
+                  "18%"
+                ],
+                [
+                  "Company C",
+                  "$3.2M",
+                  "20%",
+                  "32%"
+                ],
+                [
+                  "Our Company",
+                  "$1.2M",
+                  "35%",
+                  "12%"
+                ]
+              ]
+            },
             "type": "object",
             "properties": {
               "headers": {
@@ -809,6 +1041,7 @@
           },
           "description": {
             "description": "Descriptive text that appears below the table",
+            "default": "This comparison shows our competitive position in the market. While we currently have a smaller market share, our growth rate significantly exceeds competitors, indicating strong potential for future expansion.",
             "type": "string",
             "minLength": 10,
             "maxLength": 200
@@ -832,6 +1065,58 @@
         "properties": {
           "sections": {
             "description": "List of table of contents sections",
+            "default": [
+              {
+                "number": 1,
+                "title": "Problem",
+                "pageNumber": "03"
+              },
+              {
+                "number": 2,
+                "title": "Solution",
+                "pageNumber": "04"
+              },
+              {
+                "number": 3,
+                "title": "Product Overview",
+                "pageNumber": "05"
+              },
+              {
+                "number": 4,
+                "title": "Market Size",
+                "pageNumber": "06"
+              },
+              {
+                "number": 5,
+                "title": "Market Validation",
+                "pageNumber": "07"
+              },
+              {
+                "number": 6,
+                "title": "Company Traction",
+                "pageNumber": "08"
+              },
+              {
+                "number": 7,
+                "title": "Product Performance",
+                "pageNumber": "09"
+              },
+              {
+                "number": 8,
+                "title": "Business Model",
+                "pageNumber": "10"
+              },
+              {
+                "number": 9,
+                "title": "Competitive Advantage",
+                "pageNumber": "11"
+              },
+              {
+                "number": 10,
+                "title": "Team Member",
+                "pageNumber": "12"
+              }
+            ],
             "type": "array",
             "items": {
               "type": "object",
@@ -879,18 +1164,58 @@
         "properties": {
           "title": {
             "description": "Main title of the slide",
+            "default": "Our Team Members",
             "type": "string",
             "minLength": 3,
             "maxLength": 40
           },
           "companyDescription": {
             "description": "Company description or team introduction text",
+            "default": "Ginyard International Co. is a leading provider of innovative digital solutions tailored for businesses. Our mission is to empower organizations to achieve their goals through cutting-edge technology and strategic partnerships.",
             "type": "string",
             "minLength": 10,
             "maxLength": 150
           },
           "teamMembers": {
             "description": "List of team members with their information",
+            "default": [
+              {
+                "name": "Juliana Silva",
+                "position": "CEO",
+                "description": "Strategic leader with 15+ years experience in digital transformation and business growth.",
+                "image": {
+                  "__image_url__": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                  "__image_prompt__": "Professional businesswoman CEO headshot"
+                }
+              },
+              {
+                "name": "Daniel Gallego",
+                "position": "CTO",
+                "description": "Technology expert specializing in scalable solutions and innovative software architecture.",
+                "image": {
+                  "__image_url__": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                  "__image_prompt__": "Professional businessman CTO headshot"
+                }
+              },
+              {
+                "name": "Ketut Susilo",
+                "position": "COO",
+                "description": "Operations leader focused on efficiency, process optimization, and team development.",
+                "image": {
+                  "__image_url__": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                  "__image_prompt__": "Professional businessman COO headshot"
+                }
+              },
+              {
+                "name": "Anna Robertson",
+                "position": "CMO",
+                "description": "Marketing strategist with expertise in brand development and customer engagement.",
+                "image": {
+                  "__image_url__": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                  "__image_prompt__": "Professional businesswoman CMO headshot"
+                }
+              }
+            ],
             "minItems": 2,
             "maxItems": 4,
             "type": "array",
@@ -963,32 +1288,39 @@
         "properties": {
           "title": {
             "description": "Main title of the slide",
+            "default": "Pitch Deck",
             "type": "string",
             "minLength": 2,
             "maxLength": 15
           },
           "description": {
             "description": "Description as per the design",
+            "default": "",
             "type": "string"
           },
           "contactNumber": {
             "description": "Contact phone number displayed in footer",
+            "default": "+123-456-7890",
             "type": "string"
           },
           "contactAddress": {
             "description": "Contact address displayed in footer",
+            "default": "123 Anywhere St., Any City, ST 123",
             "type": "string"
           },
           "contactWebsite": {
             "description": "Contact website URL displayed in footer",
+            "default": "www.reallygreatsite.com",
             "type": "string"
           },
           "companyName": {
             "description": "Company name displayed in header",
+            "default": "presenton",
             "type": "string"
           },
           "date": {
             "description": "Date of the presentation",
+            "default": "June 13, 2038",
             "type": "string"
           }
         },
@@ -1014,24 +1346,28 @@
         "properties": {
           "title": {
             "description": "Main title of the slide",
+            "default": "About Our Company",
             "type": "string",
             "minLength": 3,
             "maxLength": 30
           },
           "content": {
             "description": "Main content text describing the company or topic",
+            "default": "In the presentation session, the background/introduction can be filled with information that is arranged systematically and effectively with respect to an interesting topic to be used as material for discussion at the opening of the presentation session. The introduction can provide a general overview for those who are listening to your presentation so that the key words on the topic of discussion are emphasized during this background/introductory presentation session.",
             "type": "string",
             "minLength": 25,
             "maxLength": 400
           },
           "companyName": {
             "description": "Company name displayed in header",
+            "default": "presenton",
             "type": "string",
             "minLength": 2,
             "maxLength": 50
           },
           "date": {
             "description": "Today Date displayed in header",
+            "default": "June 13, 2038",
             "type": "string",
             "minLength": 5,
             "maxLength": 30
@@ -1077,18 +1413,54 @@
         "properties": {
           "title": {
             "description": "Main title of the problem statement slide",
+            "default": "Problem",
             "type": "string",
             "minLength": 3,
             "maxLength": 20
           },
           "description": {
             "description": "Main content text describing the problem statement",
+            "default": "A problem needs to be discussed further and in detail because this problem is the main foundation in the initial development of a product, service, and decision making. Without a well-defined problem, it will have an impact on a job that is unfocused, unmanaged, and less relevant.",
             "type": "string",
             "minLength": 50,
             "maxLength": 200
           },
           "problemCategories": {
             "description": "List of problem categories with titles, descriptions, and optional icons",
+            "default": [
+              {
+                "title": "Inefficiency",
+                "description": "Businesses struggle to find digital tools that meet their needs, causing operational slowdowns.",
+                "icon": {
+                  "__icon_url__": "/static/icons/placeholder.svg",
+                  "__icon_query__": "warning alert inefficiency"
+                }
+              },
+              {
+                "title": "High Costs",
+                "description": "Outdated systems increase expenses, while small businesses struggle to expand their market reach.",
+                "icon": {
+                  "__icon_url__": "/static/icons/placeholder.svg",
+                  "__icon_query__": "trending up costs chart"
+                }
+              },
+              {
+                "title": "Inefficiency",
+                "description": "Businesses struggle to find digital tools that meet their needs, causing operational slowdowns.",
+                "icon": {
+                  "__icon_url__": "/static/icons/placeholder.svg",
+                  "__icon_query__": "warning alert inefficiency"
+                }
+              },
+              {
+                "title": "Inefficiency",
+                "description": "Businesses struggle to find digital tools that meet their needs, causing operational slowdowns.",
+                "icon": {
+                  "__icon_url__": "/static/icons/placeholder.svg",
+                  "__icon_query__": "warning alert inefficiency"
+                }
+              }
+            ],
             "minItems": 2,
             "maxItems": 3,
             "type": "array",
@@ -1137,12 +1509,14 @@
           },
           "companyName": {
             "description": "Company name displayed in header",
+            "default": "presenton",
             "type": "string",
             "minLength": 2,
             "maxLength": 50
           },
           "date": {
             "description": "Today Date displayed in header",
+            "default": "June 13, 2038",
             "type": "string",
             "minLength": 5,
             "maxLength": 30
@@ -1168,30 +1542,68 @@
         "properties": {
           "companyName": {
             "description": "Company name displayed in header",
+            "default": "presenton",
             "type": "string",
             "minLength": 2,
             "maxLength": 50
           },
           "date": {
             "description": "Today Date displayed in header",
+            "default": "June 13, 2038",
             "type": "string",
             "minLength": 5,
             "maxLength": 30
           },
           "title": {
             "description": "Main title of the slide",
+            "default": "Businesses struggle",
             "type": "string",
             "minLength": 3,
             "maxLength": 25
           },
           "mainDescription": {
             "description": "Main content text describing the solution",
+            "default": "Show that we offer a solution that solves the problems previously described and identified. Make sure that the solutions we offer uphold the values of effectiveness, efficiency, and are highly relevant to the market situation and society is here and what is hsd sdksdf klfdslkf lkflkfsldkf.",
             "type": "string",
             "minLength": 20,
             "maxLength": 300
           },
           "sections": {
             "description": "List of solution sections with titles, descriptions, and optional icons",
+            "default": [
+              {
+                "title": "Market",
+                "description": "Innovative and widely accepted. Innovative and widely accepted. Innovative and widely accepted.",
+                "icon": {
+                  "__icon_query__": "market innovation",
+                  "__icon_url__": "/static/icons/placeholder.svg"
+                }
+              },
+              {
+                "title": "Industry",
+                "description": "Based on sound market decisions.",
+                "icon": {
+                  "__icon_query__": "industry building",
+                  "__icon_url__": "/static/icons/placeholder.svg"
+                }
+              },
+              {
+                "title": "SEM",
+                "description": "Driven by precise data and analysis.",
+                "icon": {
+                  "__icon_query__": "SEM data analysis",
+                  "__icon_url__": "/static/icons/placeholder.svg"
+                }
+              },
+              {
+                "title": "End User",
+                "description": "Focused on real user impact.",
+                "icon": {
+                  "__icon_query__": "end user impact",
+                  "__icon_url__": "/static/icons/placeholder.svg"
+                }
+              }
+            ],
             "minItems": 2,
             "maxItems": 3,
             "type": "array",
@@ -1259,30 +1671,54 @@
         "properties": {
           "companyName": {
             "description": "Company name displayed in header",
+            "default": "presenton",
             "type": "string",
             "minLength": 2,
             "maxLength": 50
           },
           "date": {
             "description": "Today Date displayed in header",
+            "default": "June 13, 2038",
             "type": "string",
             "minLength": 5,
             "maxLength": 50
           },
           "title": {
             "description": "Main title of the slide",
+            "default": "Product Overview",
             "type": "string",
             "minLength": 3,
             "maxLength": 40
           },
           "mainDescription": {
             "description": "Main content text describing the product overview",
+            "default": "Provide an explanation of the general profile of the services we have. Arrange information about our products services in a systematic and fact-based manner. Also express our pride in the service that we have done well.",
             "type": "string",
             "minLength": 50,
             "maxLength": 400
           },
           "products": {
             "description": "List of products or services to showcase",
+            "default": [
+              {
+                "title": "Internet of Things",
+                "description": "Detail and explain each product. Our examination of community and market issues increases with additional products/services.",
+                "image": {
+                  "__image_url__": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=300&h=200&fit=crop",
+                  "__image_prompt__": "Person working on electronics with headphones"
+                },
+                "isBlueBackground": true
+              },
+              {
+                "title": "Smart Home Platform",
+                "description": "Our alternate product category is available. Our products must work together to solve social and economic issues.",
+                "image": {
+                  "__image_url__": "https://images.unsplash.com/photo-1573164713988-8665fc963095?w=300&h=200&fit=crop",
+                  "__image_prompt__": "Woman working at computer with technical equipment"
+                },
+                "isBlueBackground": true
+              }
+            ],
             "minItems": 2,
             "maxItems": 2,
             "type": "array",
@@ -1324,6 +1760,7 @@
                 },
                 "isBlueBackground": {
                   "description": "Whether the product box has a blue background",
+                  "default": false,
                   "type": "boolean"
                 }
               },
@@ -1357,23 +1794,30 @@
         "properties": {
           "title": {
             "description": "Main slide title",
+            "default": "Market Size",
             "type": "string",
             "minLength": 3,
             "maxLength": 15
           },
           "companyName": {
             "description": "Company name displayed in header",
+            "default": "presenton",
             "type": "string",
             "minLength": 2,
             "maxLength": 50
           },
           "date": {
             "description": "Today Date displayed in header",
+            "default": "June 13, 2038",
             "type": "string",
             "minLength": 5,
             "maxLength": 50
           },
           "mapImage": {
+            "default": {
+              "__image_url__": "https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg",
+              "__image_prompt__": "World map with location pins or points"
+            },
             "type": "object",
             "properties": {
               "__image_url__": {
@@ -1395,6 +1839,23 @@
           },
           "marketStats": {
             "description": "Market statistics including TAM, SAM, and SOM with labels, values, and descriptions.",
+            "default": [
+              {
+                "label": "Total Available Market (TAM)",
+                "value": "1.4 Billion",
+                "description": "In the TAM Section, we can fill in the potential of any person who can buy an offer or the maximum amount of revenue a business can earn by selling their offer."
+              },
+              {
+                "label": "Serviceable Available Market (SAM)",
+                "value": "194 Million",
+                "description": "It is a part of TAM that has the potential to become a target market for the company by considering the type of product, technology available and geographical conditions."
+              },
+              {
+                "label": "Serviceable Obtainable Market (SOM)",
+                "value": "167 Million",
+                "description": "The SOM is a smaller fraction of the SAM that is the target of a serviceable and realistically achievable market in the short to medium term."
+              }
+            ],
             "minItems": 1,
             "maxItems": 3,
             "type": "array",
@@ -1427,6 +1888,7 @@
           },
           "description": {
             "description": "Main description text for the slide",
+            "default": "Market size is the total amount of all sales and customers that can be seen directly by stakeholders. This technique is usually calculated at the end of the year, the market size can be used by companies to determine the potential of their market and business in the future. This is very useful, especially for new companies that will offer services to those who are interested in our services.",
             "type": "string"
           }
         },
@@ -1451,30 +1913,51 @@
         "properties": {
           "companyName": {
             "description": "Company name displayed in header",
+            "default": "presenton",
             "type": "string",
             "minLength": 2,
             "maxLength": 50
           },
           "date": {
             "description": "Today Date displayed in header",
+            "default": "June 13, 2038",
             "type": "string",
             "minLength": 5,
             "maxLength": 50
           },
           "title": {
             "description": "Title of the slide",
+            "default": "Market Validation",
             "type": "string",
             "minLength": 3,
             "maxLength": 20
           },
           "description": {
             "description": "Main description text for the slide explaining market validation",
+            "default": "It’s a market testing stage to ensure that the products produced by the company can be accepted and effectively used by the broad market. For start-up companies, we can use data already achieved by similar products from other companies.",
             "type": "string",
             "minLength": 50,
             "maxLength": 400
           },
           "comparisonData": {
             "description": "Comparison data for market validation, allowing flexible labels and values",
+            "default": [
+              {
+                "label": "Thynk Unlimited",
+                "metricLabel": "Revenue ($K)",
+                "value": 2650
+              },
+              {
+                "label": "Salford & Co.",
+                "metricLabel": "Revenue ($K)",
+                "value": 1850
+              },
+              {
+                "label": "Liceria & Co.",
+                "metricLabel": "Revenue ($K)",
+                "value": 1010
+              }
+            ],
             "minItems": 2,
             "maxItems": 5,
             "type": "array",
@@ -1549,28 +2032,82 @@
         "properties": {
           "companyName": {
             "description": "Company name displayed in header",
+            "default": "presenton",
             "type": "string",
             "minLength": 2,
             "maxLength": 50
           },
           "date": {
             "description": "Today Date displayed in header",
+            "default": "June 13, 2038",
             "type": "string",
             "minLength": 5,
             "maxLength": 50
           },
           "title": {
             "description": "Main title of the slide",
+            "default": "Company Traction",
             "type": "string"
           },
           "description": {
             "description": "Main content text describing the company's traction and growth momentum.",
+            "default": "Traction is a period where the company is feeling momentum during its development period. If traction momentum is not harnessed, sales figures can decline and the customer base can shrink. In general, companies will judge success by the amount of revenue and new customers they receive.",
             "type": "string",
             "minLength": 3,
             "maxLength": 200
           },
           "growthStats": {
             "description": "Growth statistics for the company, used for chart visualization. Each entry is an object representing a specific year, with the 'year' key as a string (e.g., '2020'), and additional keys for each metric (such as 'artificialIntelligence', 'internetOfThings', 'others'), where the values are numbers representing the metric's value for that year. Example:\n\n[\n  { year: '2020', artificialIntelligence: 5, internetOfThings: 10, others: 8 },\n  { year: '2021', artificialIntelligence: 10, internetOfThings: 20, others: 15 },\n  ...\n]\nThis structure allows the chart to dynamically render multiple series over time, with each metric visualized as a separate line.",
+            "default": [
+              {
+                "year": "2020",
+                "artificialIntelligence": 5,
+                "internetOfThings": 10,
+                "others": 8
+              },
+              {
+                "year": "2021",
+                "artificialIntelligence": 10,
+                "internetOfThings": 20,
+                "others": 15
+              },
+              {
+                "year": "2022",
+                "artificialIntelligence": 20,
+                "internetOfThings": 30,
+                "others": 22
+              },
+              {
+                "year": "2023",
+                "artificialIntelligence": 28,
+                "internetOfThings": 38,
+                "others": 29
+              },
+              {
+                "year": "2024",
+                "artificialIntelligence": 35,
+                "internetOfThings": 45,
+                "others": 34
+              },
+              {
+                "year": "2025",
+                "artificialIntelligence": 45,
+                "internetOfThings": 53,
+                "others": 42
+              },
+              {
+                "year": "2026",
+                "artificialIntelligence": 55,
+                "internetOfThings": 65,
+                "others": 52
+              },
+              {
+                "year": "2029",
+                "artificialIntelligence": 55,
+                "internetOfThings": 65,
+                "others": 52
+              }
+            ],
             "minItems": 1,
             "maxItems": 20,
             "type": "array",
@@ -1611,27 +2148,53 @@
         "properties": {
           "companyName": {
             "description": "Company name displayed in header",
+            "default": "presenton",
             "type": "string",
             "minLength": 2,
             "maxLength": 50
           },
           "date": {
             "description": "Today Date displayed in header",
+            "default": "June 13, 2038",
             "type": "string",
             "minLength": 5,
             "maxLength": 50
           },
           "title": {
+            "default": "Business Model",
             "type": "string",
             "minLength": 3,
             "maxLength": 20
           },
           "description": {
             "description": "Description of the business model, monetization strategy, and customer acquisition costs.",
+            "default": "Describe how you monetize, who your customers are, your distribution channels or fee structure. The goal is to give an idea of how this business will sustain your product or service and explain how your company will make money and achieve its goals. This can be shown with graphs, statistics, or charts. Use the Lifetime Value (LTV) and Customer Acquisition Cost (CAC) metrics to provide a clearer picture.",
             "type": "string"
           },
           "cacChart": {
             "description": "Array of objects representing Customer Acquisition Cost (CAC) metrics for different business segments or channels. Each object should include a 'label' (the name of the segment or channel) and a 'percentage' (the CAC as a percentage value, from 0 to 100). This data is visualized in the bar chart to illustrate the distribution of CAC across various categories.",
+            "default": [
+              {
+                "label": "Internet of Things",
+                "percentage": 70
+              },
+              {
+                "label": "Artificial Intelligence",
+                "percentage": 60
+              },
+              {
+                "label": "Blockchain",
+                "percentage": 50
+              },
+              {
+                "label": "Cloud Computing",
+                "percentage": 40
+              },
+              {
+                "label": "Cybersecurity",
+                "percentage": 30
+              }
+            ],
             "minItems": 2,
             "maxItems": 5,
             "type": "array",
@@ -1677,6 +2240,7 @@
         "properties": {
           "title": {
             "description": "Main title of the slide",
+            "default": "Our Team",
             "type": "string",
             "minLength": 3,
             "maxLength": 15
@@ -1689,6 +2253,44 @@
           },
           "teamMembers": {
             "description": "List of team members with their information",
+            "default": [
+              {
+                "name": "Sarah Johnson",
+                "position": "CEO & Founder",
+                "description": "Strategic leader with 15+ years experience in technology and business development. Former VP at Fortune 500 company.",
+                "image": {
+                  "__image_url__": "https://plus.unsplash.com/premium_photo-1661589856899-6dd0871f9db6?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8YnVzaW5lc3N3b21lbnxlbnwwfHwwfHx8MA%3D%3D",
+                  "__image_prompt__": "Professional businesswoman CEO headshot"
+                }
+              },
+              {
+                "name": "Michael Chen",
+                "position": "CTO",
+                "description": "Technology expert specializing in scalable architecture and AI solutions. PhD in Computer Science from MIT.",
+                "image": {
+                  "__image_url__": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                  "__image_prompt__": "Professional businessman CTO headshot"
+                }
+              },
+              {
+                "name": "Emily Rodriguez",
+                "position": "VP of Sales",
+                "description": "Sales leader with proven track record of building high-performing teams and driving revenue growth in B2B markets.",
+                "image": {
+                  "__image_url__": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                  "__image_prompt__": "Professional businesswoman VP headshot"
+                }
+              },
+              {
+                "name": "David Kim",
+                "position": "Head of Product",
+                "description": "Product strategist focused on user experience and market-driven solutions. Former product manager at leading tech companies.",
+                "image": {
+                  "__image_url__": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                  "__image_prompt__": "Professional businessman product manager headshot"
+                }
+              }
+            ],
             "minItems": 2,
             "maxItems": 3,
             "type": "array",
@@ -1749,12 +2351,14 @@
           },
           "companyName": {
             "description": "Company name displayed in header",
+            "default": "presenton",
             "type": "string",
             "minLength": 2,
             "maxLength": 50
           },
           "date": {
             "description": "Today Date displayed in header",
+            "default": "June 13, 2038",
             "type": "string",
             "minLength": 5,
             "maxLength": 50
@@ -1779,48 +2383,56 @@
         "properties": {
           "title": {
             "description": "Main thank you message",
+            "default": "Thank You!",
             "type": "string",
             "minLength": 3,
             "maxLength": 30
           },
           "subtitle": {
             "description": "Optional subtitle or closing remark",
+            "default": "",
             "type": "string",
             "minLength": 0,
             "maxLength": 100
           },
           "companyName": {
             "description": "Company name displayed in header",
+            "default": "presenton",
             "type": "string",
             "minLength": 2,
             "maxLength": 50
           },
           "date": {
             "description": "Today Date displayed in header",
+            "default": "June 13, 2038",
             "type": "string",
             "minLength": 5,
             "maxLength": 50
           },
           "address": {
             "description": "Company address for contact section",
+            "default": "123 Anywhere St., Any City, ST 12345",
             "type": "string",
             "minLength": 5,
             "maxLength": 100
           },
           "phone": {
             "description": "Company phone number for contact section",
+            "default": "+123-456-7890",
             "type": "string",
             "minLength": 5,
             "maxLength": 30
           },
           "website": {
             "description": "Company website for contact section",
+            "default": "www.reallygreatsite.com",
             "type": "string",
             "minLength": 5,
             "maxLength": 100
           },
           "email": {
             "description": "Company email address for contact section",
+            "default": "info@reallygreatsite.com",
             "type": "string"
           }
         },
@@ -1847,20 +2459,54 @@
         "properties": {
           "title": {
             "description": "Main heading (max ~7 words)",
+            "default": "Insights At A Glance",
             "type": "string",
             "minLength": 16,
             "maxLength": 64
           },
           "paragraph": {
             "description": "Supporting description",
+            "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
             "type": "string",
             "minLength": 50,
             "maxLength": 200
           },
           "chart": {
+            "default": {
+              "type": "line",
+              "data": [
+                {
+                  "label": "A",
+                  "value": 60
+                },
+                {
+                  "label": "B",
+                  "value": 42
+                },
+                {
+                  "label": "C",
+                  "value": 75
+                },
+                {
+                  "label": "D",
+                  "value": 30
+                }
+              ],
+              "primaryColor": "#1B8C2D",
+              "gridColor": "#E5E7EB",
+              "pieColors": [
+                "#1B8C2D",
+                "#3b82f6",
+                "#f59e0b",
+                "#10b981",
+                "#ef4444"
+              ],
+              "showLabels": true
+            },
             "type": "object",
             "properties": {
               "type": {
+                "default": "line",
                 "type": "string",
                 "enum": [
                   "bar",
@@ -1870,6 +2516,24 @@
                 ]
               },
               "data": {
+                "default": [
+                  {
+                    "label": "A",
+                    "value": 60
+                  },
+                  {
+                    "label": "B",
+                    "value": 42
+                  },
+                  {
+                    "label": "C",
+                    "value": 75
+                  },
+                  {
+                    "label": "D",
+                    "value": 30
+                  }
+                ],
                 "minItems": 3,
                 "maxItems": 8,
                 "type": "array",
@@ -1878,12 +2542,14 @@
                   "properties": {
                     "label": {
                       "description": "Category label",
+                      "default": "A",
                       "type": "string",
                       "minLength": 1,
                       "maxLength": 12
                     },
                     "value": {
                       "description": "Value 0–100",
+                      "default": 60,
                       "type": "number",
                       "minimum": 0,
                       "maximum": 100
@@ -1897,12 +2563,21 @@
                 }
               },
               "primaryColor": {
+                "default": "#1B8C2D",
                 "type": "string"
               },
               "gridColor": {
+                "default": "#E5E7EB",
                 "type": "string"
               },
               "pieColors": {
+                "default": [
+                  "#1B8C2D",
+                  "#3b82f6",
+                  "#f59e0b",
+                  "#10b981",
+                  "#ef4444"
+                ],
                 "minItems": 1,
                 "maxItems": 10,
                 "type": "array",
@@ -1911,6 +2586,7 @@
                 }
               },
               "showLabels": {
+                "default": true,
                 "type": "boolean"
               }
             },
@@ -1943,13 +2619,18 @@
         "properties": {
           "metaMaxWords": {
             "description": "Maximum number of words in any single text field",
+            "default": 24,
             "type": "number"
           },
           "topBar": {
+            "default": {
+              "pageNumber": "9"
+            },
             "type": "object",
             "properties": {
               "pageNumber": {
                 "description": "Top-right number text. Max 1 word",
+                "default": "9",
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 3
@@ -1961,18 +2642,41 @@
             "additionalProperties": false
           },
           "leftPanel": {
+            "default": {
+              "backgroundImage": {
+                "__image_url__": "https://images.pexels.com/photos/326576/pexels-photo-326576.jpeg",
+                "__image_prompt__": "Muted cover background image with subtle subject suitable for contact slide"
+              },
+              "centerIcon": {
+                "__icon_url__": "data:svg+xml,placeholder",
+                "__icon_query__": "photo placeholder"
+              },
+              "websiteBar": {
+                "websiteText": "www.yourwebsite.com",
+                "actionIcon": {
+                  "__icon_url__": "data:svg+xml,plus-arrow",
+                  "__icon_query__": "plus arrow"
+                }
+              }
+            },
             "type": "object",
             "properties": {
               "backgroundImage": {
+                "default": {
+                  "__image_url__": "https://images.pexels.com/photos/31527637/pexels-photo-31527637.jpeg",
+                  "__image_prompt__": "Muted cover background image with subtle subject suitable for contact slide"
+                },
                 "type": "object",
                 "properties": {
                   "__image_url__": {
                     "description": "URL to image",
+                    "default": "https://images.pexels.com/photos/31527637/pexels-photo-31527637.jpeg",
                     "type": "string",
                     "format": "uri"
                   },
                   "__image_prompt__": {
                     "description": "Prompt used to generate the image. Max 24 words",
+                    "default": "Muted cover background image with subtle subject suitable for contact slide",
                     "type": "string",
                     "minLength": 10,
                     "maxLength": 120
@@ -1985,14 +2689,20 @@
                 "additionalProperties": false
               },
               "centerIcon": {
+                "default": {
+                  "__icon_url__": "data:svg+xml,placeholder",
+                  "__icon_query__": "photo placeholder"
+                },
                 "type": "object",
                 "properties": {
                   "__icon_url__": {
                     "description": "URL to icon",
+                    "default": "data:svg+xml,placeholder",
                     "type": "string"
                   },
                   "__icon_query__": {
                     "description": "Query used to search the icon. Max 5 words",
+                    "default": "photo placeholder",
                     "type": "string",
                     "minLength": 3,
                     "maxLength": 24
@@ -2005,23 +2715,37 @@
                 "additionalProperties": false
               },
               "websiteBar": {
+                "default": {
+                  "websiteText": "www.yourwebsite.com",
+                  "actionIcon": {
+                    "__icon_url__": "data:svg+xml,plus-arrow",
+                    "__icon_query__": "plus arrow"
+                  }
+                },
                 "type": "object",
                 "properties": {
                   "websiteText": {
                     "description": "Website text in bottom green bar. Max 4 words",
+                    "default": "www.yourwebsite.com",
                     "type": "string",
                     "minLength": 12,
                     "maxLength": 30
                   },
                   "actionIcon": {
+                    "default": {
+                      "__icon_url__": "data:svg+xml,plus-arrow",
+                      "__icon_query__": "plus arrow"
+                    },
                     "type": "object",
                     "properties": {
                       "__icon_url__": {
                         "description": "URL to icon",
+                        "default": "data:svg+xml,placeholder",
                         "type": "string"
                       },
                       "__icon_query__": {
                         "description": "Query used to search the icon. Max 5 words",
+                        "default": "photo placeholder",
                         "type": "string",
                         "minLength": 3,
                         "maxLength": 24
@@ -2049,16 +2773,54 @@
             "additionalProperties": false
           },
           "rightContent": {
+            "default": {
+              "title": "Let’s Get in\nTouch with Us",
+              "sections": [
+                {
+                  "label": "Address",
+                  "value": "Boston, Downtown Main Street 233, New York, US",
+                  "showDivider": true
+                },
+                {
+                  "label": "Phone",
+                  "value": "+1234 2345 1234",
+                  "showDivider": true
+                },
+                {
+                  "label": "E-mail:",
+                  "value": "mail@company.com",
+                  "showDivider": false
+                }
+              ]
+            },
             "type": "object",
             "properties": {
               "title": {
                 "description": "Main heading. Max 6 words",
+                "default": "Let’s Get in\nTouch with Us",
                 "type": "string",
                 "minLength": 18,
                 "maxLength": 40
               },
               "sections": {
                 "description": "List of content sections",
+                "default": [
+                  {
+                    "label": "Address",
+                    "value": "Boston, Downtown Main Street 233, New York, US",
+                    "showDivider": true
+                  },
+                  {
+                    "label": "Phone",
+                    "value": "+1234 2345 1234",
+                    "showDivider": true
+                  },
+                  {
+                    "label": "E-mail:",
+                    "value": "mail@company.com",
+                    "showDivider": false
+                  }
+                ],
                 "minItems": 1,
                 "maxItems": 3,
                 "type": "array",
@@ -2067,18 +2829,21 @@
                   "properties": {
                     "label": {
                       "description": "Section label text. Max 2 words",
+                      "default": "Label",
                       "type": "string",
                       "minLength": 4,
                       "maxLength": 10
                     },
                     "value": {
                       "description": "Section value text. Max 100 characters",
+                      "default": "Value text",
                       "type": "string",
                       "minLength": 8,
                       "maxLength": 50
                     },
                     "showDivider": {
                       "description": "Whether to show bottom divider",
+                      "default": true,
                       "type": "boolean"
                     }
                   },
@@ -2117,37 +2882,47 @@
         "properties": {
           "metaMaxWords": {
             "description": "Maximum number of words the text areas can handle collectively.",
+            "default": 200,
             "type": "number"
           },
           "pageNumber": {
             "description": "Top-right page number text. Max 3 chars",
+            "default": "7",
             "type": "string",
             "minLength": 1,
             "maxLength": 3
           },
           "heading": {
             "description": "Main heading across up to 2 lines. Max 7 words",
+            "default": "A Blueprint for\nSuccess",
             "type": "string",
             "minLength": 16,
             "maxLength": 38
           },
           "subheading": {
             "description": "Supporting paragraph under the heading. Max 35 words",
+            "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna",
             "type": "string",
             "minLength": 60,
             "maxLength": 200
           },
           "smallImage": {
             "description": "Small image partially behind the main card",
+            "default": {
+              "__image_url__": "https://images.pexels.com/photos/327533/pexels-photo-327533.jpeg",
+              "__image_prompt__": "A small landscape image suitable for a business slide"
+            },
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "URL to image",
+                "default": "https://images.pexels.com/photos/31527637/pexels-photo-31527637.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Prompt used to generate the image. Max 30 words",
+                "default": "Small decorative photo partially behind the card showing a business theme",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 150
@@ -2161,6 +2936,24 @@
           },
           "cards": {
             "description": "Array of strategy cards",
+            "default": [
+              {
+                "title": "Strategy 01",
+                "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor"
+              },
+              {
+                "title": "Strategy 02",
+                "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor"
+              },
+              {
+                "title": "Strategy 03",
+                "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor"
+              },
+              {
+                "title": "Strategy 04",
+                "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor"
+              }
+            ],
             "minItems": 1,
             "maxItems": 4,
             "type": "array",
@@ -2169,12 +2962,14 @@
               "properties": {
                 "title": {
                   "description": "Card ribbon title. Max 3 words",
+                  "default": "Strategy 01",
                   "type": "string",
                   "minLength": 8,
                   "maxLength": 16
                 },
                 "body": {
                   "description": "Card body text. Max 28 words",
+                  "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor",
                   "type": "string",
                   "minLength": 60,
                   "maxLength": 160
@@ -2209,28 +3004,70 @@
         "properties": {
           "metaMaxWords": {
             "description": "Maximum number of words any single text field can handle in this layout",
+            "default": 240,
             "type": "number"
           },
           "headerNumber": {
             "description": "Small header number text. Max 3 characters",
+            "default": "6",
             "type": "string",
             "minLength": 1,
             "maxLength": 3
           },
           "rightTitle": {
             "description": "Large heading on the right. Max 8 words",
+            "default": "Disrupting the\nIndustry",
             "type": "string",
             "minLength": 24,
             "maxLength": 72
           },
           "rightDescription": {
             "description": "Supporting paragraph under the large heading. Max 40 words",
+            "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna",
             "type": "string",
             "minLength": 120,
             "maxLength": 240
           },
           "cards": {
             "description": "Array of ...cards with a round symbol, title and description. Max 6 items",
+            "default": [
+              {
+                "symbolText": "i",
+                "symbolIcon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/fediverse-logo-bold.svg",
+                  "__icon_query__": "info icon"
+                },
+                "title": "Visionary Leadership",
+                "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor"
+              },
+              {
+                "symbolText": "i",
+                "symbolIcon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/video-bold.png",
+                  "__icon_query__": "info icon"
+                },
+                "title": "Innovation at the Core",
+                "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor"
+              },
+              {
+                "symbolText": "i",
+                "symbolIcon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/receipt-x-bold.png",
+                  "__icon_query__": "info icon"
+                },
+                "title": "Customer-Centric Disruption",
+                "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor"
+              },
+              {
+                "symbolText": "i",
+                "symbolIcon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/users-four-bold.png",
+                  "__icon_query__": "info icon"
+                },
+                "title": "Customer-Centric Disruption",
+                "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor"
+              }
+            ],
             "minItems": 1,
             "maxItems": 4,
             "type": "array",
@@ -2239,20 +3076,27 @@
               "properties": {
                 "symbolText": {
                   "description": "Single-character symbol inside the round badge",
+                  "default": "i",
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 1
                 },
                 "symbolIcon": {
                   "description": "Optional icon representation for the round symbol",
+                  "default": {
+                    "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/fediverse-logo-bold.png",
+                    "__icon_query__": "info icon"
+                  },
                   "type": "object",
                   "properties": {
                     "__icon_url__": {
                       "description": "URL to icon",
+                      "default": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/fediverse-logo-bold.svg",
                       "type": "string"
                     },
                     "__icon_query__": {
                       "description": "Query used to search the icon. Max 3 words",
+                      "default": "info icon",
                       "type": "string",
                       "minLength": 2,
                       "maxLength": 20
@@ -2266,12 +3110,14 @@
                 },
                 "title": {
                   "description": "Title for the card item. Max 4 words",
+                  "default": "Visionary Leadership",
                   "type": "string",
                   "minLength": 16,
                   "maxLength": 38
                 },
                 "description": {
                   "description": "Description for the card item. Max 15 words.",
+                  "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor",
                   "type": "string",
                   "minLength": 50,
                   "maxLength": 100
@@ -2303,12 +3149,41 @@
       "description": "A slide with a top bar, centered title, placeholder icon area, and a colored card with circular icon, heading, and paragraph",
       "json_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "default": {
+          "meta": {
+            "maxWords": 56
+          },
+          "topBar": {
+            "pageNumber": "3"
+          },
+          "title": "Transforming Ideas into\nReality",
+          "backgroundImage": {
+            "__image_url__": "https://images.unsplash.com/photo-1650831432942-aa352df4e9b4?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+            "__image_prompt__": "Background image covering the entire section behind the card"
+          },
+          "card": {
+            "circleIcon": {
+              "__icon_url__": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 24 24' fill='%230A8016' aria-hidden='true'><path d='M10 6V7H7C5.895 7 5 7.895 5 9V18C5 19.105 5.895 20 7 20H17C18.105 20 19 19.105 19 18V9C19 7.895 18.105 7 17 7H14V6C14 4.895 13.105 4 12 4H12C10.895 4 10 4.895 10 6ZM12 6C12.552 6 13 6.448 13 7H11C11 6.448 11.448 6 12 6ZM7 9H17V11H7V9Z'/></svg>",
+              "__icon_query__": "badge document icon"
+            },
+            "heading": "Idea Generation and Validation",
+            "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+            "image": {
+              "__image_url__": "https://via.placeholder.com/1200x600",
+              "__image_prompt__": "Optional supporting image inside card area"
+            }
+          }
+        },
         "type": "object",
         "properties": {
           "meta": {
+            "default": {
+              "maxWords": 56
+            },
             "type": "object",
             "properties": {
               "maxWords": {
+                "default": 56,
                 "type": "number"
               }
             },
@@ -2318,10 +3193,14 @@
             "additionalProperties": false
           },
           "topBar": {
+            "default": {
+              "pageNumber": "3"
+            },
             "type": "object",
             "properties": {
               "pageNumber": {
                 "description": "Page number text. Max 1 word",
+                "default": "3",
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 3
@@ -2334,21 +3213,28 @@
           },
           "title": {
             "description": "Main title split across up to two lines. Max 10 words",
+            "default": "Transforming Ideas into\nReality",
             "type": "string",
             "minLength": 24,
             "maxLength": 56
           },
           "backgroundImage": {
             "description": "Full-bleed background image behind card area",
+            "default": {
+              "__image_url__": "https://images.unsplash.com/photo-1650831432942-aa352df4e9b4?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+              "__image_prompt__": "Background image covering the entire section behind the card"
+            },
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "URL to image",
+                "default": "https://via.placeholder.com/900x500",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Prompt used to generate the image. Max 30 words",
+                "default": "Wide landscape placeholder representing a slide image area",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 200
@@ -2361,17 +3247,35 @@
             "additionalProperties": false
           },
           "card": {
+            "default": {
+              "circleIcon": {
+                "__icon_url__": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 24 24' fill='%230A8016' aria-hidden='true'><path d='M10 6V7H7C5.895 7 5 7.895 5 9V18C5 19.105 5.895 20 7 20H17C18.105 20 19 19.105 19 18V9C19 7.895 18.105 7 17 7H14V6C14 4.895 13.105 4 12 4H12C10.895 4 10 4.895 10 6ZM12 6C12.552 6 13 6.448 13 7H11C11 6.448 11.448 6 12 6ZM7 9H17V11H7V9Z'/></svg>",
+                "__icon_query__": "badge document icon"
+              },
+              "heading": "Idea Generation and Validation",
+              "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+              "image": {
+                "__image_url__": "https://via.placeholder.com/1200x600",
+                "__image_prompt__": "Optional supporting image inside card area"
+              }
+            },
             "type": "object",
             "properties": {
               "circleIcon": {
+                "default": {
+                  "__icon_url__": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 24 24' fill='%230A8016' aria-hidden='true'><path d='M10 6V7H7C5.895 7 5 7.895 5 9V18C5 19.105 5.895 20 7 20H17C18.105 20 19 19.105 19 18V9C19 7.895 18.105 7 17 7H14V6C14 4.895 13.105 4 12 4H12C10.895 4 10 4.895 10 6ZM12 6C12.552 6 13 6.448 13 7H11C11 6.448 11.448 6 12 6ZM7 9H17V11H7V9Z'/></svg>",
+                  "__icon_query__": "badge document icon"
+                },
                 "type": "object",
                 "properties": {
                   "__icon_url__": {
                     "description": "URL to icon",
+                    "default": "https://via.placeholder.com/60",
                     "type": "string"
                   },
                   "__icon_query__": {
                     "description": "Query used to search the icon. Max 3 words",
+                    "default": "camera landscape placeholder",
                     "type": "string",
                     "minLength": 3,
                     "maxLength": 30
@@ -2385,27 +3289,35 @@
               },
               "heading": {
                 "description": "Card heading text. Max 10 words",
+                "default": "Idea Generation and Validation",
                 "type": "string",
                 "minLength": 22,
                 "maxLength": 70
               },
               "body": {
                 "description": "Card body paragraph. Max 80 words",
+                "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
                 "type": "string",
                 "minLength": 140,
                 "maxLength": 450
               },
               "image": {
                 "description": "Optional supporting image for the card. Max 30 words",
+                "default": {
+                  "__image_url__": "https://via.placeholder.com/1200x600",
+                  "__image_prompt__": "Optional supporting image inside card area"
+                },
                 "type": "object",
                 "properties": {
                   "__image_url__": {
                     "description": "URL to image",
+                    "default": "https://via.placeholder.com/900x500",
                     "type": "string",
                     "format": "uri"
                   },
                   "__image_prompt__": {
                     "description": "Prompt used to generate the image. Max 30 words",
+                    "default": "Wide landscape placeholder representing a slide image area",
                     "type": "string",
                     "minLength": 10,
                     "maxLength": 200
@@ -2446,25 +3358,39 @@
         "type": "object",
         "properties": {
           "utilityBar": {
+            "default": {
+              "pageNumber": "8",
+              "decorativeLine": {
+                "__icon_url__": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='2'%3E%3Crect width='220' height='2' fill='%231FA34A'/%3E%3C/svg%3E",
+                "__icon_query__": "green line separator"
+              }
+            },
             "type": "object",
             "properties": {
               "pageNumber": {
                 "description": "Page number text. 1-2 digits",
+                "default": "8",
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 2
               },
               "decorativeLine": {
                 "description": "Decorative line representation.",
+                "default": {
+                  "__icon_url__": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='2'%3E%3Crect width='220' height='2' fill='%231FA34A'/%3E%3C/svg%3E",
+                  "__icon_query__": "green line separator"
+                },
                 "type": "object",
                 "properties": {
                   "__icon_url__": {
                     "description": "URL to icon",
+                    "default": "https://static.thenounproject.com/png/1137401-200.png",
                     "type": "string",
                     "format": "uri"
                   },
                   "__icon_query__": {
                     "description": "Query used to search the icon. Max 5 words",
+                    "default": "photo image placeholder",
                     "type": "string",
                     "minLength": 3,
                     "maxLength": 30
@@ -2485,12 +3411,39 @@
           },
           "title": {
             "description": "Centered main title. Max 5 words",
+            "default": "Our Professional Team",
             "type": "string",
             "minLength": 10,
             "maxLength": 50
           },
           "cards": {
             "description": "Grid of member cards with name, role, and image. Up to 4 items",
+            "default": [
+              {
+                "name": "Sam Rawlings",
+                "role": "Marketing specialist with brand and growth experience",
+                "photo": {
+                  "__image_url__": "https://images.pexels.com/photos/1181695/pexels-photo-1181695.jpeg",
+                  "__image_prompt__": "Portrait of a professional team member with subtle background, soft light, business attire"
+                }
+              },
+              {
+                "name": "Sam Rawlings",
+                "role": "Marketing specialist with brand and growth experience",
+                "photo": {
+                  "__image_url__": "https://images.pexels.com/photos/450214/pexels-photo-450214.jpeg",
+                  "__image_prompt__": "Portrait of a professional team member with subtle background, soft light, business attire"
+                }
+              },
+              {
+                "name": "Sam Rawlings",
+                "role": "Marketing specialist with brand and growth experience",
+                "photo": {
+                  "__image_url__": "https://images.pexels.com/photos/756484/pexels-photo-756484.jpeg",
+                  "__image_prompt__": "Portrait of a professional team member with subtle background, soft light, business attire"
+                }
+              }
+            ],
             "minItems": 1,
             "maxItems": 4,
             "type": "array",
@@ -2499,12 +3452,14 @@
               "properties": {
                 "name": {
                   "description": "Member name. Up to 3 words.",
+                  "default": "Sam Rawlings",
                   "type": "string",
                   "minLength": 3,
                   "maxLength": 30
                 },
                 "role": {
                   "description": "Short description under name. Up to 10 words",
+                  "default": "Marketing specialist with brand and growth experience",
                   "type": "string",
                   "minLength": 20,
                   "maxLength": 50
@@ -2514,11 +3469,13 @@
                   "properties": {
                     "__image_url__": {
                       "description": "URL to image",
+                      "default": "https://images.pexels.com/photos/31527637/pexels-photo-31527637.jpeg",
                       "type": "string",
                       "format": "uri"
                     },
                     "__image_prompt__": {
                       "description": "Prompt used to generate the image. Max 30 words",
+                      "default": "Portrait of a professional team member with subtle background, soft light, business attire",
                       "type": "string",
                       "minLength": 10,
                       "maxLength": 160
@@ -2558,18 +3515,31 @@
         "type": "object",
         "properties": {
           "header": {
+            "default": {
+              "separatorIcon": {
+                "__icon_url__": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='2' viewBox='0 0 230 2'%3E%3Crect width='230' height='2' fill='%2322863A'/%3E%3C/svg%3E",
+                "__icon_query__": "green line"
+              },
+              "counter": "1"
+            },
             "type": "object",
             "properties": {
               "separatorIcon": {
                 "description": "Graphic separator element",
+                "default": {
+                  "__icon_url__": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='2' viewBox='0 0 230 2'%3E%3Crect width='230' height='2' fill='%2322863A'/%3E%3C/svg%3E",
+                  "__icon_query__": "green line"
+                },
                 "type": "object",
                 "properties": {
                   "__icon_url__": {
                     "description": "URL to icon",
+                    "default": "https://static.thenounproject.com/png/5563447-200.png",
                     "type": "string"
                   },
                   "__icon_query__": {
                     "description": "Query used to search the icon. Max 3 words",
+                    "default": "image placeholder icon",
                     "type": "string",
                     "minLength": 3,
                     "maxLength": 40
@@ -2583,6 +3553,7 @@
               },
               "counter": {
                 "description": "Small counter text. Max 1 word",
+                "default": "1",
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 3
@@ -2595,25 +3566,39 @@
             "additionalProperties": false
           },
           "media": {
+            "default": {
+              "type": "image",
+              "image": {
+                "__image_url__": "https://images.unsplash.com/photo-1557426272-fc759fdf7a8d?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+                "__image_prompt__": "Abstract gradient image suitable for a presentation left panel"
+              }
+            },
             "type": "object",
             "properties": {
               "type": {
                 "description": "Choose media type for left panel",
+                "default": "image",
                 "type": "string",
                 "enum": [
                   "image"
                 ]
               },
               "image": {
+                "default": {
+                  "__image_url__": "https://images.unsplash.com/photo-1557426272-fc759fdf7a8d?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+                  "__image_prompt__": "Abstract gradient image suitable for a presentation left panel"
+                },
                 "type": "object",
                 "properties": {
                   "__image_url__": {
                     "description": "URL to image",
+                    "default": "https://images.pexels.com/photos/31527637/pexels-photo-31527637.jpeg",
                     "type": "string",
                     "format": "uri"
                   },
                   "__image_prompt__": {
                     "description": "Prompt used to generate the image. Max 30 words",
+                    "default": "High-quality illustrative image for the left panel of a pitch deck cover",
                     "type": "string",
                     "minLength": 10,
                     "maxLength": 150
@@ -2634,43 +3619,56 @@
           },
           "title": {
             "description": "Main title, supports a line break. Max 6 words",
+            "default": "Introduction Our Pitchdeck",
             "type": "string",
             "minLength": 12,
             "maxLength": 30
           },
           "titleBreakAfter": {
             "description": "Character index to insert a line break in title",
+            "default": 12,
             "type": "number",
             "minimum": 1,
             "maximum": 25
           },
           "paragraph": {
             "description": "Paragraph text block. Max 20 words",
+            "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris",
             "type": "string",
             "minLength": 50,
             "maxLength": 200
           },
           "introCard": {
+            "default": {
+              "enabled": true,
+              "initials": "PDT",
+              "name": "Pitch Deck Team",
+              "date": "December 22, 2025"
+            },
             "type": "object",
             "properties": {
               "enabled": {
                 "description": "Show intro card with name and date",
+                "default": false,
                 "type": "boolean"
               },
               "initials": {
                 "description": "Initials inside the circle",
+                "default": "PDT",
                 "type": "string",
                 "minLength": 2,
                 "maxLength": 3
               },
               "name": {
                 "description": "Display name",
+                "default": "Pitch Deck Team",
                 "type": "string",
                 "minLength": 3,
                 "maxLength": 40
               },
               "date": {
                 "description": "Display date string",
+                "default": "December 22, 2025",
                 "type": "string",
                 "minLength": 6,
                 "maxLength": 40
@@ -2706,27 +3704,35 @@
         "properties": {
           "title": {
             "description": "Main title. Single line up to ~34 chars or two lines up to ~70 chars. Max 9 words",
+            "default": "Scaling New Heights Together",
             "type": "string",
             "minLength": 12,
             "maxLength": 70
           },
           "tagline": {
             "description": "Subtitle/tagline under title. Max 20 words",
+            "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna",
             "type": "string",
             "minLength": 40,
             "maxLength": 120
           },
           "decorativeLine": {
             "description": "SVG decorative line asset",
+            "default": {
+              "__image_url__": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='2' viewBox='0 0 220 2'><rect width='220' height='2' rx='1' fill='%230B8E26'/></svg>",
+              "__image_prompt__": "Thin green horizontal line divider, 220x2, rounded ends"
+            },
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "URL to image",
+                "default": "https://images.unsplash.com/photo-1503264116251-35a269479413?q=80&w=1200&auto=format&fit=crop",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Prompt used to generate the image. Max 40 words",
+                "default": "Elegant abstract green themed background for a presentation slide, minimal shapes, soft lighting",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 200
@@ -2740,6 +3746,68 @@
           },
           "cards": {
             "description": "Grid of cards with number block, subtitle, and body (<=100 chars)",
+            "default": [
+              {
+                "number": "87",
+                "numberSymbol": "%",
+                "subtitle": "Customer Satisfaction",
+                "body": "Our customers consistently rate their experience with our products and services as excellent.",
+                "icon": {
+                  "__icon_url__": "https://static.thenounproject.com/png/1783767-200.png",
+                  "__icon_query__": "happy customer icon"
+                }
+              },
+              {
+                "number": "2.5",
+                "numberSymbol": "M",
+                "subtitle": "Active Users Monthly",
+                "body": "Growing user base actively engaging with our platform across multiple regions worldwide.",
+                "icon": {
+                  "__icon_url__": "https://static.thenounproject.com/png/1783767-200.png",
+                  "__icon_query__": "users group icon"
+                }
+              },
+              {
+                "number": "99",
+                "numberSymbol": "%",
+                "subtitle": "System Uptime",
+                "body": "Maintaining exceptional reliability with industry-leading system availability and performance.",
+                "icon": {
+                  "__icon_url__": "https://static.thenounproject.com/png/1783767-200.png",
+                  "__icon_query__": "server uptime icon"
+                }
+              },
+              {
+                "number": "142",
+                "numberSymbol": "+",
+                "subtitle": "Global Partners",
+                "body": "Strategic partnerships driving innovation and market expansion across key industry sectors.",
+                "icon": {
+                  "__icon_url__": "https://static.thenounproject.com/png/1783767-200.png",
+                  "__icon_query__": "handshake deal icon"
+                }
+              },
+              {
+                "number": "32",
+                "numberSymbol": "x",
+                "subtitle": "Revenue Growth",
+                "body": "Year-over-year growth demonstrating strong market position and business model scalability.",
+                "icon": {
+                  "__icon_url__": "https://static.thenounproject.com/png/1783767-200.png",
+                  "__icon_query__": "growth chart icon"
+                }
+              },
+              {
+                "number": "500",
+                "numberSymbol": "K",
+                "subtitle": "Carbon Offset",
+                "body": "Committed to sustainability through significant carbon reduction and environmental initiatives.",
+                "icon": {
+                  "__icon_url__": "https://static.thenounproject.com/png/1783767-200.png",
+                  "__icon_query__": "leaf sustainability icon"
+                }
+              }
+            ],
             "minItems": 1,
             "maxItems": 6,
             "type": "array",
@@ -2748,38 +3816,48 @@
               "properties": {
                 "number": {
                   "description": "Main number text inside number block. 1 to 3 digits",
+                  "default": "45",
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 5
                 },
                 "numberSymbol": {
                   "description": "Optional symbol next to the number. Single character",
+                  "default": "%",
                   "type": "string",
                   "minLength": 0,
                   "maxLength": 3
                 },
                 "subtitle": {
                   "description": "Card subtitle. Max 5 words",
+                  "default": "Subtitle Here",
                   "type": "string",
                   "minLength": 8,
                   "maxLength": 28
                 },
                 "body": {
                   "description": "Card body text. Max 100 characters",
+                  "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.",
                   "type": "string",
                   "minLength": 20,
                   "maxLength": 100
                 },
                 "icon": {
                   "description": "Optional icon for the card header area",
+                  "default": {
+                    "__icon_url__": "https://static.thenounproject.com/png/1783767-200.png",
+                    "__icon_query__": "progress indicator"
+                  },
                   "type": "object",
                   "properties": {
                     "__icon_url__": {
                       "description": "URL to icon",
+                      "default": "https://static.thenounproject.com/png/1783767-200.png",
                       "type": "string"
                     },
                     "__icon_query__": {
                       "description": "Query used to search the icon. Max 6 words",
+                      "default": "leaf growth",
                       "type": "string",
                       "minLength": 3,
                       "maxLength": 40
@@ -2822,21 +3900,34 @@
         "properties": {
           "metaMaxWords": {
             "description": "Maximum number of words allowed in any prompt/description metadata fields.",
+            "default": 18,
             "type": "number"
           },
           "topBar": {
+            "default": {
+              "lineIcon": {
+                "__icon_url__": "",
+                "__icon_query__": "thin green line"
+              }
+            },
             "type": "object",
             "properties": {
               "lineIcon": {
                 "description": "Decorative line representation with query only",
+                "default": {
+                  "__icon_url__": "",
+                  "__icon_query__": "thin green line"
+                },
                 "type": "object",
                 "properties": {
                   "__icon_url__": {
                     "description": "URL to icon",
+                    "default": "",
                     "type": "string"
                   },
                   "__icon_query__": {
                     "description": "Query used to search the icon. Max 6 words",
+                    "default": "",
                     "type": "string",
                     "minLength": 3,
                     "maxLength": 30
@@ -2856,6 +3947,28 @@
           },
           "leftBullets": {
             "description": "List of numbered bullets. Max 5 items",
+            "default": [
+              {
+                "numberText": "01",
+                "title": "Strategic Execution",
+                "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor."
+              },
+              {
+                "numberText": "02",
+                "title": "Building a Strong Team",
+                "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor."
+              },
+              {
+                "numberText": "03",
+                "title": "Market Expansion Strategy",
+                "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor."
+              },
+              {
+                "numberText": "04",
+                "title": "Innovation Pipeline",
+                "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor."
+              }
+            ],
             "minItems": 1,
             "maxItems": 4,
             "type": "array",
@@ -2864,18 +3977,21 @@
               "properties": {
                 "numberText": {
                   "description": "Two-digit bullet number. Max 2 chars",
+                  "default": "01",
                   "type": "string",
                   "minLength": 2,
                   "maxLength": 2
                 },
                 "title": {
                   "description": "Bullet title text. Designed for 24px. Max ~36 chars",
+                  "default": "Strategic Execution",
                   "type": "string",
                   "minLength": 10,
                   "maxLength": 36
                 },
                 "body": {
                   "description": "Bullet body text. Max ~100 chars",
+                  "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.",
                   "type": "string",
                   "minLength": 60,
                   "maxLength": 100
@@ -2891,15 +4007,21 @@
           },
           "middleImage": {
             "description": "Image displayed in the middle column",
+            "default": {
+              "__image_url__": "https://images.unsplash.com/photo-1515623959088-7617915baa1e?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+              "__image_prompt__": "Professional business meeting scene for roadmap presentation image"
+            },
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "URL to image",
+                "default": "https://images.pexels.com/photos/31527637/pexels-photo-31527637.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Prompt used to generate the image. Max 18 words",
+                "default": "Professional business meeting scene for roadmap presentation image",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 90
@@ -2912,16 +4034,22 @@
             "additionalProperties": false
           },
           "rightHeader": {
+            "default": {
+              "heading": "Our Journey",
+              "paragraph": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore."
+            },
             "type": "object",
             "properties": {
               "heading": {
                 "description": "Right column heading. Max ~30 chars",
+                "default": "Our Journey",
                 "type": "string",
                 "minLength": 6,
                 "maxLength": 30
               },
               "paragraph": {
                 "description": "Right paragraph text. Max 200 chars",
+                "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.",
                 "type": "string",
                 "minLength": 80,
                 "maxLength": 200
@@ -2950,13 +4078,56 @@
       "description": "Header with brand marker, title, optional description, and a two-column table of contents list",
       "json_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "default": {
+          "topBar": {
+            "marker": "2"
+          },
+          "title": "Table Of Contents",
+          "description": "Use this as a quick guide to navigate the presentation sections.",
+          "items": [
+            {
+              "title": "Introduction"
+            },
+            {
+              "title": "Problem Statement"
+            },
+            {
+              "title": "Solution"
+            },
+            {
+              "title": "Market"
+            },
+            {
+              "title": "Business Model"
+            },
+            {
+              "title": "Roadmap"
+            },
+            {
+              "title": "Team"
+            },
+            {
+              "title": "Go-To-Market"
+            },
+            {
+              "title": "Financials"
+            },
+            {
+              "title": "Ask"
+            }
+          ]
+        },
         "type": "object",
         "properties": {
           "topBar": {
+            "default": {
+              "marker": "2"
+            },
             "type": "object",
             "properties": {
               "marker": {
                 "description": "Numeric marker on the top bar. Up to 3 digits",
+                "default": "2",
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 3
@@ -2969,26 +4140,64 @@
           },
           "title": {
             "description": "Main slide title. Max 10 words",
+            "default": "Table Of Contents",
             "type": "string",
             "minLength": 12,
             "maxLength": 68
           },
           "description": {
             "description": "Lead paragraph. Optional. Max 35 words",
+            "default": "Use this as a quick guide to navigate the presentation sections.",
             "type": "string",
             "minLength": 0,
             "maxLength": 200
           },
           "items": {
             "description": "List of contents (3-10)",
+            "default": [
+              {
+                "title": "Introduction"
+              },
+              {
+                "title": "Problem Statement"
+              },
+              {
+                "title": "Solution"
+              },
+              {
+                "title": "Market"
+              },
+              {
+                "title": "Business Model"
+              },
+              {
+                "title": "Roadmap"
+              },
+              {
+                "title": "Team"
+              },
+              {
+                "title": "Go-To-Market"
+              },
+              {
+                "title": "Financials"
+              },
+              {
+                "title": "Ask"
+              }
+            ],
             "minItems": 3,
             "maxItems": 10,
             "type": "array",
             "items": {
+              "default": {
+                "title": "Introduction"
+              },
               "type": "object",
               "properties": {
                 "title": {
                   "description": "Section title. Max 50 characters",
+                  "default": "Introduction",
                   "type": "string",
                   "minLength": 4,
                   "maxLength": 50
@@ -3016,13 +4225,56 @@
       "description": "A slide with a header bar, numeric marker, title, description, and grid of cards with headings, circular metrics, and texts",
       "json_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "default": {
+          "topBar": {
+            "marker": "2"
+          },
+          "title": "Our Vision And Strategy For Excellence",
+          "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation",
+          "cards": [
+            {
+              "title": "Research",
+              "value": 67,
+              "unit": "K",
+              "description": "Lorem ipsum dolor sit amet, consectetur"
+            },
+            {
+              "title": "Ops",
+              "value": 42,
+              "unit": "M",
+              "description": "Lorem ipsum dolor sit amet, consectetur"
+            },
+            {
+              "title": "Efficiency",
+              "value": 67,
+              "unit": "%",
+              "description": "Lorem ipsum dolor sit amet, consectetur"
+            },
+            {
+              "title": "Development",
+              "value": 80,
+              "unit": "K",
+              "description": "Lorem ipsum dolor sit amet, consectetur"
+            }
+          ],
+          "chartPalette": [
+            "var(--primary-accent-color, #1B8C2D)",
+            "var(--tertiary-accent-color, #E5E7EB)",
+            "#f59e0b",
+            "#3b82f6"
+          ]
+        },
         "type": "object",
         "properties": {
           "topBar": {
+            "default": {
+              "marker": "2"
+            },
             "type": "object",
             "properties": {
               "marker": {
                 "description": "Numeric marker on the top bar. Up to 3 digits",
+                "default": "2",
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 3
@@ -3035,44 +4287,82 @@
           },
           "title": {
             "description": "Main slide title. Max 10 words",
+            "default": "Our Vision And Strategy For Excellence",
             "type": "string",
             "minLength": 20,
             "maxLength": 68
           },
           "description": {
             "description": "Lead paragraph. Max 35 words",
+            "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation",
             "type": "string",
             "minLength": 70,
             "maxLength": 200
           },
           "cards": {
             "description": "Grid of cards with heading, circular metric, and text",
+            "default": [
+              {
+                "title": "Research",
+                "value": 6700,
+                "unit": "K",
+                "description": "Lorem ipsum dolor sit amet, consectetur"
+              },
+              {
+                "title": "Development",
+                "value": 80,
+                "unit": "K",
+                "description": "Lorem ipsum dolor sit amet, consectetur"
+              },
+              {
+                "title": "Research",
+                "value": 67,
+                "unit": "%",
+                "description": "Lorem ipsum dolor sit amet, consectetur"
+              },
+              {
+                "title": "Development",
+                "value": 80,
+                "unit": "K",
+                "description": "Lorem ipsum dolor sit amet, consectetur"
+              }
+            ],
             "minItems": 1,
             "maxItems": 4,
             "type": "array",
             "items": {
+              "default": {
+                "title": "Research",
+                "value": 67,
+                "unit": "K",
+                "description": "Lorem ipsum dolor sit amet, consectetur"
+              },
               "type": "object",
               "properties": {
                 "title": {
                   "description": "Card heading. Max 3 words",
+                  "default": "Research",
                   "type": "string",
                   "minLength": 6,
                   "maxLength": 18
                 },
                 "value": {
                   "description": "Numeric value to display",
+                  "default": 67,
                   "type": "number",
                   "minimum": 0,
                   "maximum": 9999
                 },
                 "unit": {
                   "description": "Unit for the value, e.g., %, K, M",
+                  "default": "K",
                   "type": "string",
                   "minLength": 0,
                   "maxLength": 2
                 },
                 "description": {
                   "description": "Card supporting text. Max 50 characters",
+                  "default": "Lorem ipsum dolor sit amet, consectetur",
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 50
@@ -3089,6 +4379,12 @@
           },
           "chartPalette": {
             "description": "Palette for charts",
+            "default": [
+              "var(--primary-accent-color, #1B8C2D)",
+              "var(--tertiary-accent-color, #E5E7EB)",
+              "#f59e0b",
+              "#3b82f6"
+            ],
             "minItems": 2,
             "maxItems": 6,
             "type": "array",
@@ -3115,28 +4411,113 @@
       "description": "Bullet with icons with title and description and title and description for whole",
       "json_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "default": {
+          "title": "Our Infographic",
+          "sideHeading": "Lorem ipsum dolor sit amet,",
+          "sideParagraph": "Concise paragraph describing context. Keep it short and readable across one or two lines.",
+          "items": [
+            {
+              "icon": {
+                "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/graduation-cap-bold.svg",
+                "__icon_query__": "feature icon"
+              },
+              "title": "Lorem ipsum dolor",
+              "description": "Concise supporting text under the first icon explaining the point."
+            },
+            {
+              "icon": {
+                "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/user-bold.svg",
+                "__icon_query__": "feature icon"
+              },
+              "title": "Lorem ipsum dolor",
+              "description": "Concise supporting text under the second icon explaining the point."
+            },
+            {
+              "icon": {
+                "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/calendar-blank-bold.svg",
+                "__icon_query__": "feature icon"
+              },
+              "title": "Lorem ipsum dolor",
+              "description": "Concise supporting text under the third icon explaining the point."
+            },
+            {
+              "icon": {
+                "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/x-bold.svg",
+                "__icon_query__": "feature icon"
+              },
+              "title": "Lorem ipsum dolor",
+              "description": "Concise supporting text under the fourth icon explaining the point."
+            }
+          ],
+          "website": "www.yourwebsite.com"
+        },
         "type": "object",
         "properties": {
           "title": {
+            "default": "Our Infographic",
             "type": "string",
             "minLength": 3,
             "maxLength": 60
           },
           "sideHeading": {
+            "default": "Lorem ipsum dolor sit amet,",
             "type": "string",
             "minLength": 0,
             "maxLength": 60
           },
           "sideParagraph": {
+            "default": "Concise paragraph describing context. Keep it short and readable across one or two lines.",
             "type": "string",
             "minLength": 0,
             "maxLength": 300
           },
           "items": {
+            "default": [
+              {
+                "icon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/graduation-cap-bold.svg",
+                  "__icon_query__": "feature icon"
+                },
+                "title": "Lorem ipsum dolor",
+                "description": "Concise supporting text under the first icon explaining the point."
+              },
+              {
+                "icon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/user-bold.svg",
+                  "__icon_query__": "feature icon"
+                },
+                "title": "Lorem ipsum dolor",
+                "description": "Concise supporting text under the second icon explaining the point."
+              },
+              {
+                "icon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/calendar-blank-bold.svg",
+                  "__icon_query__": "feature icon"
+                },
+                "title": "Lorem ipsum dolor",
+                "description": "Concise supporting text under the third icon explaining the point."
+              },
+              {
+                "icon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/x-bold.svg",
+                  "__icon_query__": "feature icon"
+                },
+                "title": "Lorem ipsum dolor",
+                "description": "Concise supporting text under the fourth icon explaining the point."
+              }
+            ],
             "minItems": 3,
             "maxItems": 4,
             "type": "array",
             "items": {
+              "default": {
+                "icon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/graduation-cap-bold.svg",
+                  "__icon_query__": "feature icon"
+                },
+                "title": "Lorem ipsum dolor",
+                "description": "Short supporting description that fits under the icon title."
+              },
               "type": "object",
               "properties": {
                 "icon": {
@@ -3159,11 +4540,13 @@
                   "additionalProperties": false
                 },
                 "title": {
+                  "default": "Lorem ipsum dolor",
                   "type": "string",
                   "minLength": 3,
                   "maxLength": 40
                 },
                 "description": {
+                  "default": "Short supporting description that fits under the icon title.",
                   "type": "string",
                   "minLength": 0,
                   "maxLength": 160
@@ -3178,6 +4561,7 @@
             }
           },
           "website": {
+            "default": "www.yourwebsite.com",
             "type": "string",
             "minLength": 6,
             "maxLength": 60
@@ -3199,42 +4583,133 @@
       "description": "Bullet list with title, description, and icon",
       "json_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "default": {
+          "title": "Key Product Features",
+          "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean commodo ligula eget dolor.",
+          "features": [
+            {
+              "title": "Customizable Workflows",
+              "body": "Lorem ipsum dolor sit amet, dolor sit amet.",
+              "icon": {
+                "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/file-text-bold.svg",
+                "__icon_query__": "feature icon"
+              }
+            },
+            {
+              "title": "Multi-Device Access",
+              "body": "Lorem ipsum dolor sit amet.",
+              "icon": {
+                "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/devices-bold.svg",
+                "__icon_query__": "feature icon"
+              }
+            },
+            {
+              "title": "Scalable Architecture",
+              "body": "Lorem ipsum dolor sit amet.",
+              "icon": {
+                "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/chart-line-up-bold.svg",
+                "__icon_query__": "feature icon"
+              }
+            },
+            {
+              "title": "Detailed Reports",
+              "body": "Lorem ipsum dolor sit amet.",
+              "icon": {
+                "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/checks-bold.svg",
+                "__icon_query__": "feature icon"
+              }
+            }
+          ],
+          "website": "www.yourwebsite.com"
+        },
         "type": "object",
         "properties": {
           "title": {
+            "default": "Key Product Features",
             "type": "string",
             "minLength": 8,
             "maxLength": 48
           },
           "description": {
+            "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean commodo ligula eget dolor.",
             "type": "string",
             "minLength": 30,
             "maxLength": 200
           },
           "features": {
+            "default": [
+              {
+                "title": "Customizable Workflows",
+                "body": "Lorem ipsum dolor sit amet, dolor sit amet.",
+                "icon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/file-text-bold.svg",
+                  "__icon_query__": "feature icon"
+                }
+              },
+              {
+                "title": "Multi-Device Access",
+                "body": "Lorem ipsum dolor sit amet.",
+                "icon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/devices-bold.svg",
+                  "__icon_query__": "feature icon"
+                }
+              },
+              {
+                "title": "Scalable Architecture",
+                "body": "Lorem ipsum dolor sit amet.",
+                "icon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/chart-line-up-bold.svg",
+                  "__icon_query__": "feature icon"
+                }
+              },
+              {
+                "title": "Detailed Reports",
+                "body": "Lorem ipsum dolor sit amet.",
+                "icon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/checks-bold.svg",
+                  "__icon_query__": "feature icon"
+                }
+              }
+            ],
             "minItems": 3,
             "maxItems": 4,
             "type": "array",
             "items": {
+              "default": {
+                "title": "Customizable Workflows",
+                "body": "Lorem ipsum dolor sit amet, dolor sit amet.",
+                "icon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/file-text-bold.svg",
+                  "__icon_query__": "feature icon"
+                }
+              },
               "type": "object",
               "properties": {
                 "title": {
+                  "default": "Customizable Workflows",
                   "type": "string",
                   "minLength": 4,
                   "maxLength": 28
                 },
                 "body": {
+                  "default": "Lorem ipsum dolor sit amet, dolor sit amet.",
                   "type": "string",
                   "minLength": 20,
                   "maxLength": 140
                 },
                 "icon": {
+                  "default": {
+                    "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/file-text-bold.svg",
+                    "__icon_query__": "feature icon"
+                  },
                   "type": "object",
                   "properties": {
                     "__icon_url__": {
+                      "default": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/file-text-bold.svg",
                       "type": "string"
                     },
                     "__icon_query__": {
+                      "default": "feature icon",
                       "type": "string",
                       "minLength": 0,
                       "maxLength": 80
@@ -3256,6 +4731,7 @@
             }
           },
           "website": {
+            "default": "www.yourwebsite.com",
             "type": "string",
             "minLength": 6,
             "maxLength": 60
@@ -3276,48 +4752,125 @@
       "description": "List of Images with subtitle and description with one description for the entire page",
       "json_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "default": {
+          "titleLine1": "Meet Our",
+          "titleLine2": "Team",
+          "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+          "items": [
+            {
+              "title": "Sample Title",
+              "description": "Short description for the image or item.",
+              "image": {
+                "__image_url__": "https://images.unsplash.com/photo-1522199710521-72d69614c702?w=1200&q=80&auto=format&fit=crop",
+                "__image_prompt__": "abstract gradient background"
+              }
+            },
+            {
+              "title": "Another Item",
+              "description": "Concise supporting text.",
+              "image": {
+                "__image_url__": "https://images.unsplash.com/photo-1522199710521-72d69614c702?w=1200&q=80&auto=format&fit=crop",
+                "__image_prompt__": "abstract gradient background"
+              }
+            },
+            {
+              "title": "Third Item",
+              "description": "Concise supporting text.",
+              "image": {
+                "__image_url__": "https://images.unsplash.com/photo-1522199710521-72d69614c702?w=1200&q=80&auto=format&fit=crop",
+                "__image_prompt__": "abstract gradient background"
+              }
+            }
+          ],
+          "website": "www.yourwebsite.com"
+        },
         "type": "object",
         "properties": {
           "titleLine1": {
+            "default": "Meet Our",
             "type": "string",
             "minLength": 3,
             "maxLength": 24
           },
           "titleLine2": {
+            "default": "Team",
             "type": "string",
             "minLength": 3,
             "maxLength": 24
           },
           "description": {
+            "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
             "type": "string",
             "minLength": 20,
             "maxLength": 200
           },
           "items": {
+            "default": [
+              {
+                "title": "Sample Title",
+                "description": "Short description for the image or item.",
+                "image": {
+                  "__image_url__": "https://images.unsplash.com/photo-1522199710521-72d69614c702?w=1200&q=80&auto=format&fit=crop",
+                  "__image_prompt__": "abstract gradient background"
+                }
+              },
+              {
+                "title": "Another Item",
+                "description": "Concise supporting text.",
+                "image": {
+                  "__image_url__": "https://images.unsplash.com/photo-1522199710521-72d69614c702?w=1200&q=80&auto=format&fit=crop",
+                  "__image_prompt__": "abstract gradient background"
+                }
+              },
+              {
+                "title": "Third Item",
+                "description": "Concise supporting text.",
+                "image": {
+                  "__image_url__": "https://images.unsplash.com/photo-1522199710521-72d69614c702?w=1200&q=80&auto=format&fit=crop",
+                  "__image_prompt__": "abstract gradient background"
+                }
+              }
+            ],
             "minItems": 3,
             "maxItems": 6,
             "type": "array",
             "items": {
+              "default": {
+                "title": "Sample Title",
+                "description": "Short description for the image or item.",
+                "image": {
+                  "__image_url__": "https://images.unsplash.com/photo-1522199710521-72d69614c702?w=1200&q=80&auto=format&fit=crop",
+                  "__image_prompt__": "abstract gradient background"
+                }
+              },
               "type": "object",
               "properties": {
                 "title": {
+                  "default": "Sample Title",
                   "type": "string",
                   "minLength": 2,
                   "maxLength": 40
                 },
                 "description": {
+                  "default": "Short description for the image or item.",
                   "type": "string",
                   "minLength": 10,
                   "maxLength": 140
                 },
                 "image": {
+                  "default": {
+                    "__image_url__": "https://images.unsplash.com/photo-1522199710521-72d69614c702?w=1200&q=80&auto=format&fit=crop",
+                    "__image_prompt__": "abstract gradient background"
+                  },
                   "type": "object",
                   "properties": {
                     "__image_url__": {
+                      "default": "https://images.unsplash.com/photo-1522199710521-72d69614c702?w=1200&q=80&auto=format&fit=crop",
                       "type": "string",
                       "format": "uri"
                     },
                     "__image_prompt__": {
+                      "default": "abstract gradient background",
                       "type": "string",
                       "minLength": 0,
                       "maxLength": 120
@@ -3339,6 +4892,7 @@
             }
           },
           "website": {
+            "default": "www.yourwebsite.com",
             "type": "string",
             "minLength": 6,
             "maxLength": 60
@@ -3360,46 +4914,78 @@
       "description": "Intro slide with header, title, subtitle, body, image. If used for last slide, then intro card should be disabled.",
       "json_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "default": {
+          "title": "Pitch Deck",
+          "subtitlePrefix": "Presentation",
+          "subtitleAccent": "Template",
+          "paragraph": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+          "website": "www.yourwebsite.com",
+          "introCard": {
+            "enabled": true,
+            "name": "John Doe",
+            "date": "Jan 1, 2025"
+          },
+          "media": {
+            "type": "image",
+            "image": {
+              "__image_url__": "https://images.unsplash.com/photo-1522199710521-72d69614c702?w=1200&q=80&auto=format&fit=crop",
+              "__image_prompt__": "abstract gradient background"
+            }
+          }
+        },
         "type": "object",
         "properties": {
           "title": {
             "description": "Main slide title",
+            "default": "Pitch Deck",
             "type": "string",
             "minLength": 12,
             "maxLength": 68
           },
           "subtitlePrefix": {
+            "default": "Presentation",
             "type": "string",
             "minLength": 3,
             "maxLength": 40
           },
           "subtitleAccent": {
+            "default": "Template",
             "type": "string",
             "minLength": 3,
             "maxLength": 40
           },
           "paragraph": {
+            "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
             "type": "string",
             "minLength": 40,
             "maxLength": 200
           },
           "website": {
+            "default": "www.yourwebsite.com",
             "type": "string",
             "minLength": 6,
             "maxLength": 60
           },
           "introCard": {
+            "default": {
+              "enabled": true,
+              "name": "John Doe",
+              "date": "Jan 1, 2025"
+            },
             "type": "object",
             "properties": {
               "enabled": {
+                "default": false,
                 "type": "boolean"
               },
               "name": {
+                "default": "John Doe",
                 "type": "string",
                 "minLength": 3,
                 "maxLength": 40
               },
               "date": {
+                "default": "Jan 1, 2025",
                 "type": "string",
                 "minLength": 4,
                 "maxLength": 40
@@ -3413,20 +4999,34 @@
             "additionalProperties": false
           },
           "media": {
+            "default": {
+              "type": "image",
+              "image": {
+                "__image_url__": "https://images.unsplash.com/photo-1522199710521-72d69614c702?w=1200&q=80&auto=format&fit=crop",
+                "__image_prompt__": "abstract gradient background"
+              }
+            },
             "type": "object",
             "properties": {
               "type": {
+                "default": "image",
                 "type": "string",
                 "const": "image"
               },
               "image": {
+                "default": {
+                  "__image_url__": "https://images.unsplash.com/photo-1522199710521-72d69614c702?w=1200&q=80&auto=format&fit=crop",
+                  "__image_prompt__": "abstract gradient background"
+                },
                 "type": "object",
                 "properties": {
                   "__image_url__": {
+                    "default": "https://images.unsplash.com/photo-1522199710521-72d69614c702?w=1200&q=80&auto=format&fit=crop",
                     "type": "string",
                     "format": "uri"
                   },
                   "__image_prompt__": {
+                    "default": "abstract gradient background",
                     "type": "string",
                     "minLength": 0,
                     "maxLength": 120
@@ -3464,51 +5064,111 @@
       "description": "Swift: Our Impact in Numbers with three stacked metric cards",
       "json_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "default": {
+          "title": "Our Impact in Numbers",
+          "leftTitle": "Proven Results\nThrough Data",
+          "leftBody": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+          "website": "www.yourwebsite.com",
+          "metrics": [
+            {
+              "value": "10K+",
+              "line1": "Total",
+              "line2": "Users",
+              "description": "active users across multiple industries"
+            },
+            {
+              "value": "150%",
+              "line1": "Revenue",
+              "line2": "Growth",
+              "description": "year-over-year revenue growth"
+            },
+            {
+              "value": "95%",
+              "line1": "Customer",
+              "line2": "Satisfaction",
+              "description": "retention rate with an average rating of 4.8/5"
+            }
+          ]
+        },
         "type": "object",
         "properties": {
           "title": {
+            "default": "Our Impact in Numbers",
             "type": "string",
             "minLength": 8,
             "maxLength": 60
           },
           "leftTitle": {
+            "default": "Proven Results\nThrough Data",
             "type": "string",
             "minLength": 6,
             "maxLength": 40
           },
           "leftBody": {
+            "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
             "type": "string",
             "minLength": 30,
             "maxLength": 220
           },
           "website": {
+            "default": "www.yourwebsite.com",
             "type": "string",
             "minLength": 6,
             "maxLength": 60
           },
           "metrics": {
+            "default": [
+              {
+                "value": "10K+",
+                "line1": "Total",
+                "line2": "Users",
+                "description": "active users across multiple industries"
+              },
+              {
+                "value": "150%",
+                "line1": "Revenue",
+                "line2": "Growth",
+                "description": "year-over-year revenue growth"
+              },
+              {
+                "value": "95%",
+                "line1": "Customer",
+                "line2": "Satisfaction",
+                "description": "retention rate with an average rating of 4.8/5"
+              }
+            ],
             "minItems": 1,
             "maxItems": 4,
             "type": "array",
             "items": {
+              "default": {
+                "value": "10K+",
+                "line1": "Total",
+                "line2": "Users",
+                "description": "active users across multiple industries"
+              },
               "type": "object",
               "properties": {
                 "value": {
+                  "default": "10K+",
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 8
                 },
                 "line1": {
+                  "default": "Total",
                   "type": "string",
                   "minLength": 2,
                   "maxLength": 22
                 },
                 "line2": {
+                  "default": "Users",
                   "type": "string",
                   "minLength": 0,
                   "maxLength": 22
                 },
                 "description": {
+                  "default": "active users across multiple industries",
                   "type": "string",
                   "minLength": 10,
                   "maxLength": 140
@@ -3540,31 +5200,80 @@
       "description": "Bullet Points with title and description",
       "json_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "default": {
+          "title": "Our Commitment to Innovation",
+          "statement": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+          "points": [
+            {
+              "title": "Your Title Here",
+              "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa."
+            },
+            {
+              "title": "Your Title Here",
+              "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa."
+            },
+            {
+              "title": "Your Title Here",
+              "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa."
+            },
+            {
+              "title": "Your Title Here",
+              "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa."
+            }
+          ],
+          "website": "www.yourwebsite.com"
+        },
         "type": "object",
         "properties": {
           "title": {
+            "default": "Our Commitment",
             "type": "string",
             "minLength": 4,
             "maxLength": 36
           },
           "statement": {
+            "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
             "type": "string",
             "minLength": 20,
             "maxLength": 260
           },
           "points": {
+            "default": [
+              {
+                "title": "Your Title Here",
+                "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa."
+              },
+              {
+                "title": "Your Title Here",
+                "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa."
+              },
+              {
+                "title": "Your Title Here",
+                "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa."
+              },
+              {
+                "title": "Your Title Here",
+                "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa."
+              }
+            ],
             "minItems": 1,
             "maxItems": 4,
             "type": "array",
             "items": {
+              "default": {
+                "title": "Your Title Here",
+                "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa."
+              },
               "type": "object",
               "properties": {
                 "title": {
+                  "default": "Your Title Here",
                   "type": "string",
                   "minLength": 6,
                   "maxLength": 60
                 },
                 "body": {
+                  "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa.",
                   "type": "string",
                   "minLength": 30,
                   "maxLength": 220
@@ -3578,6 +5287,7 @@
             }
           },
           "website": {
+            "default": "www.yourwebsite.com",
             "type": "string",
             "minLength": 6,
             "maxLength": 60
@@ -3598,26 +5308,121 @@
       "description": "Swift: Table of contents with up to 10 items (title + description)",
       "json_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "default": {
+          "title": "Table of Contents",
+          "items": [
+            {
+              "title": "Introduction",
+              "description": "A brief description of our company and goals."
+            },
+            {
+              "title": "Our Team",
+              "description": "Leadership and core contributors."
+            },
+            {
+              "title": "Timeline",
+              "description": "High-level execution plan and milestones."
+            },
+            {
+              "title": "Recommendations",
+              "description": "Key suggestions based on initial requirements."
+            },
+            {
+              "title": "Solution",
+              "description": "What we propose and why it works."
+            },
+            {
+              "title": "Market",
+              "description": "Audience, segments, and opportunity size."
+            },
+            {
+              "title": "Business Model",
+              "description": "How we create and capture value."
+            },
+            {
+              "title": "Conclusion",
+              "description": "Closing notes and next steps."
+            },
+            {
+              "title": "Business Model",
+              "description": "How we create and capture value."
+            },
+            {
+              "title": "Conclusion",
+              "description": "Closing notes and next steps."
+            }
+          ],
+          "website": "www.yourwebsite.com"
+        },
         "type": "object",
         "properties": {
           "title": {
+            "default": "Table of Contents",
             "type": "string",
             "minLength": 3,
             "maxLength": 60
           },
           "items": {
+            "default": [
+              {
+                "title": "Introduction",
+                "description": "A brief description of our company and goals."
+              },
+              {
+                "title": "Our Team",
+                "description": "Leadership and core contributors."
+              },
+              {
+                "title": "Timeline",
+                "description": "High-level execution plan and milestones."
+              },
+              {
+                "title": "Recommendations",
+                "description": "Key suggestions based on initial requirements."
+              },
+              {
+                "title": "Solution",
+                "description": "What we propose and why it works."
+              },
+              {
+                "title": "Market",
+                "description": "Audience, segments, and opportunity size."
+              },
+              {
+                "title": "Business Model",
+                "description": "How we create and capture value."
+              },
+              {
+                "title": "Conclusion",
+                "description": "Closing notes and next steps."
+              },
+              {
+                "title": "Business Model",
+                "description": "How we create and capture value."
+              },
+              {
+                "title": "Conclusion",
+                "description": "Closing notes and next steps."
+              }
+            ],
             "minItems": 1,
             "maxItems": 10,
             "type": "array",
             "items": {
+              "default": {
+                "title": "Introduction",
+                "description": "A brief overview of the section."
+              },
               "type": "object",
               "properties": {
                 "title": {
+                  "default": "Introduction",
                   "type": "string",
                   "minLength": 3,
                   "maxLength": 40
                 },
                 "description": {
+                  "default": "A brief overview of the section.",
                   "type": "string",
                   "minLength": 0,
                   "maxLength": 60
@@ -3631,6 +5436,7 @@
             }
           },
           "website": {
+            "default": "www.yourwebsite.com",
             "type": "string",
             "minLength": 6,
             "maxLength": 60
@@ -3650,19 +5456,87 @@
       "description": "Swift: Generic data table with option to render a chart (bar, horizontalBar, line, pie)",
       "json_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "default": {
+          "title": "Data Table or Chart",
+          "description": "Present structured information in a flexible table or visualize it with a chart.",
+          "mode": "table",
+          "columns": [
+            "Column 1",
+            "Column 2",
+            "Column 3"
+          ],
+          "rows": [
+            {
+              "cells": [
+                "Row A",
+                "✓",
+                "-"
+              ]
+            },
+            {
+              "cells": [
+                "Row B",
+                "Text",
+                "123"
+              ]
+            },
+            {
+              "cells": [
+                "Row C",
+                "More text",
+                "456"
+              ]
+            }
+          ],
+          "chart": {
+            "type": "line",
+            "data": [
+              {
+                "label": "A",
+                "value": 60
+              },
+              {
+                "label": "B",
+                "value": 42
+              },
+              {
+                "label": "C",
+                "value": 75
+              },
+              {
+                "label": "D",
+                "value": 30
+              }
+            ],
+            "primaryColor": "#1B8C2D",
+            "gridColor": "#E5E7EB",
+            "pieColors": [
+              "#1B8C2D",
+              "#3b82f6",
+              "#f59e0b",
+              "#10b981",
+              "#ef4444"
+            ],
+            "showLabels": true
+          },
+          "website": "www.yourwebsite.com"
+        },
         "type": "object",
         "properties": {
           "title": {
+            "default": "Data Table or Chart",
             "type": "string",
             "minLength": 6,
             "maxLength": 60
           },
           "description": {
+            "default": "Present structured information in a flexible table or visualize it with a chart.",
             "type": "string",
             "minLength": 20,
             "maxLength": 220
           },
           "mode": {
+            "default": "table",
             "type": "string",
             "enum": [
               "table",
@@ -3670,6 +5544,11 @@
             ]
           },
           "columns": {
+            "default": [
+              "Column 1",
+              "Column 2",
+              "Column 3"
+            ],
             "minItems": 2,
             "maxItems": 10,
             "type": "array",
@@ -3680,6 +5559,29 @@
             }
           },
           "rows": {
+            "default": [
+              {
+                "cells": [
+                  "Row A",
+                  "✓",
+                  "-"
+                ]
+              },
+              {
+                "cells": [
+                  "Row B",
+                  "Text",
+                  "123"
+                ]
+              },
+              {
+                "cells": [
+                  "Row C",
+                  "More text",
+                  "456"
+                ]
+              }
+            ],
             "minItems": 1,
             "maxItems": 30,
             "type": "array",
@@ -3688,6 +5590,11 @@
               "properties": {
                 "cells": {
                   "description": "Row cells; count should match columns length",
+                  "default": [
+                    "Row 1",
+                    "Value",
+                    "Value"
+                  ],
                   "minItems": 2,
                   "maxItems": 10,
                   "type": "array",
@@ -3705,9 +5612,41 @@
             }
           },
           "chart": {
+            "default": {
+              "type": "line",
+              "data": [
+                {
+                  "label": "A",
+                  "value": 60
+                },
+                {
+                  "label": "B",
+                  "value": 42
+                },
+                {
+                  "label": "C",
+                  "value": 75
+                },
+                {
+                  "label": "D",
+                  "value": 30
+                }
+              ],
+              "primaryColor": "#1B8C2D",
+              "gridColor": "#E5E7EB",
+              "pieColors": [
+                "#1B8C2D",
+                "#3b82f6",
+                "#f59e0b",
+                "#10b981",
+                "#ef4444"
+              ],
+              "showLabels": true
+            },
             "type": "object",
             "properties": {
               "type": {
+                "default": "line",
                 "type": "string",
                 "enum": [
                   "bar",
@@ -3717,6 +5656,24 @@
                 ]
               },
               "data": {
+                "default": [
+                  {
+                    "label": "A",
+                    "value": 60
+                  },
+                  {
+                    "label": "B",
+                    "value": 42
+                  },
+                  {
+                    "label": "C",
+                    "value": 75
+                  },
+                  {
+                    "label": "D",
+                    "value": 30
+                  }
+                ],
                 "minItems": 3,
                 "maxItems": 12,
                 "type": "array",
@@ -3724,11 +5681,13 @@
                   "type": "object",
                   "properties": {
                     "label": {
+                      "default": "A",
                       "type": "string",
                       "minLength": 1,
                       "maxLength": 12
                     },
                     "value": {
+                      "default": 60,
                       "type": "number",
                       "minimum": 0,
                       "maximum": 1000000
@@ -3742,12 +5701,21 @@
                 }
               },
               "primaryColor": {
+                "default": "var(--text-heading-color, #111827)",
                 "type": "string"
               },
               "gridColor": {
+                "default": "var(--primary-accent-color, #BFF4FF)",
                 "type": "string"
               },
               "pieColors": {
+                "default": [
+                  "var(--text-heading-color, #111827)",
+                  "#3b82f6",
+                  "#f59e0b",
+                  "#10b981",
+                  "#ef4444"
+                ],
                 "minItems": 1,
                 "maxItems": 10,
                 "type": "array",
@@ -3756,6 +5724,7 @@
                 }
               },
               "showLabels": {
+                "default": true,
                 "type": "boolean"
               }
             },
@@ -3770,6 +5739,7 @@
             "additionalProperties": false
           },
           "website": {
+            "default": "www.yourwebsite.com",
             "type": "string",
             "minLength": 6,
             "maxLength": 60
@@ -3793,47 +5763,148 @@
       "description": "Timeline of cards with title, subtitle banner",
       "json_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "default": {
+          "title": "Our Journey at a Glance",
+          "subtitle": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa.",
+          "items": [
+            {
+              "year": "2018",
+              "heading": "Founded in 2020",
+              "body": "Lorem ipsum dolor",
+              "icon": {
+                "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/clipboard-text-bold.svg",
+                "__icon_query__": "timeline icon"
+              }
+            },
+            {
+              "year": "2019",
+              "heading": "First Product in 2021",
+              "body": "Lorem ipsum dolor",
+              "icon": {
+                "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/clipboard-text-bold.svg",
+                "__icon_query__": "timeline icon"
+              }
+            },
+            {
+              "year": "2020",
+              "heading": "Key Milestone in 2022",
+              "body": "Lorem ipsum dolor",
+              "icon": {
+                "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/clipboard-text-bold.svg",
+                "__icon_query__": "timeline icon"
+              }
+            },
+            {
+              "year": "2021",
+              "heading": "Global Expansion in 2024",
+              "body": "Lorem ipsum dolor",
+              "icon": {
+                "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/clipboard-text-bold.svg",
+                "__icon_query__": "timeline icon"
+              }
+            }
+          ],
+          "website": "www.yourwebsite.com"
+        },
         "type": "object",
         "properties": {
           "title": {
+            "default": "Our Journey at a Glance",
             "type": "string",
             "minLength": 8,
             "maxLength": 60
           },
           "subtitle": {
+            "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa.",
             "type": "string",
             "minLength": 20,
             "maxLength": 200
           },
           "items": {
+            "default": [
+              {
+                "year": "2018",
+                "heading": "Founded in 2020",
+                "body": "Lorem ipsum dolor",
+                "icon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/clipboard-text-bold.svg",
+                  "__icon_query__": "timeline icon"
+                }
+              },
+              {
+                "year": "2019",
+                "heading": "First Product in 2021",
+                "body": "Lorem ipsum dolor",
+                "icon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/clipboard-text-bold.svg",
+                  "__icon_query__": "timeline icon"
+                }
+              },
+              {
+                "year": "2020",
+                "heading": "Key Milestone in 2022",
+                "body": "Lorem ipsum dolor",
+                "icon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/clipboard-text-bold.svg",
+                  "__icon_query__": "timeline icon"
+                }
+              },
+              {
+                "year": "2021",
+                "heading": "Global Expansion in 2024",
+                "body": "Lorem ipsum dolor",
+                "icon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/clipboard-text-bold.svg",
+                  "__icon_query__": "timeline icon"
+                }
+              }
+            ],
             "minItems": 1,
             "maxItems": 4,
             "type": "array",
             "items": {
+              "default": {
+                "year": "2018",
+                "heading": "Founded in 2020",
+                "body": "Lorem ipsum dolor",
+                "icon": {
+                  "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/clipboard-text-bold.svg",
+                  "__icon_query__": "timeline icon"
+                }
+              },
               "type": "object",
               "properties": {
                 "year": {
+                  "default": "2018",
                   "type": "string",
                   "minLength": 3,
                   "maxLength": 6
                 },
                 "heading": {
+                  "default": "Founded in 2020",
                   "type": "string",
                   "minLength": 3,
                   "maxLength": 28
                 },
                 "body": {
+                  "default": "Lorem ipsum dolor",
                   "type": "string",
                   "minLength": 10,
                   "maxLength": 160
                 },
                 "icon": {
+                  "default": {
+                    "__icon_url__": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/clipboard-text-bold.svg",
+                    "__icon_query__": "timeline icon"
+                  },
                   "type": "object",
                   "properties": {
                     "__icon_url__": {
+                      "default": "https://presenton-public.s3.ap-southeast-1.amazonaws.com/static/icons/bold/clipboard-text-bold.svg",
                       "type": "string"
                     },
                     "__icon_query__": {
+                      "default": "timeline icon",
                       "type": "string",
                       "minLength": 0,
                       "maxLength": 80
@@ -3856,6 +5927,7 @@
             }
           },
           "website": {
+            "default": "www.yourwebsite.com",
             "type": "string",
             "minLength": 6,
             "maxLength": 60

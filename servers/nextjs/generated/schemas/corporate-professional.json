@@ -1,0 +1,628 @@
+{
+  "name": "corporate-professional",
+  "ordered": true,
+  "slides": [
+    {
+      "id": "corporate-professional:corp-cover",
+      "name": "01. Corporate Cover",
+      "description": "Professional cover with navy blue overlay.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "year": {
+            "description": "Year.",
+            "default": "2024",
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 10
+          },
+          "company": {
+            "description": "Company name.",
+            "default": "Global Enterprise Ltd.",
+            "type": "string"
+          },
+          "title": {
+            "description": "Main title.",
+            "default": "Annual Growth Report",
+            "type": "string"
+          },
+          "subtitle": {
+            "description": "Subtitle.",
+            "default": "Driving sustainable value through innovation and integrity.",
+            "type": "string"
+          },
+          "bg_image": {
+            "default": {
+              "__image_url__": "https://images.pexels.com/photos/37347/office-sitting-room-executive-sitting.jpg",
+              "__image_prompt__": "modern corporate office skyscraper window"
+            },
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "URL",
+                "default": "https://images.pexels.com/photos/37347/office-sitting-room-executive-sitting.jpg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Prompt",
+                "default": "modern corporate office skyscraper window",
+                "type": "string"
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "year",
+          "company",
+          "title",
+          "subtitle",
+          "bg_image"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "corporate-professional:corp-toc",
+      "name": "02. Corporate Table of Contents",
+      "description": "Split layout TOC with elegant typography.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "heading": {
+            "default": "Table of Contents",
+            "type": "string"
+          },
+          "chapters": {
+            "default": [
+              {
+                "num": "01",
+                "title": "Executive Summary",
+                "desc": "A high-level overview of our annual performance."
+              },
+              {
+                "num": "02",
+                "title": "Business Strategy",
+                "desc": "Detailed roadmap for the upcoming fiscal year."
+              },
+              {
+                "num": "03",
+                "title": "Financial Review",
+                "desc": "Audited financial statements and analysis."
+              },
+              {
+                "num": "04",
+                "title": "Sustainability",
+                "desc": "ESG initiatives and community impact report."
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "num": {
+                  "default": "01",
+                  "type": "string"
+                },
+                "title": {
+                  "default": "Section Title",
+                  "type": "string"
+                },
+                "desc": {
+                  "default": "Brief description of section contents.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "num",
+                "title",
+                "desc"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "heading",
+          "chapters"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "corporate-professional:corp-letter",
+      "name": "03. Corporate Chairman Letter",
+      "description": "Text heavy layout with author profile.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Letter from the Chairman",
+            "type": "string"
+          },
+          "body": {
+            "default": "The past year has been one of resilience and transformation. Despite global economic headwinds, we have delivered solid results while advancing our strategic priorities...",
+            "type": "string",
+            "maxLength": 1000
+          },
+          "author": {
+            "default": "James Sterling",
+            "type": "string"
+          },
+          "role": {
+            "default": "Chairman of the Board",
+            "type": "string"
+          },
+          "photo": {
+            "default": {
+              "__image_url__": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+              "__image_prompt__": "senior business executive portrait"
+            },
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Prompt",
+                "default": "senior business executive portrait",
+                "type": "string"
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "title",
+          "body",
+          "author",
+          "role",
+          "photo"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "corporate-professional:corp-team",
+      "name": "04. Corporate Management",
+      "description": "Official management team grid.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Board of Directors",
+            "type": "string"
+          },
+          "team": {
+            "default": [
+              {
+                "name": "Eleanor Rigby",
+                "role": "CEO"
+              },
+              {
+                "name": "Thomas Anderson",
+                "role": "CFO"
+              },
+              {
+                "name": "Sarah Connor",
+                "role": "COO"
+              },
+              {
+                "name": "John Wick",
+                "role": "Legal Counsel"
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "default": "Name",
+                  "type": "string"
+                },
+                "role": {
+                  "default": "Role",
+                  "type": "string"
+                },
+                "image": {
+                  "default": {
+                    "__image_url__": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg"
+                  },
+                  "type": "object",
+                  "properties": {
+                    "__image_url__": {
+                      "description": "URL",
+                      "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "__image_url__"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "name",
+                "role",
+                "image"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "team"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "corporate-professional:corp-structure",
+      "name": "05. Corporate ESG Pillars",
+      "description": "Stacked blocks strategy layout.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Strategic Pillars",
+            "type": "string"
+          },
+          "pillars": {
+            "default": [
+              {
+                "title": "Governance Excellence",
+                "desc": "Maintaining highest standards of ethics and compliance."
+              },
+              {
+                "title": "Human Capital",
+                "desc": "Attracting and retaining top global talent."
+              },
+              {
+                "title": "Operational Efficiency",
+                "desc": "Optimizing processes to maximize shareholder value."
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "default": "Pillar Title",
+                  "type": "string"
+                },
+                "desc": {
+                  "default": "Description of the pillar.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "desc"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "pillars"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "corporate-professional:corp-stats",
+      "name": "06. Corporate Highlights",
+      "description": "Key performance indicators with icons.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Annual Highlights",
+            "type": "string"
+          },
+          "stats": {
+            "default": [
+              {
+                "val": "$4.5B",
+                "label": "Total Asset Value",
+                "change": "+8% YoY"
+              },
+              {
+                "val": "125",
+                "label": "Global Offices",
+                "change": "+5 New Interest"
+              },
+              {
+                "val": "45K+",
+                "label": "Employees",
+                "change": "Across 30 Countries"
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "val": {
+                  "default": "$1.2B",
+                  "type": "string"
+                },
+                "label": {
+                  "default": "Revenue",
+                  "type": "string"
+                },
+                "change": {
+                  "default": "+12% YoY",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "val",
+                "label",
+                "change"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "stats"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "corporate-professional:corp-charts",
+      "name": "07. Corporate Financials",
+      "description": "Financial bar chart and trend line.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Financial Performance",
+            "type": "string"
+          },
+          "chart_data": {
+            "default": [
+              {
+                "year": "2020",
+                "revenue": 200,
+                "profit": 40
+              },
+              {
+                "year": "2021",
+                "revenue": 250,
+                "profit": 60
+              },
+              {
+                "year": "2022",
+                "revenue": 280,
+                "profit": 75
+              },
+              {
+                "year": "2023",
+                "revenue": 320,
+                "profit": 90
+              },
+              {
+                "year": "2024",
+                "revenue": 380,
+                "profit": 120
+              }
+            ],
+            "minItems": 5,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "year": {
+                  "type": "string"
+                },
+                "revenue": {
+                  "type": "number"
+                },
+                "profit": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "year",
+                "revenue",
+                "profit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "chart_data"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "corporate-professional:corp-project",
+      "name": "08. Corporate Project Spotlight",
+      "description": "Detailed project page with large image.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "heading": {
+            "default": "Project: Clean Future",
+            "type": "string"
+          },
+          "description": {
+            "default": "Our Clean Future initiative focuses on transitioning 100% of our production facilities to renewable energy by 2030. This ambitious project involves solar panel installations, wind energy procurement, and efficiency upgrades.",
+            "type": "string",
+            "maxLength": 400
+          },
+          "image": {
+            "default": {
+              "__image_url__": "https://images.pexels.com/photos/1072824/pexels-photo-1072824.jpeg",
+              "__image_prompt__": "wind turbines corporate"
+            },
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "URL",
+                "default": "https://images.pexels.com/photos/1072824/pexels-photo-1072824.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Prompt",
+                "default": "wind turbines corporate",
+                "type": "string"
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          },
+          "stat_highlight": {
+            "default": "30% Reduction in Emissions",
+            "type": "string"
+          }
+        },
+        "required": [
+          "heading",
+          "description",
+          "image",
+          "stat_highlight"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "corporate-professional:corp-timeline",
+      "name": "09. Corporate Timeline",
+      "description": "Vertical timeline of milestones.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Our Journey",
+            "type": "string"
+          },
+          "milestones": {
+            "default": [
+              {
+                "year": "2010",
+                "event": "Company founded with a vision for global trade."
+              },
+              {
+                "year": "2015",
+                "event": "Expanded operations into Asian and European markets."
+              },
+              {
+                "year": "2020",
+                "event": "Launched comprehensive Sustainability 2030 strategy."
+              },
+              {
+                "year": "2024",
+                "event": "Achieved carbon neutrality in all domestic operations."
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "year": {
+                  "default": "Year",
+                  "type": "string"
+                },
+                "event": {
+                  "default": "Event description.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "year",
+                "event"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "milestones"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "corporate-professional:corp-back",
+      "name": "10. Corporate Back Cover",
+      "description": "Standard corporate closing page.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "company_name": {
+            "default": "Global Enterprise Ltd.",
+            "type": "string"
+          },
+          "address": {
+            "default": "123 Business Blvd, Financial District, New York, NY 10001",
+            "type": "string"
+          },
+          "website": {
+            "default": "www.globalenterprise.com",
+            "type": "string"
+          },
+          "copyright": {
+            "default": "© 2024 Global Enterprise Ltd. All rights reserved.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "company_name",
+          "address",
+          "website",
+          "copyright"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

@@ -116,7 +116,7 @@ Start-Sleep -Seconds 2
 
 # Start MCP Server
 Write-Host "Starting MCP Server (port 9001)..." -ForegroundColor Blue
-$mcp = Start-Process -FilePath "cmd.exe" -ArgumentList "/c", "uv run mcp_server.py --port 9001" -WorkingDirectory "$ScriptDir\servers\fastapi" -PassThru
+$mcp = Start-Process -FilePath "cmd.exe" -ArgumentList "/c", "uv run mcp_server.py --port 11002" -WorkingDirectory "$ScriptDir\servers\fastapi" -PassThru
 $processes += $mcp
 
 Start-Sleep -Seconds 1
@@ -134,7 +134,7 @@ Write-Host ""
 Write-Host "Frontend: http://localhost:11001" -ForegroundColor Cyan
 Write-Host "API:      http://localhost:11003" -ForegroundColor Cyan
 Write-Host "API Docs: http://localhost:11003/docs" -ForegroundColor Cyan
-Write-Host "MCP:      http://localhost:9001" -ForegroundColor Cyan
+Write-Host "MCP:      http://localhost:11002" -ForegroundColor Cyan
 Write-Host ""
 Write-Host "Press Ctrl+C to stop all services" -ForegroundColor Yellow
 Write-Host ""
@@ -150,7 +150,7 @@ try {
             break 
         }
         if ($mcp.HasExited) { 
-            Write-Host "MCP server (port 9001) stopped unexpectedly! Exit Code: $($mcp.ExitCode)" -ForegroundColor Red
+            Write-Host "MCP server (port 11002) stopped unexpectedly! Exit Code: $($mcp.ExitCode)" -ForegroundColor Red
             break 
         }
         if ($nextjs.HasExited) { 

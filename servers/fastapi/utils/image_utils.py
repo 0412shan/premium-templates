@@ -7,8 +7,8 @@ from models.pptx_models import PptxObjectFitEnum, PptxObjectFitModel
 
 def clip_image(
     image: Image.Image,
-    width: int,
-    height: int,
+    width: float,
+    height: float,
     focus_x: float = 50.0,
     focus_y: float = 50.0,
 ) -> Image.Image:
@@ -35,18 +35,18 @@ def clip_image(
     center_x = int((new_width - width) * (focus_x / 100.0))
     center_y = int((new_height - height) * (focus_y / 100.0))
 
-    # Calculate clipping box
-    left = center_x
-    top = center_y
-    right = left + width
-    bottom = top + height
+    # Calculate clipping box and ensure integer coordinates
+    left = int(round(center_x))
+    top = int(round(center_y))
+    right = int(round(left + width))
+    bottom = int(round(top + height))
 
     clipped_image = resized_image.crop((left, top, right, bottom))
 
     return clipped_image
 
 
-def round_image_corners(image: Image.Image, radii: List[int]) -> Image.Image:
+def round_image_corners(image: Image.Image, radii: List[float]) -> Image.Image:
     if len(radii) != 4:
         raise ValueError(
             "Image Border Radius - radii must contain exactly 4 values for each corner"
@@ -56,7 +56,7 @@ def round_image_corners(image: Image.Image, radii: List[int]) -> Image.Image:
 
     # Clamp border radius to not exceed half the width or height
     max_radius = min(w // 2, h // 2)
-    clamped_radii = [min(radius, max_radius) for radius in radii]
+    clamped_radii = [int(round(min(radius, max_radius))) for radius in radii]
 
     # Ensure the image has an alpha channel (RGBA)
     if image.mode != "RGBA":
@@ -195,7 +195,7 @@ def set_image_opacity(image: Image.Image, opacity: float) -> Image.Image:
 
 
 def fit_image(
-    image: Image.Image, width: int, height: int, object_fit: PptxObjectFitModel
+    image: Image.Image, width: float, height: float, object_fit: PptxObjectFitModel
 ) -> Image.Image:
     if not object_fit.fit:
         return image
@@ -249,7 +249,12 @@ def fit_image(
         paste_y = int((new_height - height) * (focus_y / 100.0))
 
         # Clip the image to the box size
-        return resized_image.crop((paste_x, paste_y, paste_x + width, paste_y + height))
+        return resized_image.crop((
+            int(round(paste_x)), 
+            int(round(paste_y)), 
+            int(round(paste_x + width)), 
+            int(round(paste_y + height))
+        ))
 
     elif object_fit.fit == PptxObjectFitEnum.FILL:
         # Stretch image to fill the box exactly

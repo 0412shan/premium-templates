@@ -1,0 +1,769 @@
+{
+  "name": "tech-saas",
+  "ordered": true,
+  "slides": [
+    {
+      "id": "tech-saas:tech-cover",
+      "name": "01. Tech Report Cover",
+      "description": "Dark mode digital cover.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "year": {
+            "default": "2024",
+            "type": "string"
+          },
+          "company": {
+            "default": "NEURAL_CORE",
+            "type": "string"
+          },
+          "title": {
+            "default": "Impact Report",
+            "type": "string"
+          },
+          "subtitle": {
+            "default": "Decoding a Sustainable Future.",
+            "type": "string"
+          },
+          "bg_image": {
+            "default": {
+              "__image_url__": "https://images.pexels.com/photos/2582937/pexels-photo-2582937.jpeg",
+              "__image_prompt__": "abstract digital network grid dark blue neon"
+            },
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "URL",
+                "default": "https://images.pexels.com/photos/2582937/pexels-photo-2582937.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Prompt",
+                "default": "abstract digital network grid dark blue neon",
+                "type": "string"
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "year",
+          "company",
+          "title",
+          "subtitle",
+          "bg_image"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "tech-saas:tech-letter",
+      "name": "02. CEO Letter",
+      "description": "Text block with avatar.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Vision.update()",
+            "type": "string"
+          },
+          "p1": {
+            "default": "In a year defined by accelerated digital transformation, we remained steadfast in our commitment to responsible innovation. Our code isn't just running servers; it's empowering communities.",
+            "type": "string"
+          },
+          "p2": {
+            "default": "We've achieved carbon neutrality across our data centers and are now aiming for net-zero by 2030.",
+            "type": "string"
+          },
+          "name": {
+            "default": "Sarah Chen",
+            "type": "string"
+          },
+          "role": {
+            "default": "Chief Executive Officer",
+            "type": "string"
+          },
+          "avatar": {
+            "default": "https://images.pexels.com/photos/1181682/pexels-photo-1181682.jpeg",
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "title",
+          "p1",
+          "p2",
+          "name",
+          "role",
+          "avatar"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "tech-saas:tech-stack",
+      "name": "03. Tech Stack",
+      "description": "Grid of technologies.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Our Tech Stack",
+            "type": "string"
+          },
+          "items": {
+            "default": [
+              "AI / Machine Learning",
+              "Cloud Infrastructure",
+              "Blockchain Security",
+              "IoT Edge Computing"
+            ],
+            "minItems": 4,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "items"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "tech-saas:tech-privacy",
+      "name": "04. Data Privacy",
+      "description": "Shield and lock visualization.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Privacy by Design",
+            "type": "string"
+          },
+          "stat_1": {
+            "default": "100%",
+            "type": "string"
+          },
+          "desc_1": {
+            "default": "Encrypted at Rest",
+            "type": "string"
+          },
+          "stat_2": {
+            "default": "0",
+            "type": "string"
+          },
+          "desc_2": {
+            "default": "Data Breaches in 2023",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "stat_1",
+          "desc_1",
+          "stat_2",
+          "desc_2"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "tech-saas:tech-green",
+      "name": "05. Green Data Centers",
+      "description": "Server rack visualization.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Digital Carbon Footprint",
+            "type": "string"
+          },
+          "usage": {
+            "default": "100% Renewable Energy",
+            "type": "string"
+          },
+          "pue": {
+            "default": "1.10 PUE (Power Usage Effectiveness)",
+            "type": "string"
+          },
+          "img": {
+            "default": "https://images.pexels.com/photos/1148820/pexels-photo-1148820.jpeg",
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "title",
+          "usage",
+          "pue",
+          "img"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "tech-saas:tech-ai",
+      "name": "06. AI Ethics",
+      "description": "Brain circuit diagram.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Responsible AI",
+            "type": "string"
+          },
+          "principles": {
+            "default": [
+              "Bias Detection & Mitigation",
+              "Explainable Algorithms (XAI)",
+              "Human-in-the-Loop Oversight"
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "principles"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "tech-saas:tech-security",
+      "name": "07. Software Security",
+      "description": "Flowchart pipeline.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "DevSecOps Pipeline",
+            "type": "string"
+          },
+          "stages": {
+            "default": [
+              "Code Scan",
+              "Build",
+              "Test",
+              "Deploy"
+            ],
+            "minItems": 4,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "stages"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "tech-saas:tech-diversity",
+      "name": "08. Women in Tech",
+      "description": "Donut chart for gender.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Diversity in Tech",
+            "type": "string"
+          },
+          "data": {
+            "default": [
+              {
+                "name": "Women",
+                "value": 42,
+                "color": "#ec4899"
+              },
+              {
+                "name": "Men",
+                "value": 58,
+                "color": "#334155"
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                },
+                "color": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "value",
+                "color"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "data"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "tech-saas:tech-remote",
+      "name": "09. Remote Culture",
+      "description": "World map dots.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Distributed Teams",
+            "type": "string"
+          },
+          "countries": {
+            "default": "25 Countries",
+            "type": "string"
+          },
+          "employees": {
+            "default": "500+ Remote Staff",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "countries",
+          "employees"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "tech-saas:tech-community",
+      "name": "10. Coding for Kids",
+      "description": "Photo with code overlay.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Future Encoders",
+            "type": "string"
+          },
+          "impact": {
+            "default": "Mentoring the next generation of developers.",
+            "type": "string"
+          },
+          "img": {
+            "default": "https://images.pexels.com/photos/8613071/pexels-photo-8613071.jpeg",
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "title",
+          "impact",
+          "img"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "tech-saas:tech-scope3",
+      "name": "11. Scope 3 Emissions",
+      "description": "Bar chart for hardware.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Hardware Lifecycle Emissions",
+            "type": "string"
+          },
+          "data": {
+            "default": [
+              {
+                "source": "Manufacturing",
+                "value": 65
+              },
+              {
+                "source": "Usage",
+                "value": 20
+              },
+              {
+                "source": "Transport",
+                "value": 10
+              },
+              {
+                "source": "End-of-Life",
+                "value": 5
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "source",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "data"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "tech-saas:tech-waste",
+      "name": "12. Global E-Waste",
+      "description": "Recycling stats.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Circular Hardware",
+            "type": "string"
+          },
+          "recycled": {
+            "default": "95%",
+            "type": "string"
+          },
+          "label": {
+            "default": "Servers Refurbished or Recycled",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "recycled",
+          "label"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "tech-saas:tech-customer",
+      "name": "13. Customer Transformation",
+      "description": "Case study quote.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "quote": {
+            "default": "Neural_Core helped us reduce our logistics emissions by 30% through their AI route optimization.",
+            "type": "string"
+          },
+          "company": {
+            "default": "Global Logistics Corp",
+            "type": "string"
+          },
+          "author": {
+            "default": "COO, John Smith",
+            "type": "string"
+          }
+        },
+        "required": [
+          "quote",
+          "company",
+          "author"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "tech-saas:tech-arr",
+      "name": "14. ARR Growth",
+      "description": "Area chart for revenue.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Sustainable Growth",
+            "type": "string"
+          },
+          "data": {
+            "default": [
+              {
+                "year": "20",
+                "arr": 10
+              },
+              {
+                "year": "21",
+                "arr": 25
+              },
+              {
+                "year": "22",
+                "arr": 45
+              },
+              {
+                "year": "23",
+                "arr": 80
+              },
+              {
+                "year": "24",
+                "arr": 120
+              }
+            ],
+            "minItems": 5,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "year": {
+                  "type": "string"
+                },
+                "arr": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "year",
+                "arr"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "data"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "tech-saas:tech-rnd",
+      "name": "15. R&D Investment",
+      "description": "Progress bar style.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Innovation Engine",
+            "type": "string"
+          },
+          "percent": {
+            "default": "40%",
+            "type": "string"
+          },
+          "label": {
+            "default": "of Revenue Reinvested in R&D",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "percent",
+          "label"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "tech-saas:tech-compliance",
+      "name": "16. Compliance & Certs",
+      "description": "Grid of badges.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Enterprise Grade Security",
+            "type": "string"
+          },
+          "certs": {
+            "default": [
+              "SOC 2 Type II",
+              "ISO 27001",
+              "GDPR Compliant",
+              "HIPAA Ready"
+            ],
+            "minItems": 4,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "certs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "tech-saas:tech-roadmap",
+      "name": "17. Net Zero Roadmap",
+      "description": "Timeline steps.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Roadmap to Net Zero",
+            "type": "string"
+          },
+          "steps": {
+            "default": [
+              "2025: 100% Renewable Data Centers",
+              "2028: Carbon Neutral Supply Chain",
+              "2030: Net Zero Emissions"
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "steps"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "tech-saas:tech-board",
+      "name": "18. Tech Advisory Board",
+      "description": "Hexagon photos.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Visionary Leadership",
+            "type": "string"
+          },
+          "members": {
+            "default": [
+              "Dr. Alan T. - AI Research",
+              "Maria G. - Cybersecurity",
+              "James L. - Sustainability"
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "members"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "tech-saas:tech-opensource",
+      "name": "19. Open Source",
+      "description": "GitHub style contribution graph.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Giving Back to Open Source",
+            "type": "string"
+          },
+          "contributions": {
+            "default": "15,000+ Commits",
+            "type": "string"
+          },
+          "projects": {
+            "default": "20+ Projects Maintained",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "contributions",
+          "projects"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "tech-saas:tech-back",
+      "name": "20. Back Cover",
+      "description": "Minimal dark footer.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "company": {
+            "default": "NEURAL_CORE",
+            "type": "string"
+          },
+          "web": {
+            "default": "neuralcore.io",
+            "type": "string"
+          },
+          "email": {
+            "default": "hello@neuralcore.io",
+            "type": "string"
+          }
+        },
+        "required": [
+          "company",
+          "web",
+          "email"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

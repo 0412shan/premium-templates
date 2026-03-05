@@ -1,7 +1,839 @@
 {
   "name": "tech-innovator",
-  "ordered": false,
+  "ordered": true,
   "slides": [
+    {
+      "id": "tech-innovator:tech-cover",
+      "name": "01. Tech Cover",
+      "description": "Futuristic cover with grid lines.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "report_title": {
+            "description": "Main title.",
+            "default": "SYSTEM_REPORT_2024",
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 50
+          },
+          "version": {
+            "description": "Version number or subtitle.",
+            "default": "v4.2.0",
+            "type": "string"
+          },
+          "tagline": {
+            "description": "Tagline.",
+            "default": "Data-Driven Sustainability // Future Ready",
+            "type": "string"
+          },
+          "bg_image": {
+            "description": "Tech background",
+            "default": {
+              "__image_url__": "https://images.pexels.com/photos/2582937/pexels-photo-2582937.jpeg",
+              "__image_prompt__": "abstract technology blue neon grid cpu"
+            },
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "URL",
+                "default": "https://images.pexels.com/photos/2582937/pexels-photo-2582937.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Prompt",
+                "default": "abstract technology blue neon grid cpu",
+                "type": "string"
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "report_title",
+          "version",
+          "tagline",
+          "bg_image"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "tech-innovator:tech-toc",
+      "name": "02. Tech Dashboard TOC",
+      "description": "Table of contents styled like a dashboard menu.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "menu_title": {
+            "default": "NAVIGATION_MENU",
+            "type": "string"
+          },
+          "items": {
+            "default": [
+              {
+                "id": "01",
+                "label": "Executive Summary",
+                "status": "LOADED"
+              },
+              {
+                "id": "02",
+                "label": "Core Technology",
+                "status": "ACTIVE"
+              },
+              {
+                "id": "03",
+                "label": "ESG Performance",
+                "status": "SYNCED"
+              },
+              {
+                "id": "04",
+                "label": "Future Roadmap",
+                "status": "PENDING"
+              },
+              {
+                "id": "05",
+                "label": "Appendix_Data",
+                "status": "LOCKED"
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "default": "01",
+                  "type": "string"
+                },
+                "label": {
+                  "default": "Section Name",
+                  "type": "string"
+                },
+                "status": {
+                  "default": "READY",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "label",
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "menu_title",
+          "items"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "tech-innovator:tech-letter",
+      "name": "03. Tech CTO Letter",
+      "description": "Letter layout with code-block styling.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Transmission from CTO",
+            "type": "string"
+          },
+          "message": {
+            "default": "Innovation is the core of our sustainability strategy. By leveraging AI and IoT, we are optimizing resource usage across our global infrastructure...",
+            "type": "string",
+            "maxLength": 1000
+          },
+          "sender": {
+            "default": "Dr. Alan Turing",
+            "type": "string"
+          },
+          "role": {
+            "default": "Chief Technology Officer",
+            "type": "string"
+          },
+          "photo": {
+            "default": {
+              "__image_url__": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+              "__image_prompt__": "tech leader futuristic portrait"
+            },
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Prompt",
+                "default": "tech leader futuristic portrait",
+                "type": "string"
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "title",
+          "message",
+          "sender",
+          "role",
+          "photo"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "tech-innovator:tech-team",
+      "name": "04. Tech R&D Team",
+      "description": "Grid of team cards with tech styling.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "heading": {
+            "default": "Core_Unit_Personnel",
+            "type": "string"
+          },
+          "team": {
+            "default": [
+              {
+                "name": "Unit Alpha",
+                "role": "AI Architecture",
+                "level": "LVL 9"
+              },
+              {
+                "name": "Unit Beta",
+                "role": "Hardware Ops",
+                "level": "LVL 8"
+              },
+              {
+                "name": "Unit Gamma",
+                "role": "Network Sec",
+                "level": "LVL 7"
+              },
+              {
+                "name": "Unit Delta",
+                "role": "Data Science",
+                "level": "LVL 9"
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "default": "Unit Name",
+                  "type": "string"
+                },
+                "role": {
+                  "default": "Function",
+                  "type": "string"
+                },
+                "level": {
+                  "default": "LVL 5",
+                  "type": "string"
+                },
+                "image": {
+                  "default": {
+                    "__image_url__": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg"
+                  },
+                  "type": "object",
+                  "properties": {
+                    "__image_url__": {
+                      "description": "URL",
+                      "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "__image_url__"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "name",
+                "role",
+                "level",
+                "image"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "heading",
+          "team"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "tech-innovator:tech-strategy",
+      "name": "05. Tech Strategy Nodes",
+      "description": "Connected nodes visualization strategy.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Strategic_Protocol",
+            "type": "string"
+          },
+          "nodes": {
+            "default": [
+              {
+                "id": "01",
+                "title": "Data Collection",
+                "desc": "Deploy IoT sensors for real-time monitoring."
+              },
+              {
+                "id": "02",
+                "title": "AI Analysis",
+                "desc": "Process big data to identify inefficiency patterns."
+              },
+              {
+                "id": "03",
+                "title": "Auto-Optimization",
+                "desc": "Execute automated adjustments to reduce waste."
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "default": "01",
+                  "type": "string"
+                },
+                "title": {
+                  "default": "Phase 1",
+                  "type": "string"
+                },
+                "desc": {
+                  "default": "Description",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "desc"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "nodes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "tech-innovator:tech-stats",
+      "name": "06. Tech Core Metrics",
+      "description": "Server monitoring style data blocks.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Mainframe_Analytics",
+            "type": "string"
+          },
+          "stats": {
+            "default": [
+              {
+                "val": "40.5TB",
+                "label": "Data Processed",
+                "trend": "+12%",
+                "color": "cyan"
+              },
+              {
+                "val": "15ms",
+                "label": "Latency Avg",
+                "trend": "-5ms",
+                "color": "green"
+              },
+              {
+                "val": "2,400",
+                "label": "Threats Blocked",
+                "trend": "Normal",
+                "color": "purple"
+              },
+              {
+                "val": "100%",
+                "label": "Green Energy",
+                "trend": "Nominal",
+                "color": "green"
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "val": {
+                  "default": "99.9%",
+                  "type": "string"
+                },
+                "label": {
+                  "default": "Uptime",
+                  "type": "string"
+                },
+                "trend": {
+                  "default": "+0.4%",
+                  "type": "string"
+                },
+                "color": {
+                  "default": "cyan",
+                  "type": "string",
+                  "enum": [
+                    "cyan",
+                    "purple",
+                    "green"
+                  ]
+                }
+              },
+              "required": [
+                "val",
+                "label",
+                "trend",
+                "color"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "stats"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "tech-innovator:tech-charts",
+      "name": "07. Tech Architecture Chart",
+      "description": "Radar chart for multi-dimensional analysis.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Performance_Matrix",
+            "type": "string"
+          },
+          "radar_data": {
+            "default": [
+              {
+                "subject": "Speed",
+                "A": 120,
+                "fullMark": 150
+              },
+              {
+                "subject": "Security",
+                "A": 98,
+                "fullMark": 150
+              },
+              {
+                "subject": "Uptime",
+                "A": 86,
+                "fullMark": 150
+              },
+              {
+                "subject": "Scale",
+                "A": 99,
+                "fullMark": 150
+              },
+              {
+                "subject": "Eco",
+                "A": 85,
+                "fullMark": 150
+              },
+              {
+                "subject": "UX",
+                "A": 65,
+                "fullMark": 150
+              }
+            ],
+            "minItems": 5,
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "subject": {
+                  "type": "string"
+                },
+                "A": {
+                  "type": "number"
+                },
+                "fullMark": {
+                  "default": 150,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "subject",
+                "A",
+                "fullMark"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "radar_data"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "tech-innovator:tech-photo-text",
+      "name": "08. Tech Deep Dive",
+      "description": "Split layout with code overlay.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "heading": {
+            "default": "The_Singularity",
+            "type": "string"
+          },
+          "content": {
+            "default": "Our proprietary algorithms are capable of optimizing energy grids with 99.9% accuracy, reducing waste by terawatts annually.",
+            "type": "string",
+            "maxLength": 300
+          },
+          "image": {
+            "default": {
+              "__image_url__": "https://images.pexels.com/photos/17483848/pexels-photo-17483848.jpeg",
+              "__image_prompt__": "abstract digital tunnel"
+            },
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "URL",
+                "default": "https://images.pexels.com/photos/17483848/pexels-photo-17483848.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Prompt",
+                "default": "abstract digital tunnel",
+                "type": "string"
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "heading",
+          "content",
+          "image"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "tech-innovator:tech-grid",
+      "name": "09. Tech Solutions Grid",
+      "description": "Grid of technical solutions.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "main_title": {
+            "default": "Protocol_Modules",
+            "type": "string"
+          },
+          "modules": {
+            "default": [
+              {
+                "code": "E-01",
+                "title": "Energy Grid",
+                "status": "Online"
+              },
+              {
+                "code": "W-02",
+                "title": "Waste Mgmt",
+                "status": "Online"
+              },
+              {
+                "code": "C-03",
+                "title": "Carbon Capture",
+                "status": "Beta"
+              },
+              {
+                "code": "S-04",
+                "title": "Supply Chain",
+                "status": "Syncing"
+              },
+              {
+                "code": "A-05",
+                "title": "AI Monitor",
+                "status": "Active"
+              },
+              {
+                "code": "R-06",
+                "title": "Reporting",
+                "status": "Ready"
+              }
+            ],
+            "minItems": 6,
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "default": "MOD_01",
+                  "type": "string"
+                },
+                "title": {
+                  "default": "Module Name",
+                  "type": "string"
+                },
+                "status": {
+                  "default": "Active",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "title",
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "main_title",
+          "modules"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "tech-innovator:tech-back",
+      "name": "10. Tech End Transmission",
+      "description": "Terminal style closing page.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "end_msg": {
+            "default": "END_OF_REPORT",
+            "type": "string"
+          },
+          "contact": {
+            "default": "secure@tech-corp.io",
+            "type": "string"
+          }
+        },
+        "required": [
+          "end_msg",
+          "contact"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "tech-innovator:content-split",
+      "name": "Tech Content Split",
+      "description": "Content page with text and image side-by-side.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "section_title": {
+            "description": "Main heading text. Max 10 words",
+            "default": "Heading Text",
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 70
+          },
+          "main_content": {
+            "description": "Descriptive text. Max 100 words",
+            "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 700
+          },
+          "content_image": {
+            "description": "Image with URL and prompt",
+            "default": {},
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Image generation prompt",
+                "default": "modern semiconductor lab clean room",
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 100
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          },
+          "tech_accent": {
+            "description": "Image with URL and prompt",
+            "default": {},
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Image generation prompt",
+                "default": "red led light strip",
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 100
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "section_title",
+          "main_content",
+          "content_image",
+          "tech_accent"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "tech-innovator:cover",
+      "name": "Tech Cover Page",
+      "description": "Bold cover page with logo and large title.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "bg_tech": {
+            "description": "Image with URL and prompt",
+            "default": {},
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Image generation prompt",
+                "default": "abstract technology circuit lines blue dark background",
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 100
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          },
+          "report_title": {
+            "description": "Main heading text. Max 10 words",
+            "default": "Annual Sustainability Report 2025",
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 70
+          },
+          "company_logo": {
+            "description": "Image with URL and prompt",
+            "default": {},
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Image generation prompt",
+                "default": "Professional business image",
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 100
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          },
+          "subtitle_tech": {
+            "description": "Descriptive text. Max 50 words",
+            "default": "Innovation for a Green Future",
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 350
+          }
+        },
+        "required": [
+          "bg_tech",
+          "report_title",
+          "company_logo",
+          "subtitle_tech"
+        ],
+        "additionalProperties": false
+      }
+    },
     {
       "id": "tech-innovator:overview",
       "name": "Tech Innovation Overview",
@@ -12,15 +844,18 @@
         "properties": {
           "sidebar_bg": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "abstract circuit board technology blue dark background",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -34,27 +869,36 @@
           },
           "sidebar_title": {
             "description": "Main heading text. Max 10 words",
+            "default": "Innovation at Core",
             "type": "string",
             "minLength": 5,
             "maxLength": 70
           },
           "sidebar_text": {
             "description": "Descriptive text. Max 50 words",
+            "default": "Driving the future of technology through advanced manufacturing processes.",
             "type": "string",
             "minLength": 10,
             "maxLength": 350
           },
           "main_title": {
             "description": "Main heading text. Max 10 words",
+            "default": "Annual Sustainability Report",
             "type": "string",
             "minLength": 5,
             "maxLength": 70
           },
           "growth_chart": {
             "description": "Chart configuration",
+            "default": {},
             "type": "object",
             "properties": {
+              "title": {
+                "default": "Chart Title",
+                "type": "string"
+              },
               "type": {
+                "default": "bar",
                 "type": "string",
                 "enum": [
                   "bar",
@@ -62,6 +906,24 @@
                 ]
               },
               "data": {
+                "default": [
+                  {
+                    "label": "A",
+                    "value": 60
+                  },
+                  {
+                    "label": "B",
+                    "value": 45
+                  },
+                  {
+                    "label": "C",
+                    "value": 80
+                  },
+                  {
+                    "label": "D",
+                    "value": 35
+                  }
+                ],
                 "minItems": 2,
                 "maxItems": 10,
                 "type": "array",
@@ -70,15 +932,17 @@
                   "properties": {
                     "label": {
                       "description": "Data label",
+                      "default": "A",
                       "type": "string",
                       "minLength": 1,
                       "maxLength": 20
                     },
                     "value": {
                       "description": "Data value",
+                      "default": 50,
                       "type": "number",
                       "minimum": 0,
-                      "maximum": 1000
+                      "maximum": 10000
                     }
                   },
                   "required": [
@@ -90,6 +954,7 @@
               }
             },
             "required": [
+              "title",
               "type",
               "data"
             ],
@@ -97,6 +962,23 @@
           },
           "key_kpis": {
             "description": "Key metrics to display",
+            "default": [
+              {
+                "value": "25%",
+                "label": "Energy Efficiency",
+                "description": "YoY Improvement"
+              },
+              {
+                "value": "100%",
+                "label": "Renewable Energy",
+                "description": "Target by 2030"
+              },
+              {
+                "value": "0",
+                "label": "Incidents",
+                "description": "Safety First"
+              }
+            ],
             "minItems": 1,
             "maxItems": 3,
             "type": "array",
@@ -105,18 +987,21 @@
               "properties": {
                 "value": {
                   "description": "Metric value",
+                  "default": "100",
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 10
                 },
                 "label": {
                   "description": "Metric label",
+                  "default": "Label",
                   "type": "string",
                   "minLength": 2,
                   "maxLength": 20
                 },
                 "description": {
                   "description": "Metric description",
+                  "default": "",
                   "type": "string",
                   "maxLength": 100
                 }
@@ -131,15 +1016,18 @@
           },
           "logo_accent": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "red square logo geometric",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100

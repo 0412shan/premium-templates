@@ -91,12 +91,7 @@ async function generateSchemas() {
         }
 
         // 使用 Zod 內建的 toJSONSchema 轉換
-        const jsonSchema = z.toJSONSchema(module.Schema, {
-          override: (ctx) => {
-            // 移除 default 值，讓 LLM 生成內容
-            delete ctx.jsonSchema.default;
-          }
-        });
+        const jsonSchema = z.toJSONSchema(module.Schema);
 
         // 提取 layout 元數據
         const layoutId = module.layoutId || file.replace('.tsx', '').replace(/Layout$/, '').toLowerCase();

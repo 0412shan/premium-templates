@@ -33,6 +33,7 @@
                 "level": 1,
                 "align": "left",
                 "zIndex": 10,
+                "maxWords": 12,
                 "defaultValue": "ANNUAL ENVIRONMENTAL IMPACT"
             },
             {
@@ -46,6 +47,8 @@
                 ],
                 "zIndex": 10,
                 "align": "left",
+                "maxWords": 20,
+                "overflow": "shrink",
                 "defaultValue": "Transparency & Action - Sustainable Development"
             },
             {

@@ -1,0 +1,700 @@
+{
+  "name": "agri-food",
+  "ordered": true,
+  "slides": [
+    {
+      "id": "agri-food:agri-cover",
+      "name": "01. Agri Cover",
+      "description": "Split screen soil and sky.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "year": {
+            "default": "2024",
+            "type": "string"
+          },
+          "company": {
+            "default": "TERRA HARVEST",
+            "type": "string"
+          },
+          "title": {
+            "default": "Sustainability Report",
+            "type": "string"
+          },
+          "subtitle": {
+            "default": "Nourishing the World, Regenerating the Planet.",
+            "type": "string"
+          },
+          "bg_image": {
+            "default": {
+              "__image_url__": "https://images.pexels.com/photos/974314/pexels-photo-974314.jpeg",
+              "__image_prompt__": "wheat field golden hour close up hand touching crops"
+            },
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "URL",
+                "default": "https://images.pexels.com/photos/974314/pexels-photo-974314.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Prompt",
+                "default": "wheat field golden hour close up hand touching crops",
+                "type": "string"
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "year",
+          "company",
+          "title",
+          "subtitle",
+          "bg_image"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "agri-food:agri-letter",
+      "name": "02. CEO Letter",
+      "description": "Text with leaf graphic.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Roots of Change",
+            "type": "string"
+          },
+          "p1": {
+            "default": "Agriculture is at the crossroads of the climate crisis. We have the unique ability to not just reduce emissions, but to pull carbon back into the soil.",
+            "type": "string"
+          },
+          "p2": {
+            "default": "This year, we transitioned 50,000 acres to regenerative practices.",
+            "type": "string"
+          },
+          "name": {
+            "default": "Dr. Maria Soil",
+            "type": "string"
+          },
+          "role": {
+            "default": "Chief Sustainability Officer",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "p1",
+          "p2",
+          "name",
+          "role"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "agri-food:agri-map",
+      "name": "03. Our Farms",
+      "description": "World map dots.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Growing Globally",
+            "type": "string"
+          },
+          "regions": {
+            "default": [
+              "Cocoa in West Africa",
+              "Wheat in North America",
+              "Coffee in South America"
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "regions"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "agri-food:agri-regen",
+      "name": "04. Regenerative Ag",
+      "description": "Icon cycle.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Regenerative Cycle",
+            "type": "string"
+          },
+          "steps": {
+            "default": [
+              "Cover Cropping",
+              "No-Till Farming",
+              "Livestock Integration",
+              "Biodiversity"
+            ],
+            "minItems": 4,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "steps"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "agri-food:agri-soil",
+      "name": "05. Soil Health",
+      "description": "Cross section of soil.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Beneath the Surface",
+            "type": "string"
+          },
+          "carbon": {
+            "default": "10k Tons",
+            "type": "string"
+          },
+          "label": {
+            "default": "Carbon Sequestered in 2024",
+            "type": "string"
+          },
+          "img": {
+            "default": "https://images.pexels.com/photos/103135/pexels-photo-103135.jpeg",
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "title",
+          "carbon",
+          "label",
+          "img"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "agri-food:agri-water",
+      "name": "06. Precision Water",
+      "description": "Drop graphic.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "More Crop Per Drop",
+            "type": "string"
+          },
+          "reduction": {
+            "default": "-30%",
+            "type": "string"
+          },
+          "desc": {
+            "default": "Water usage reduction via smart drip irrigation systems.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "reduction",
+          "desc"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "agri-food:agri-bio",
+      "name": "07. Biodiversity",
+      "description": "Bee icon.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Pollinator Refuge",
+            "type": "string"
+          },
+          "acres": {
+            "default": "2,000 Acres",
+            "type": "string"
+          },
+          "label": {
+            "default": "Wildflower Corridors",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "acres",
+          "label"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "agri-food:agri-fertilizer",
+      "name": "08. Natural Fertilizer",
+      "description": "Comparison bar.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Organic Inputs",
+            "type": "string"
+          },
+          "stat": {
+            "default": "90%",
+            "type": "string"
+          },
+          "label": {
+            "default": "Replacement of Synthetic N-Fertilizers",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "stat",
+          "label"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "agri-food:agri-fairtrade",
+      "name": "09. Fair Trade",
+      "description": "Hands graphic.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Fair & Equitable",
+            "type": "string"
+          },
+          "premium": {
+            "default": "$2M USD",
+            "type": "string"
+          },
+          "label": {
+            "default": "Fair Trade Premiums Paid",
+            "type": "string"
+          },
+          "img": {
+            "default": "https://images.pexels.com/photos/2132126/pexels-photo-2132126.jpeg",
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "title",
+          "premium",
+          "label",
+          "img"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "agri-food:agri-train",
+      "name": "10. Farmer Training",
+      "description": "Classroom photo.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Knowledge Sharing",
+            "type": "string"
+          },
+          "farmers": {
+            "default": "15,000",
+            "type": "string"
+          },
+          "label": {
+            "default": "Farmers Trained in AgTech",
+            "type": "string"
+          },
+          "img": {
+            "default": "https://images.pexels.com/photos/7551442/pexels-photo-7551442.jpeg",
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "title",
+          "farmers",
+          "label",
+          "img"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "agri-food:agri-product",
+      "name": "11. Healthy Products",
+      "description": "Product showcase.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Nourishment",
+            "type": "string"
+          },
+          "sugar": {
+            "default": "-15%",
+            "type": "string"
+          },
+          "label": {
+            "default": "Sugar Reduction Across Portfolio",
+            "type": "string"
+          },
+          "img": {
+            "default": "https://images.pexels.com/photos/1092730/pexels-photo-1092730.jpeg",
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "title",
+          "sugar",
+          "label",
+          "img"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "agri-food:agri-quality",
+      "name": "12. Food Safety",
+      "description": "Badge grid.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Quality First",
+            "type": "string"
+          },
+          "badges": {
+            "default": [
+              "GFSI Certified",
+              "Non-GMO Verified",
+              "Organic Standard"
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "badges"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "agri-food:agri-packaging",
+      "name": "13. Compostable",
+      "description": "Package photo.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Return to Earth",
+            "type": "string"
+          },
+          "stat": {
+            "default": "100%",
+            "type": "string"
+          },
+          "label": {
+            "default": "Home Compostable Packaging by 2025",
+            "type": "string"
+          },
+          "img": {
+            "default": "https://images.pexels.com/photos/7262900/pexels-photo-7262900.jpeg",
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "title",
+          "stat",
+          "label",
+          "img"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "agri-food:agri-transport",
+      "name": "14. Green Logistics",
+      "description": "Truck illustration.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Farm to Fork",
+            "type": "string"
+          },
+          "km": {
+            "default": "1M km",
+            "type": "string"
+          },
+          "label": {
+            "default": "Saved via localized processing",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "km",
+          "label"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "agri-food:agri-upcycle",
+      "name": "15. Upcycled Food",
+      "description": "Food cycle graphic.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Zero Food Waste",
+            "type": "string"
+          },
+          "tonnes": {
+            "default": "500 Tons",
+            "type": "string"
+          },
+          "desc": {
+            "default": "Ingredients saved from landfill and turned into new snacks.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "tonnes",
+          "desc"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "agri-food:agri-growth",
+      "name": "16. Growth Harvest",
+      "description": "Bar chart crops.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Growing Revenue",
+            "type": "string"
+          },
+          "data": {
+            "default": [
+              {
+                "year": "20",
+                "value": 40
+              },
+              {
+                "year": "21",
+                "value": 45
+              },
+              {
+                "year": "22",
+                "value": 55
+              },
+              {
+                "year": "23",
+                "value": 70
+              },
+              {
+                "year": "24",
+                "value": 90
+              }
+            ],
+            "minItems": 5,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "year": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "year",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "data"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "agri-food:agri-cleanwater",
+      "name": "17. Clean Water",
+      "description": "Photo card.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Clean Water Access",
+            "type": "string"
+          },
+          "people": {
+            "default": "10,000 People",
+            "type": "string"
+          },
+          "label": {
+            "default": "Provided with new wells",
+            "type": "string"
+          },
+          "img": {
+            "default": "https://images.pexels.com/photos/13565011/pexels-photo-13565011.jpeg",
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "title",
+          "people",
+          "label",
+          "img"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "agri-food:agri-future",
+      "name": "18. Future Protein",
+      "description": "Plant icon.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Plant-Based Future",
+            "type": "string"
+          },
+          "growth": {
+            "default": "300%",
+            "type": "string"
+          },
+          "desc": {
+            "default": "Growth in Alternative Protein R&D",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "growth",
+          "desc"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "agri-food:agri-pledge",
+      "name": "19. Our Pledge",
+      "description": "Handprint graphic.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "2030 Pledge",
+            "type": "string"
+          },
+          "pledge": {
+            "default": "Net Zero. Nature Positive. Farmer First.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "pledge"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "agri-food:agri-back",
+      "name": "20. Back Cover",
+      "description": "End contact.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "company": {
+            "default": "TERRA HARVEST",
+            "type": "string"
+          },
+          "web": {
+            "default": "terra-harvest.co",
+            "type": "string"
+          }
+        },
+        "required": [
+          "company",
+          "web"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

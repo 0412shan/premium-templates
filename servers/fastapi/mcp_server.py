@@ -5,9 +5,14 @@ import traceback
 
 import httpx
 from fastmcp import FastMCP
+import os
 import json
 
-with open("openai_spec.json", "r") as f:
+# 確保使用絕對路徑讀取 spec 檔案
+current_dir = os.path.dirname(os.path.abspath(__file__))
+spec_path = os.path.join(current_dir, "openai_spec.json")
+
+with open(spec_path, "r") as f:
     openapi_spec = json.load(f)
 
 
@@ -18,7 +23,7 @@ async def main():
             description="Run the MCP server (from OpenAPI)"
         )
         parser.add_argument(
-            "--port", type=int, default=8001, help="Port for the MCP HTTP server"
+            "--port", type=int, default=11002, help="Port for the MCP HTTP server"
         )
 
         parser.add_argument(
@@ -30,8 +35,8 @@ async def main():
         args = parser.parse_args()
         print(f"DEBUG: Parsed args - port={args.port}")
 
-        # Create an HTTP client that the MCP server will use to call the API
-        api_client = httpx.AsyncClient(base_url="http://127.0.0.1:8000", timeout=60.0)
+        # Create an HTTP client that the MCP server will use to call the API (Backend is on 11003)
+        api_client = httpx.AsyncClient(base_url="http://127.0.0.1:11003", timeout=60.0)
 
         # Build MCP server from OpenAPI
         print("DEBUG: Creating FastMCP server from OpenAPI spec...")

@@ -56,8 +56,8 @@ class PptxPresentationCreator:
         self._slide_models = ppt_model.slides
 
         self._ppt = Presentation()
-        self._ppt.slide_width = Pt(1280)
-        self._ppt.slide_height = Pt(720)
+        self._ppt.slide_width = int(Pt(1280))
+        self._ppt.slide_height = int(Pt(720))
 
     def get_sub_element(self, parent, tagname, **kwargs):
         """Helper method to create XML elements"""
@@ -170,7 +170,7 @@ class PptxPresentationCreator:
         connector_shape = slide.shapes.add_connector(
             connector_model.type, *connector_model.position.to_pt_xyxy()
         )
-        connector_shape.line.width = Pt(connector_model.thickness)
+        connector_shape.line.width = int(Pt(connector_model.thickness))
         connector_shape.line.color.rgb = RGBColor.from_string(connector_model.color)
         self.set_fill_opacity(connector_shape, connector_model.opacity)
 
@@ -248,7 +248,7 @@ class PptxPresentationCreator:
     def add_textbox(self, slide: Slide, textbox_model: PptxTextBoxModel):
         position = textbox_model.position
         textbox_shape = slide.shapes.add_textbox(*position.to_pt_list())
-        textbox_shape.width += Pt(2)
+        textbox_shape.width += int(Pt(2))
 
         textbox = textbox_shape.text_frame
         textbox.word_wrap = textbox_model.text_wrap
@@ -303,7 +303,7 @@ class PptxPresentationCreator:
         if not border_radius:
             return
         try:
-            normalized_border_radius = Pt(border_radius) / min(
+            normalized_border_radius = int(Pt(border_radius)) / min(
                 shape.width, shape.height
             )
             shape.adjustments[0] = normalized_border_radius
@@ -326,7 +326,7 @@ class PptxPresentationCreator:
         else:
             shape.line.fill.solid()
             shape.line.fill.fore_color.rgb = RGBColor.from_string(stroke.color)
-            shape.line.width = Pt(stroke.thickness)
+            shape.line.width = int(Pt(stroke.thickness))
             self.set_fill_opacity(shape.line.fill, stroke.opacity)
 
     def apply_shadow_to_shape(
@@ -398,9 +398,9 @@ class PptxPresentationCreator:
                 effect_list,
                 f"{{{nsmap['a']}}}outerShdw",
                 {
-                    "blurRad": f"{Pt(shadow.radius)}",
+                    "blurRad": f"{int(Pt(shadow.radius))}",
                     "dir": f"{angle_dir}",
-                    "dist": f"{Pt(shadow.offset)}",
+                    "dist": f"{int(Pt(shadow.offset))}",
                     "rotWithShape": "0",
                 },
                 nsmap=nsmap,
@@ -447,16 +447,16 @@ class PptxPresentationCreator:
     def apply_margin_to_text_box(
         self, text_frame: TextFrame, margin: Optional[PptxSpacingModel]
     ) -> PptxPositionModel:
-        text_frame.margin_left = Pt(margin.left if margin else 0)
-        text_frame.margin_right = Pt(margin.right if margin else 0)
-        text_frame.margin_top = Pt(margin.top if margin else 0)
-        text_frame.margin_bottom = Pt(margin.bottom if margin else 0)
+        text_frame.margin_left = int(Pt(margin.left if margin else 0))
+        text_frame.margin_right = int(Pt(margin.right if margin else 0))
+        text_frame.margin_top = int(Pt(margin.top if margin else 0))
+        text_frame.margin_bottom = int(Pt(margin.bottom if margin else 0))
 
     def apply_spacing_to_paragraph(
         self, paragraph: _Paragraph, spacing: PptxSpacingModel
     ):
-        paragraph.space_before = Pt(spacing.top)
-        paragraph.space_after = Pt(spacing.bottom)
+        paragraph.space_before = int(Pt(spacing.top))
+        paragraph.space_after = int(Pt(spacing.bottom))
 
     def apply_font_to_paragraph(self, paragraph: _Paragraph, font: PptxFontModel):
         self.apply_font(paragraph.font, font)
@@ -465,7 +465,7 @@ class PptxPresentationCreator:
         font.name = font_model.name
         font.color.rgb = RGBColor.from_string(font_model.color)
         font.italic = font_model.italic
-        font.size = Pt(font_model.size)
+        font.size = int(Pt(font_model.size))
         font.bold = font_model.font_weight >= 600
         if font_model.underline is not None:
             font.underline = bool(font_model.underline)

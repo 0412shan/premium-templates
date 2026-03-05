@@ -12,21 +12,29 @@
         "properties": {
           "title": {
             "description": "Main heading text. Max 6 words",
+            "default": "Comparison Data",
             "type": "string",
             "minLength": 5,
             "maxLength": 42
           },
           "description": {
             "description": "Descriptive text. Max 30 words",
+            "default": "A detailed comparison of key features and metrics across different options.",
             "type": "string",
             "minLength": 10,
             "maxLength": 210
           },
           "data": {
             "description": "Table data with headers and rows",
+            "default": {},
             "type": "object",
             "properties": {
               "headers": {
+                "default": [
+                  "Column 1",
+                  "Column 2",
+                  "Column 3"
+                ],
                 "minItems": 2,
                 "maxItems": 4,
                 "type": "array",
@@ -35,6 +43,18 @@
                 }
               },
               "rows": {
+                "default": [
+                  [
+                    "Row 1 Col 1",
+                    "Row 1 Col 2",
+                    "Row 1 Col 3"
+                  ],
+                  [
+                    "Row 2 Col 1",
+                    "Row 2 Col 2",
+                    "Row 2 Col 3"
+                  ]
+                ],
                 "minItems": 1,
                 "maxItems": 6,
                 "type": "array",
@@ -62,6 +82,103 @@
       }
     },
     {
+      "id": "custom:gri-index-table",
+      "name": "GRI Index Table",
+      "description": "Professional table layout for GRI/SASB content indexes.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "table_title": {
+            "description": "Main heading text. Max 10 words",
+            "default": "GRI Content Index",
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 70
+          },
+          "gri_data": {
+            "description": "Table data with headers and rows",
+            "default": {},
+            "type": "object",
+            "properties": {
+              "headers": {
+                "default": [
+                  "Column 1",
+                  "Column 2",
+                  "Column 3"
+                ],
+                "minItems": 2,
+                "maxItems": 3,
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "rows": {
+                "default": [
+                  [
+                    "Row 1 Col 1",
+                    "Row 1 Col 2",
+                    "Row 1 Col 3"
+                  ],
+                  [
+                    "Row 2 Col 1",
+                    "Row 2 Col 2",
+                    "Row 2 Col 3"
+                  ]
+                ],
+                "minItems": 1,
+                "maxItems": 15,
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "required": [
+              "headers",
+              "rows"
+            ],
+            "additionalProperties": false
+          },
+          "watermark": {
+            "description": "Image with URL and prompt",
+            "default": {},
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Image generation prompt",
+                "default": "simple corporate logo grey watermark",
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 100
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "table_title",
+          "gri_data",
+          "watermark"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "custom:hero-overlay",
       "name": "Hero Image Overlay",
       "description": "Full-screen hero image with overlaid title and subtitle text. Great for intro or section divider slides.",
@@ -71,15 +188,18 @@
         "properties": {
           "bg": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "Professional business team collaboration",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -93,27 +213,32 @@
           },
           "title": {
             "description": "Main heading text. Max 8 words",
+            "default": "Transform Your Business",
             "type": "string",
             "minLength": 5,
             "maxLength": 56
           },
           "subtitle": {
             "description": "Descriptive text. Max 20 words",
+            "default": "Discover innovative strategies to drive growth and stay ahead.",
             "type": "string",
             "minLength": 10,
             "maxLength": 140
           },
           "logo": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "Company logo",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -145,15 +270,18 @@
         "properties": {
           "image": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "Modern office workspace with natural lighting",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -167,18 +295,21 @@
           },
           "title": {
             "description": "Main heading text. Max 8 words",
+            "default": "Why Choose Us",
             "type": "string",
             "minLength": 5,
             "maxLength": 56
           },
           "subtitle": {
             "description": "Descriptive text. Max 15 words",
+            "default": "We deliver results that matter to your business growth.",
             "type": "string",
             "minLength": 10,
             "maxLength": 105
           },
           "body": {
             "description": "Descriptive text. Max 80 words",
+            "default": "Our team of experts brings years of industry experience to every project. We focus on understanding your unique challenges and crafting tailored solutions that drive measurable outcomes. From strategy to execution, we partner with you at every step to ensure lasting success.",
             "type": "string",
             "minLength": 10,
             "maxLength": 560
@@ -194,6 +325,147 @@
       }
     },
     {
+      "id": "custom:insurance-care-layout",
+      "name": "Insurance CSR Report",
+      "description": "Warm and human-centric layout for corporate social responsibility reports.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "main_title": {
+            "description": "Main heading text. Max 10 words",
+            "default": "Heading Text",
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 70
+          },
+          "hero_image": {
+            "description": "Image with URL and prompt",
+            "default": {},
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Image generation prompt",
+                "default": "happy family diverse community insurance care warm lighting",
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 100
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          },
+          "csr_highlights": {
+            "description": "List of bullet points with icons",
+            "default": [
+              {
+                "title": "Community Outreach",
+                "description": "Supported 50+ local charities through volunteer programs."
+              },
+              {
+                "title": "Health Education",
+                "description": "Organized 200 free health seminars for the elderly."
+              },
+              {
+                "title": "Disaster Relief",
+                "description": "Donated $1M to emergency relief funds."
+              }
+            ],
+            "minItems": 1,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "description": "Bullet title",
+                  "default": "Point",
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 30
+                },
+                "description": {
+                  "description": "Bullet description",
+                  "default": "Description text",
+                  "type": "string",
+                  "minLength": 10,
+                  "maxLength": 150
+                },
+                "icon": {
+                  "type": "object",
+                  "properties": {
+                    "__icon_url__": {
+                      "description": "Icon URL",
+                      "default": "",
+                      "type": "string"
+                    },
+                    "__icon_query__": {
+                      "description": "Icon search query",
+                      "default": "star",
+                      "type": "string",
+                      "minLength": 2,
+                      "maxLength": 20
+                    }
+                  },
+                  "required": [
+                    "__icon_url__",
+                    "__icon_query__"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "title",
+                "description"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "bg_pattern": {
+            "description": "Image with URL and prompt",
+            "default": {},
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Image generation prompt",
+                "default": "soft orange gradient wave abstract",
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 100
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "main_title",
+          "hero_image",
+          "csr_highlights",
+          "bg_pattern"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "custom:metrics-with-chart",
       "name": "Metrics with Chart",
       "description": "A slide showing key metrics on the left and a chart visualization on the right",
@@ -203,18 +475,37 @@
         "properties": {
           "title": {
             "description": "Main heading text. Max 6 words",
+            "default": "Performance Overview",
             "type": "string",
             "minLength": 5,
             "maxLength": 42
           },
           "description": {
             "description": "Descriptive text. Max 30 words",
+            "default": "Our key performance indicators show consistent growth across all metrics.",
             "type": "string",
             "minLength": 10,
             "maxLength": 210
           },
           "metrics": {
             "description": "Key metrics to display",
+            "default": [
+              {
+                "value": "98%",
+                "label": "Uptime",
+                "description": "System reliability"
+              },
+              {
+                "value": "2.5M",
+                "label": "Users",
+                "description": "Active monthly"
+              },
+              {
+                "value": "150%",
+                "label": "Growth",
+                "description": "Year over year"
+              }
+            ],
             "minItems": 1,
             "maxItems": 3,
             "type": "array",
@@ -223,18 +514,21 @@
               "properties": {
                 "value": {
                   "description": "Metric value",
+                  "default": "100",
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 10
                 },
                 "label": {
                   "description": "Metric label",
+                  "default": "Label",
                   "type": "string",
                   "minLength": 2,
                   "maxLength": 20
                 },
                 "description": {
                   "description": "Metric description",
+                  "default": "",
                   "type": "string",
                   "maxLength": 100
                 }
@@ -249,9 +543,15 @@
           },
           "chart": {
             "description": "Chart configuration",
+            "default": {},
             "type": "object",
             "properties": {
+              "title": {
+                "default": "Chart Title",
+                "type": "string"
+              },
               "type": {
+                "default": "bar",
                 "type": "string",
                 "enum": [
                   "bar",
@@ -260,6 +560,24 @@
                 ]
               },
               "data": {
+                "default": [
+                  {
+                    "label": "A",
+                    "value": 60
+                  },
+                  {
+                    "label": "B",
+                    "value": 45
+                  },
+                  {
+                    "label": "C",
+                    "value": 80
+                  },
+                  {
+                    "label": "D",
+                    "value": 35
+                  }
+                ],
                 "minItems": 2,
                 "maxItems": 10,
                 "type": "array",
@@ -268,15 +586,17 @@
                   "properties": {
                     "label": {
                       "description": "Data label",
+                      "default": "A",
                       "type": "string",
                       "minLength": 1,
                       "maxLength": 20
                     },
                     "value": {
                       "description": "Data value",
+                      "default": 50,
                       "type": "number",
                       "minimum": 0,
-                      "maximum": 1000
+                      "maximum": 10000
                     }
                   },
                   "required": [
@@ -288,6 +608,7 @@
               }
             },
             "required": [
+              "title",
               "type",
               "data"
             ],
@@ -304,41 +625,89 @@
       }
     },
     {
-      "id": "custom:title-bullets-image",
-      "name": "Title with Bullets and Image",
-      "description": "A two-column slide with title, bullet points on the left and an image on the right",
+      "id": "custom:sdgs-icons-grid",
+      "name": "SDGs Goals Grid",
+      "description": "Grid layout for displaying UN Sustainable Development Goals.",
       "json_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
-          "title": {
-            "description": "Main heading text. Max 8 words",
+          "sdg_title": {
+            "description": "Main heading text. Max 10 words",
+            "default": "Our Commitment to SDGs",
             "type": "string",
             "minLength": 5,
-            "maxLength": 56
+            "maxLength": 70
           },
-          "subtitle": {
-            "description": "Descriptive text. Max 25 words",
+          "sdg_intro": {
+            "description": "Descriptive text. Max 50 words",
+            "default": "We align our business strategies with 6 key sustainable development goals.",
             "type": "string",
             "minLength": 10,
-            "maxLength": 175
+            "maxLength": 350
           },
-          "features": {
+          "sdg_grid": {
             "description": "List of bullet points with icons",
+            "default": [
+              {
+                "title": "No Poverty",
+                "description": "Supporting local economy",
+                "icon": {
+                  "__icon_query__": "wallet"
+                }
+              },
+              {
+                "title": "Good Health",
+                "description": "Employee wellness programs",
+                "icon": {
+                  "__icon_query__": "heart"
+                }
+              },
+              {
+                "title": "Quality Education",
+                "description": "Scholarships for students",
+                "icon": {
+                  "__icon_query__": "book"
+                }
+              },
+              {
+                "title": "Clean Energy",
+                "description": "100% renewable energy by 2030",
+                "icon": {
+                  "__icon_query__": "sun"
+                }
+              },
+              {
+                "title": "Climate Action",
+                "description": "Carbon neutral operations",
+                "icon": {
+                  "__icon_query__": "cloud"
+                }
+              },
+              {
+                "title": "Life on Land",
+                "description": "Biodiversity protection",
+                "icon": {
+                  "__icon_query__": "tree"
+                }
+              }
+            ],
             "minItems": 1,
-            "maxItems": 4,
+            "maxItems": 5,
             "type": "array",
             "items": {
               "type": "object",
               "properties": {
                 "title": {
                   "description": "Bullet title",
+                  "default": "Point",
                   "type": "string",
                   "minLength": 3,
                   "maxLength": 30
                 },
                 "description": {
                   "description": "Bullet description",
+                  "default": "Description text",
                   "type": "string",
                   "minLength": 10,
                   "maxLength": 150
@@ -348,10 +717,135 @@
                   "properties": {
                     "__icon_url__": {
                       "description": "Icon URL",
+                      "default": "",
                       "type": "string"
                     },
                     "__icon_query__": {
                       "description": "Icon search query",
+                      "default": "star",
+                      "type": "string",
+                      "minLength": 2,
+                      "maxLength": 20
+                    }
+                  },
+                  "required": [
+                    "__icon_url__",
+                    "__icon_query__"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "title",
+                "description"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "bg_decoration": {
+            "description": "Image with URL and prompt",
+            "default": {},
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Image generation prompt",
+                "default": "colorful abstract rainbow bar bottom",
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 100
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "sdg_title",
+          "sdg_intro",
+          "sdg_grid",
+          "bg_decoration"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "custom:title-bullets-image",
+      "name": "Title with Bullets and Image",
+      "description": "A two-column slide with title, bullet points on the left and an image on the right",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "description": "Main heading text. Max 8 words",
+            "default": "Key Features",
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 56
+          },
+          "subtitle": {
+            "description": "Descriptive text. Max 25 words",
+            "default": "Discover the powerful capabilities that set our solution apart.",
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 175
+          },
+          "features": {
+            "description": "List of bullet points with icons",
+            "default": [
+              {
+                "title": "Fast Performance",
+                "description": "Lightning quick response times"
+              },
+              {
+                "title": "Secure",
+                "description": "Enterprise-grade security built-in"
+              },
+              {
+                "title": "Scalable",
+                "description": "Grows with your business needs"
+              }
+            ],
+            "minItems": 1,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "description": "Bullet title",
+                  "default": "Point",
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 30
+                },
+                "description": {
+                  "description": "Bullet description",
+                  "default": "Description text",
+                  "type": "string",
+                  "minLength": 10,
+                  "maxLength": 150
+                },
+                "icon": {
+                  "type": "object",
+                  "properties": {
+                    "__icon_url__": {
+                      "description": "Icon URL",
+                      "default": "",
+                      "type": "string"
+                    },
+                    "__icon_query__": {
+                      "description": "Icon search query",
+                      "default": "star",
                       "type": "string",
                       "minLength": 2,
                       "maxLength": 20
@@ -373,15 +867,18 @@
           },
           "image": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "Modern technology illustration",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -399,6 +896,190 @@
           "subtitle",
           "features",
           "image"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "custom:tsmc-metrics-chart",
+      "name": "Tech Sustainability Report",
+      "description": "High-tech style layout focusing on key performance indicators and data visualization.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "description": "Main heading text. Max 10 words",
+            "default": "Heading Text",
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 70
+          },
+          "subtitle": {
+            "description": "Descriptive text. Max 30 words",
+            "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 210
+          },
+          "kpi_metrics": {
+            "description": "Key metrics to display",
+            "default": [
+              {
+                "value": "95%",
+                "label": "Water Recycling",
+                "description": "Process water recovery rate"
+              },
+              {
+                "value": "12%",
+                "label": "Energy Saving",
+                "description": "Reduction in power consumption"
+              },
+              {
+                "value": "0",
+                "label": "Accidents",
+                "description": "Major safety incidents"
+              }
+            ],
+            "minItems": 1,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "description": "Metric value",
+                  "default": "100",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10
+                },
+                "label": {
+                  "description": "Metric label",
+                  "default": "Label",
+                  "type": "string",
+                  "minLength": 2,
+                  "maxLength": 20
+                },
+                "description": {
+                  "description": "Metric description",
+                  "default": "",
+                  "type": "string",
+                  "maxLength": 100
+                }
+              },
+              "required": [
+                "value",
+                "label",
+                "description"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "performance_chart": {
+            "description": "Chart configuration",
+            "default": {},
+            "type": "object",
+            "properties": {
+              "title": {
+                "default": "Chart Title",
+                "type": "string"
+              },
+              "type": {
+                "default": "bar",
+                "type": "string",
+                "enum": [
+                  "bar",
+                  "line"
+                ]
+              },
+              "data": {
+                "default": [
+                  {
+                    "label": "A",
+                    "value": 60
+                  },
+                  {
+                    "label": "B",
+                    "value": 45
+                  },
+                  {
+                    "label": "C",
+                    "value": 80
+                  },
+                  {
+                    "label": "D",
+                    "value": 35
+                  }
+                ],
+                "minItems": 2,
+                "maxItems": 10,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "description": "Data label",
+                      "default": "A",
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 20
+                    },
+                    "value": {
+                      "description": "Data value",
+                      "default": 50,
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 10000
+                    }
+                  },
+                  "required": [
+                    "label",
+                    "value"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "title",
+              "type",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          "sidebar_bg": {
+            "description": "Image with URL and prompt",
+            "default": {},
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Image generation prompt",
+                "default": "abstract technology circuit board blue background",
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 100
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "title",
+          "subtitle",
+          "kpi_metrics",
+          "performance_chart",
+          "sidebar_bg"
         ],
         "additionalProperties": false
       }

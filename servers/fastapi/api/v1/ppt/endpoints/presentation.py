@@ -38,6 +38,8 @@ from services.documents_loader import DocumentsLoader
 from services.webhook_service import WebhookService
 from utils.get_layout_by_name import get_layout_by_name
 from services.image_generation_service import ImageGenerationService
+from utils.process_slides import process_slide_and_fetch_assets
+from utils.asset_directory_utils import get_images_directory
 from utils.dict_utils import deep_update
 from utils.export_utils import export_presentation
 from utils.llm_calls.generate_presentation_outlines import generate_ppt_outline
@@ -953,6 +955,26 @@ async def derive_presentation_from_existing_one(
     )
 
 
+def extract_defaults_from_schema(schema: dict) -> dict:
+    """從 JSON Schema 中遞迴提取預設值 (Recursively extract default values from JSON Schema)"""
+    defaults = {}
+    if "properties" in schema:
+        for key, prop in schema["properties"].items():
+            if "default" in prop:
+                # 如果有明確的 default，直接使用
+                defaults[key] = prop["default"]
+            elif prop.get("type") == "object":
+                # 如果是物件且沒有頂部 default，遞迴處理
+                sub_defaults = extract_defaults_from_schema(prop)
+                if sub_defaults:
+                    defaults[key] = sub_defaults
+            elif prop.get("type") == "array" and "items" in prop:
+                # 數組通常在頂層有 default，或者 items 內部有 default
+                # 這裡暫時只處理頂層 default (如 bullets 列表)
+                pass
+    return defaults
+
+
 class ImportPresentationResponse(BaseModel):
     """Response for import presentation endpoint"""
     presentation_id: uuid.UUID
@@ -986,6 +1008,7 @@ async def import_presentation(
         layout_id_to_index = {
             slide.id: index for index, slide in enumerate(layout_model.slides)
         }
+        print(f"DEBUG: Available Layout IDs for {request.template}: {list(layout_id_to_index.keys())}")
 
         # 驗證所有 slide 的 layout_id 都存在
         for i, slide_content in enumerate(request.slides):
@@ -1036,19 +1059,47 @@ async def import_presentation(
             layout_index = layout_id_to_index[slide_content.layout_id]
             slide_layout = layout_model.slides[layout_index]
 
+            # 1. 提取 Layout Schema 中的預設值
+            defaults = extract_defaults_from_schema(slide_layout.json_schema)
+            # 2. 將用戶提供的內容與預設值合併 (用戶內容優先)
+            # 我們先複製 defaults，然後用用戶提供的內容覆蓋它
+            merged_content = json.loads(json.dumps(defaults)) # 深度複製
+            final_content = deep_update(merged_content, slide_content.content)
+
             slide = SlideModel(
                 presentation=presentation_id,
                 layout_group=layout_model.name,
                 layout=slide_layout.id,
                 index=i,
                 speaker_note=slide_content.speaker_note,
-                content=slide_content.content,
+                content=final_content,
             )
             slides.append(slide)
 
         # 儲存到資料庫
         sql_session.add(presentation)
         sql_session.add_all(slides)
+        await sql_session.commit()
+
+        # 建立影像生成任務
+        image_generation_service = ImageGenerationService(get_images_directory())
+        asset_tasks = [
+            process_slide_and_fetch_assets(image_generation_service, slide)
+            for slide in slides
+        ]
+        
+        # 啟動並等待影像生成完成
+        generated_assets_list = await asyncio.gather(*asset_tasks)
+        generated_assets = []
+        for assets_list in generated_assets_list:
+            generated_assets.extend(assets_list)
+
+        # 儲存生成的影像資產，並再次提交以更新 Slide 中的 __image_url__
+        if generated_assets:
+            sql_session.add_all(generated_assets)
+        
+        # 再次更新 Slide (因為 process_slide_and_fetch_assets 會修改 slide.content)
+        # SQLAlchemy Session 會自動追蹤對象的變化
         await sql_session.commit()
 
         # 如果需要匯出

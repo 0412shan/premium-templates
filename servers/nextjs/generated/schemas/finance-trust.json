@@ -1,7 +1,955 @@
 {
   "name": "finance-trust",
-  "ordered": false,
+  "ordered": true,
   "slides": [
+    {
+      "id": "finance-trust:fin-cover",
+      "name": "01. Annual Report Cover",
+      "description": "Elegant serif cover with deep green.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "year": {
+            "default": "2024",
+            "type": "string"
+          },
+          "company": {
+            "default": "ROYAL TRUST BANK",
+            "type": "string"
+          },
+          "title": {
+            "default": "Integrated Annual Report",
+            "type": "string"
+          },
+          "theme": {
+            "default": "Resilience & Responsible Growth",
+            "type": "string"
+          },
+          "bg_image": {
+            "default": {
+              "__image_url__": "https://images.pexels.com/photos/3183183/pexels-photo-3183183.jpeg",
+              "__image_prompt__": "modern office skyscraper architecture"
+            },
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "URL",
+                "default": "https://images.pexels.com/photos/3183183/pexels-photo-3183183.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Prompt",
+                "default": "modern office skyscraper architecture",
+                "type": "string"
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "year",
+          "company",
+          "title",
+          "theme",
+          "bg_image"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "finance-trust:fin-highlights",
+      "name": "02. Financial Highlights",
+      "description": "Big numbers grid.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Performance at a Glance",
+            "type": "string"
+          },
+          "revenue": {
+            "default": "$12.5B",
+            "type": "string"
+          },
+          "net_profit": {
+            "default": "$3.2B",
+            "type": "string"
+          },
+          "assets": {
+            "default": "$450B",
+            "type": "string"
+          },
+          "roe": {
+            "default": "14.5%",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "revenue",
+          "net_profit",
+          "assets",
+          "roe"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "finance-trust:fin-letter",
+      "name": "03. Letter to Shareholders",
+      "description": "Two column text with signature.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "heading": {
+            "default": "A Year of Resilience",
+            "type": "string"
+          },
+          "p1": {
+            "default": "Despite global headwinds, Royal Trust Bank delivered record performance, driven by our disciplined risk management and strategic investments in digital transformation. We remain committed to creating long-term value for our shareholders.",
+            "type": "string"
+          },
+          "p2": {
+            "default": "Looking ahead, we are focusing on sustainable finance as a core growth pillar. Our goal is to mobilize $50 billion in green financing by 2030, supporting the transition to a low-carbon economy.",
+            "type": "string"
+          },
+          "signature": {
+            "default": "Arthur Sterling",
+            "type": "string"
+          },
+          "role": {
+            "default": "Chairman of the Board",
+            "type": "string"
+          }
+        },
+        "required": [
+          "heading",
+          "p1",
+          "p2",
+          "signature",
+          "role"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "finance-trust:fin-model",
+      "name": "04. Business Model",
+      "description": "Grid layout for value creation.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Our Business Model",
+            "type": "string"
+          },
+          "inputs": {
+            "default": [
+              "Financial Capital",
+              "Human Capital",
+              "Intellectual Capital"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "activities": {
+            "default": [
+              "Retail Banking",
+              "Wealth Management",
+              "Corporate Lending"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "outputs": {
+            "default": [
+              "Shareholder Returns",
+              "Customer Value",
+              "Community Impact"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "inputs",
+          "activities",
+          "outputs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "finance-trust:fin-green",
+      "name": "05. Green Financing",
+      "description": "Bar chart for sustainable assets.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Sustainable Finance Growth",
+            "type": "string"
+          },
+          "data": {
+            "default": [
+              {
+                "year": "2020",
+                "value": 5.2
+              },
+              {
+                "year": "2021",
+                "value": 8.5
+              },
+              {
+                "year": "2022",
+                "value": 12.1
+              },
+              {
+                "year": "2023",
+                "value": 18.4
+              },
+              {
+                "year": "2024",
+                "value": 25
+              }
+            ],
+            "minItems": 5,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "year": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "year",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "data"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "finance-trust:fin-portfolio",
+      "name": "06. Portfolio Allocation",
+      "description": "Pie chart for asset mix.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Asset Allocation Strategy",
+            "type": "string"
+          },
+          "data": {
+            "default": [
+              {
+                "name": "Fixed Income",
+                "value": 40,
+                "color": "#1e3a8a"
+              },
+              {
+                "name": "Equities",
+                "value": 30,
+                "color": "#064e3b"
+              },
+              {
+                "name": "Real Estate",
+                "value": 20,
+                "color": "#d4af37"
+              },
+              {
+                "name": "Alternatives",
+                "value": 10,
+                "color": "#9ca3af"
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                },
+                "color": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "value",
+                "color"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "data"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "finance-trust:fin-digital",
+      "name": "07. Digital Banking",
+      "description": "Split screen with phone mockup.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Digital First Experience",
+            "type": "string"
+          },
+          "stat_1": {
+            "default": "4.8M",
+            "type": "string"
+          },
+          "stat_1_label": {
+            "default": "Active Mobile Users",
+            "type": "string"
+          },
+          "stat_2": {
+            "default": "92%",
+            "type": "string"
+          },
+          "stat_2_label": {
+            "default": "Transactions Digital",
+            "type": "string"
+          },
+          "bg_image": {
+            "default": "https://images.pexels.com/photos/5061346/pexels-photo-5061346.jpeg",
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "title",
+          "stat_1",
+          "stat_1_label",
+          "stat_2",
+          "stat_2_label",
+          "bg_image"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "finance-trust:fin-risk",
+      "name": "08. Risk Framework",
+      "description": "Quadrants for risk types.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Risk Management Pillars",
+            "type": "string"
+          },
+          "q1": {
+            "default": "Credit Risk",
+            "type": "string"
+          },
+          "q1_desc": {
+            "default": "Maintaining high asset quality.",
+            "type": "string"
+          },
+          "q2": {
+            "default": "Market Risk",
+            "type": "string"
+          },
+          "q2_desc": {
+            "default": "Hedging volatility exposure.",
+            "type": "string"
+          },
+          "q3": {
+            "default": "Operational Risk",
+            "type": "string"
+          },
+          "q3_desc": {
+            "default": "Resilient systems & processes.",
+            "type": "string"
+          },
+          "q4": {
+            "default": "Compliance Risk",
+            "type": "string"
+          },
+          "q4_desc": {
+            "default": "Adhering to global regulation.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "q1",
+          "q1_desc",
+          "q2",
+          "q2_desc",
+          "q3",
+          "q3_desc",
+          "q4",
+          "q4_desc"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "finance-trust:fin-inclusion",
+      "name": "09. Financial Inclusion",
+      "description": "Photo with stats overlay.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Empowering Communities",
+            "type": "string"
+          },
+          "loans": {
+            "default": "$500M",
+            "type": "string"
+          },
+          "sme_support": {
+            "default": "50,000+",
+            "type": "string"
+          },
+          "bg_image": {
+            "default": "https://images.pexels.com/photos/3760069/pexels-photo-3760069.jpeg",
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "title",
+          "loans",
+          "sme_support",
+          "bg_image"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "finance-trust:fin-gov",
+      "name": "10. Corporate Governance",
+      "description": "Org chart style governance.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Governance Structure",
+            "type": "string"
+          },
+          "board": {
+            "default": "Board of Directors",
+            "type": "string"
+          },
+          "committees": {
+            "default": [
+              "Audit Committee",
+              "Risk Committee",
+              "ESG Committee"
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "exec": {
+            "default": "Executive Management",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "board",
+          "committees",
+          "exec"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "finance-trust:fin-tcfd",
+      "name": "11. TCFD Scenario Analysis",
+      "description": "Text table for climate scenarios.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Climate Risk Scenarios (TCFD)",
+            "type": "string"
+          },
+          "scenarios": {
+            "default": [
+              {
+                "name": "Orderly Transition",
+                "temp": "< 2°C",
+                "impact": "High transition risks, low physical risks. Carbon pricing increases."
+              },
+              {
+                "name": "Disorderly Transition",
+                "temp": "~ 2°C",
+                "impact": "Volatile policy changes. Asset stranding in fossil fuel sectors."
+              },
+              {
+                "name": "Hot House World",
+                "temp": "> 3°C",
+                "impact": "Severe physical risks. Supply chain disruptions and property damage."
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "default": "Scenario",
+                  "type": "string"
+                },
+                "temp": {
+                  "default": "1.5°C",
+                  "type": "string"
+                },
+                "impact": {
+                  "default": "Impact Description",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "temp",
+                "impact"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "scenarios"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "finance-trust:fin-security",
+      "name": "12. Data Privacy & Security",
+      "description": "Shield icon with key points.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Cybersecurity & Privacy",
+            "type": "string"
+          },
+          "points": {
+            "default": [
+              "Biometric Authentication",
+              "End-to-End Encryption",
+              "24/7 Threat Monitoring",
+              "Zero Trust Architecture"
+            ],
+            "minItems": 4,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "points"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "finance-trust:fin-talent",
+      "name": "13. Talent & Culture",
+      "description": "Stats for employee engagement.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Cultivating Talent",
+            "type": "string"
+          },
+          "stats": {
+            "default": [
+              {
+                "val": "85%",
+                "label": "Employee Engagement Score"
+              },
+              {
+                "val": "48%",
+                "label": "Women in Leadership"
+              },
+              {
+                "val": "$5M",
+                "label": "Training Investment"
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "val": {
+                  "default": "0",
+                  "type": "string"
+                },
+                "label": {
+                  "default": "Metric",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "val",
+                "label"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "stats"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "finance-trust:fin-nps",
+      "name": "14. Customer Satisfaction (NPS)",
+      "description": "NPS score visualization.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Customer Trust",
+            "type": "string"
+          },
+          "nps": {
+            "default": 45,
+            "type": "number"
+          },
+          "industry_avg": {
+            "default": 30,
+            "type": "number"
+          }
+        },
+        "required": [
+          "title",
+          "nps",
+          "industry_avg"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "finance-trust:fin-network",
+      "name": "15. Omnichannel Network",
+      "description": "Map and digital stats.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Serving Clients Everywhere",
+            "type": "string"
+          },
+          "branches": {
+            "default": "450+",
+            "type": "string"
+          },
+          "atms": {
+            "default": "1,200+",
+            "type": "string"
+          },
+          "digital_users": {
+            "default": "5M+",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "branches",
+          "atms",
+          "digital_users"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "finance-trust:fin-bonds",
+      "name": "16. Sustainability Bonds",
+      "description": "Use of proceeds breakdown.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Green Bond Allocation",
+            "type": "string"
+          },
+          "categories": {
+            "default": [
+              {
+                "cat": "Renewable Energy",
+                "amt": "$500M",
+                "color": "#064e3b"
+              },
+              {
+                "cat": "Green Buildings",
+                "amt": "$300M",
+                "color": "#1e3a8a"
+              },
+              {
+                "cat": "Clean Transportation",
+                "amt": "$200M",
+                "color": "#d4af37"
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "cat": {
+                  "default": "Category",
+                  "type": "string"
+                },
+                "amt": {
+                  "default": "$0M",
+                  "type": "string"
+                },
+                "color": {
+                  "default": "#10B981",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "cat",
+                "amt",
+                "color"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "categories"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "finance-trust:fin-compliance",
+      "name": "17. Compliance & AML",
+      "description": "Text list with checkmarks.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Compliance Excellence",
+            "type": "string"
+          },
+          "description": {
+            "default": "Upholding the highest standards of financial integrity.",
+            "type": "string"
+          },
+          "items": {
+            "default": [
+              "Advanced AML Transaction Monitoring",
+              "Global Sanctions Screening",
+              "KYC (Know Your Customer) Innovation"
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "description",
+          "items"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "finance-trust:fin-outlook",
+      "name": "18. Market Outlook",
+      "description": "Text and chart placeholder.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Economic Outlook",
+            "type": "string"
+          },
+          "forecast": {
+            "default": "We anticipate moderate growth in emerging markets, balanced by stabilizing interest rates in developed economies.",
+            "type": "string"
+          },
+          "gdp_growth": {
+            "default": "2.5%",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "forecast",
+          "gdp_growth"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "finance-trust:fin-dividends",
+      "name": "19. Dividend History",
+      "description": "Bar chart for shareholder returns.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Shareholder Returns",
+            "type": "string"
+          },
+          "data": {
+            "default": [
+              {
+                "year": "2019",
+                "dividend": 1.2
+              },
+              {
+                "year": "2020",
+                "dividend": 1.25
+              },
+              {
+                "year": "2021",
+                "dividend": 1.35
+              },
+              {
+                "year": "2022",
+                "dividend": 1.45
+              },
+              {
+                "year": "2023",
+                "dividend": 1.6
+              }
+            ],
+            "minItems": 5,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "year": {
+                  "type": "string"
+                },
+                "dividend": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "year",
+                "dividend"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "data"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "finance-trust:fin-back",
+      "name": "20. Back Cover IR",
+      "description": "Elegant contact info.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "company": {
+            "default": "Royal Trust Bank",
+            "type": "string"
+          },
+          "email": {
+            "default": "ir@royaltrust.com",
+            "type": "string"
+          },
+          "web": {
+            "default": "investors.royaltrust.com",
+            "type": "string"
+          }
+        },
+        "required": [
+          "company",
+          "email",
+          "web"
+        ],
+        "additionalProperties": false
+      }
+    },
     {
       "id": "finance-trust:annual-highlight",
       "name": "Financial Trust Highlight",
@@ -12,15 +960,18 @@
         "properties": {
           "header_image": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "happy family sunny park insurance warm lighting",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -34,15 +985,18 @@
           },
           "white_overlay": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "white gradient fade up",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -56,18 +1010,34 @@
           },
           "page_title": {
             "description": "Main heading text. Max 10 words",
+            "default": "Commitment to Care",
             "type": "string",
             "minLength": 5,
             "maxLength": 70
           },
           "intro_text": {
             "description": "Descriptive text. Max 50 words",
+            "default": "We provide comprehensive protection for what matters most to you.",
             "type": "string",
             "minLength": 10,
             "maxLength": 350
           },
           "highlights": {
             "description": "List of bullet points with icons",
+            "default": [
+              {
+                "title": "Customer First",
+                "description": "24/7 support line for all policy holders."
+              },
+              {
+                "title": "Rapid Claims",
+                "description": "Average claim processing time under 48 hours."
+              },
+              {
+                "title": "Community Support",
+                "description": "Investing 5% of profits into local development."
+              }
+            ],
             "minItems": 1,
             "maxItems": 5,
             "type": "array",
@@ -76,12 +1046,14 @@
               "properties": {
                 "title": {
                   "description": "Bullet title",
+                  "default": "Point",
                   "type": "string",
                   "minLength": 3,
                   "maxLength": 30
                 },
                 "description": {
                   "description": "Bullet description",
+                  "default": "Description text",
                   "type": "string",
                   "minLength": 10,
                   "maxLength": 150
@@ -91,10 +1063,12 @@
                   "properties": {
                     "__icon_url__": {
                       "description": "Icon URL",
+                      "default": "",
                       "type": "string"
                     },
                     "__icon_query__": {
                       "description": "Icon search query",
+                      "default": "star",
                       "type": "string",
                       "minLength": 2,
                       "maxLength": 20
@@ -116,9 +1090,15 @@
           },
           "financial_data": {
             "description": "Table data with headers and rows",
+            "default": {},
             "type": "object",
             "properties": {
               "headers": {
+                "default": [
+                  "Column 1",
+                  "Column 2",
+                  "Column 3"
+                ],
                 "minItems": 2,
                 "maxItems": 2,
                 "type": "array",
@@ -127,6 +1107,18 @@
                 }
               },
               "rows": {
+                "default": [
+                  [
+                    "Row 1 Col 1",
+                    "Row 1 Col 2",
+                    "Row 1 Col 3"
+                  ],
+                  [
+                    "Row 2 Col 1",
+                    "Row 2 Col 2",
+                    "Row 2 Col 3"
+                  ]
+                ],
                 "minItems": 1,
                 "maxItems": 4,
                 "type": "array",
@@ -146,15 +1138,18 @@
           },
           "orange_stripe": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "orange solid color",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -175,6 +1170,114 @@
           "highlights",
           "financial_data",
           "orange_stripe"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "finance-trust:cover",
+      "name": "Finance Cover Page",
+      "description": "Professional and warm cover page for financial reports.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "hero_cover": {
+            "description": "Image with URL and prompt",
+            "default": {},
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Image generation prompt",
+                "default": "warm sunlight office cityscape",
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 100
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          },
+          "brand_band": {
+            "description": "Image with URL and prompt",
+            "default": {},
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Image generation prompt",
+                "default": "soft beige texture paper",
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 100
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          },
+          "cover_title": {
+            "description": "Main heading text. Max 10 words",
+            "default": "2025 Annual Financial Report",
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 70
+          },
+          "cover_subtitle": {
+            "description": "Descriptive text. Max 50 words",
+            "default": "Building Trust, Delivering Value",
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 350
+          },
+          "company_logo_cover": {
+            "description": "Image with URL and prompt",
+            "default": {},
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Image generation prompt",
+                "default": "Professional business image",
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 100
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "hero_cover",
+          "brand_band",
+          "cover_title",
+          "cover_subtitle",
+          "company_logo_cover"
         ],
         "additionalProperties": false
       }

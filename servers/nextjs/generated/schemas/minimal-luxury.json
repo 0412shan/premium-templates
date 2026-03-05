@@ -3,6 +3,70 @@
   "ordered": false,
   "slides": [
     {
+      "id": "minimal-luxury:01_cover",
+      "name": "Editorial Cover",
+      "description": "Magazine style cover with large serif typography",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "hero": {
+            "description": "Image with URL and prompt",
+            "default": {},
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Image generation prompt",
+                "default": "high fashion model minimal background beige aesthetic studio lighting",
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 100
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          },
+          "brand": {
+            "description": "Main heading text. Max 10 words",
+            "default": "VOGUE",
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 70
+          },
+          "title": {
+            "description": "Main heading text. Max 10 words",
+            "default": "The Art of\nMinimalism",
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 70
+          },
+          "issue": {
+            "description": "Descriptive text. Max 50 words",
+            "default": "ISSUE 24 • SPRING 2024",
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 350
+          }
+        },
+        "required": [
+          "hero",
+          "brand",
+          "title",
+          "issue"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "minimal-luxury:02_gallery_text",
       "name": "Gallery Showcase",
       "description": "Vertical image strip with descriptive text",
@@ -12,15 +76,18 @@
         "properties": {
           "img1": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "minimalist interior design white room plant",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -34,15 +101,18 @@
           },
           "img2": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "abstract beige sculpture art detail",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -56,12 +126,14 @@
           },
           "head": {
             "description": "Main heading text. Max 10 words",
+            "default": "Curated Spaces",
             "type": "string",
             "minLength": 5,
             "maxLength": 70
           },
           "desc": {
             "description": "Descriptive text. Max 60 words",
+            "default": "We believe in the power of negative space. Less clutter means more clarity.",
             "type": "string",
             "minLength": 10,
             "maxLength": 420
@@ -72,6 +144,62 @@
           "img2",
           "head",
           "desc"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "minimal-luxury:03_quote_center",
+      "name": "Elegant Quote",
+      "description": "Centered serif quote with ample borders",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "quote": {
+            "description": "Main heading text. Max 10 words",
+            "default": "\"Simplicity is the ultimate sophistication.\"",
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 70
+          },
+          "author": {
+            "description": "Descriptive text. Max 50 words",
+            "default": "— Leonardo da Vinci",
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 350
+          },
+          "bg": {
+            "description": "Image with URL and prompt",
+            "default": {},
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Image generation prompt",
+                "default": "white marble texture subtle veins high resolution",
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 100
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "quote",
+          "author",
+          "bg"
         ],
         "additionalProperties": false
       }

@@ -1,7 +1,1453 @@
 {
   "name": "esg-full-report",
-  "ordered": false,
+  "ordered": true,
   "slides": [
+    {
+      "id": "esg-full-report:esg-cover",
+      "name": "01. ESG Global Cover",
+      "description": "Standard ESG report cover with blue theme.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "report_year": {
+            "default": "2024",
+            "type": "string"
+          },
+          "title": {
+            "default": "Sustainability Report",
+            "type": "string"
+          },
+          "subtitle": {
+            "default": "Commitment to a Better Future",
+            "type": "string"
+          },
+          "frameworks": {
+            "default": "GRI Standards / SASB / TCFD",
+            "type": "string"
+          },
+          "bg_image": {
+            "default": {
+              "__image_url__": "https://images.pexels.com/photos/1108572/pexels-photo-1108572.jpeg",
+              "__image_prompt__": "aerial view of green city architecture"
+            },
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "URL",
+                "default": "https://images.pexels.com/photos/1108572/pexels-photo-1108572.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Prompt",
+                "default": "aerial view of green city architecture",
+                "type": "string"
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "report_year",
+          "title",
+          "subtitle",
+          "frameworks",
+          "bg_image"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "esg-full-report:esg-scope",
+      "name": "02. About This Report",
+      "description": "Text-heavy page describing reporting scope.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "heading": {
+            "default": "About This Report",
+            "type": "string"
+          },
+          "period": {
+            "default": "January 1, 2023 to December 31, 2023",
+            "type": "string"
+          },
+          "scope": {
+            "default": "This report covers the activities of Global Corp and its subsidiaries worldwide.",
+            "type": "string"
+          },
+          "standards": {
+            "default": "Prepared in accordance with the GRI Standards: Core option.",
+            "type": "string"
+          },
+          "assurance": {
+            "default": "External assurance provided by SGS Taiwan Ltd.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "heading",
+          "period",
+          "scope",
+          "standards",
+          "assurance"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "esg-full-report:esg-stakeholder",
+      "name": "03. Stakeholder Engagement",
+      "description": "Table layout for stakeholders.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Stakeholder Engagement",
+            "type": "string"
+          },
+          "rows": {
+            "default": [
+              {
+                "stakeholder": "Employees",
+                "channel": "Town Halls, Intranet",
+                "concern": "Career Development, Safety"
+              },
+              {
+                "stakeholder": "Customers",
+                "channel": "Surveys, Service Hotline",
+                "concern": "Product Quality, Privacy"
+              },
+              {
+                "stakeholder": "Investors",
+                "channel": "Annual Meetings, Reports",
+                "concern": "Governance, Profitability"
+              },
+              {
+                "stakeholder": "Suppliers",
+                "channel": "Audits, Conferences",
+                "concern": "Fair Trade, Stability"
+              },
+              {
+                "stakeholder": "Community",
+                "channel": "Forums, Charity Events",
+                "concern": "Environmental Impact"
+              }
+            ],
+            "minItems": 5,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "stakeholder": {
+                  "default": "Group",
+                  "type": "string"
+                },
+                "channel": {
+                  "default": "Communication Channel",
+                  "type": "string"
+                },
+                "concern": {
+                  "default": "Key Concerns",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "stakeholder",
+                "channel",
+                "concern"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "rows"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "esg-full-report:esg-matrix",
+      "name": "04. Materiality Matrix",
+      "description": "Scatter plot for materiality analysis.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Materiality Matrix",
+            "type": "string"
+          },
+          "topics": {
+            "default": [
+              {
+                "topic": "Energy",
+                "impact_x": 8.5,
+                "impact_y": 9,
+                "category": "Environment"
+              },
+              {
+                "topic": "Climate",
+                "impact_x": 9.5,
+                "impact_y": 9.5,
+                "category": "Environment"
+              },
+              {
+                "topic": "Ethics",
+                "impact_x": 9,
+                "impact_y": 8.5,
+                "category": "Governance"
+              },
+              {
+                "topic": "Privacy",
+                "impact_x": 8,
+                "impact_y": 7.5,
+                "category": "Governance"
+              },
+              {
+                "topic": "Safety",
+                "impact_x": 7.5,
+                "impact_y": 8,
+                "category": "Social"
+              },
+              {
+                "topic": "Diversity",
+                "impact_x": 6.5,
+                "impact_y": 7,
+                "category": "Social"
+              }
+            ],
+            "minItems": 6,
+            "maxItems": 8,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "topic": {
+                  "default": "Topic Name",
+                  "type": "string"
+                },
+                "impact_x": {
+                  "default": 5,
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 10
+                },
+                "impact_y": {
+                  "default": 5,
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 10
+                },
+                "category": {
+                  "default": "Environment",
+                  "type": "string",
+                  "enum": [
+                    "Environment",
+                    "Social",
+                    "Governance"
+                  ]
+                }
+              },
+              "required": [
+                "topic",
+                "impact_x",
+                "impact_y",
+                "category"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "topics"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "esg-full-report:esg-sdgs",
+      "name": "05. SDGs Alignment",
+      "description": "Grid of connected UN Sustainable Development Goals.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "heading": {
+            "default": "Contribution to UN SDGs",
+            "type": "string"
+          },
+          "description": {
+            "default": "We have identified 6 priority goals where our business activities can make the most significant contribution.",
+            "type": "string"
+          },
+          "sdgs": {
+            "default": [
+              "03_Good_Health",
+              "05_Gender_Equality",
+              "07_Clean_Energy",
+              "08_Decent_Work",
+              "12_Consumption",
+              "13_Climate_Action"
+            ],
+            "minItems": 3,
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "heading",
+          "description",
+          "sdgs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "esg-full-report:esg-letter",
+      "name": "06. Message from Chairman",
+      "description": "Executive letter with formal layout.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Message from the Chairman",
+            "type": "string"
+          },
+          "paragraph1": {
+            "default": "Sustainability is not just a trend; it is the cornerstone of our long-term strategy. In 2023, we faced unprecedented challenges, yet we remained steadfast in our commitment to environmental stewardship and social responsibility...",
+            "type": "string",
+            "maxLength": 800
+          },
+          "paragraph2": {
+            "default": "Looking ahead, we are accelerating our transition to a low-carbon economy. We have set ambitious targets to reduce our Scope 1 and 2 emissions by 50% by 2030.",
+            "type": "string",
+            "maxLength": 800
+          },
+          "name": {
+            "default": "Robert H. Smith",
+            "type": "string"
+          },
+          "title_role": {
+            "default": "Chairman & CEO",
+            "type": "string"
+          },
+          "signature": {
+            "default": "Robert H. Smith",
+            "type": "string"
+          },
+          "image": {
+            "default": {
+              "__image_url__": "https://images.pexels.com/photos/3778603/pexels-photo-3778603.jpeg"
+            },
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "URL",
+                "default": "https://images.pexels.com/photos/3778603/pexels-photo-3778603.jpeg",
+                "type": "string",
+                "format": "uri"
+              }
+            },
+            "required": [
+              "__image_url__"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "title",
+          "paragraph1",
+          "paragraph2",
+          "name",
+          "title_role",
+          "signature",
+          "image"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "esg-full-report:esg-strategy",
+      "name": "07. ESG Strategy Framework",
+      "description": "Pillars style layout for strategy.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "vision": {
+            "default": "To be the global leader in sustainable innovation.",
+            "type": "string"
+          },
+          "pillars": {
+            "default": [
+              {
+                "title": "Environmental Stewardship",
+                "items": [
+                  "Carbon Neutrality",
+                  "Circular Economy",
+                  "Water Resilience"
+                ],
+                "color": "#00B8D9"
+              },
+              {
+                "title": "Social Inclusion",
+                "items": [
+                  "Diverse Workforce",
+                  "Community Care",
+                  "Human Rights"
+                ],
+                "color": "#FF5630"
+              },
+              {
+                "title": "Robust Governance",
+                "items": [
+                  "Ethical Business",
+                  "Risk Management",
+                  "Data Privacy"
+                ],
+                "color": "#36B37E"
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "default": "Pillar Name",
+                  "type": "string"
+                },
+                "items": {
+                  "default": [
+                    "Item 1",
+                    "Item 2",
+                    "Item 3"
+                  ],
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "color": {
+                  "default": "#0052CC",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title",
+                "items",
+                "color"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "vision",
+          "pillars"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "esg-full-report:esg-gov",
+      "name": "08. Governance Structure",
+      "description": "Hierarchical organizational chart.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Sustainability Governance Structure",
+            "type": "string"
+          },
+          "board_level": {
+            "default": "Board of Directors",
+            "type": "string"
+          },
+          "committee": {
+            "default": "ESG Committee",
+            "type": "string"
+          },
+          "working_group": {
+            "default": "Sustainability Office",
+            "type": "string"
+          },
+          "teams": {
+            "default": [
+              "Environmental Task Force",
+              "Social Responsibility Team",
+              "Corporate Governance Team",
+              "Supply Chain Management"
+            ],
+            "minItems": 4,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "board_level",
+          "committee",
+          "working_group",
+          "teams"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "esg-full-report:esg-value",
+      "name": "09. Value Creation Model",
+      "description": "Input-Output diagram for integrated reporting.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Value Creation Model",
+            "type": "string"
+          },
+          "inputs": {
+            "default": [
+              "Financial Capital",
+              "Human Capital",
+              "Natural Capital"
+            ],
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "outputs": {
+            "default": [
+              "Economic Value",
+              "Employee Growth",
+              "Environmental Protection"
+            ],
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "business_activities": {
+            "default": "R&D -> Manufacturing -> Sales -> Service",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "inputs",
+          "outputs",
+          "business_activities"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "esg-full-report:esg-kpi",
+      "name": "10. Key Performance Indicators",
+      "description": "Grid of big number cards.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "2023 Performance Highlights",
+            "type": "string"
+          },
+          "kpis": {
+            "default": [
+              {
+                "label": "GHG Emissions",
+                "value": "3,500",
+                "unit": "tCO2e",
+                "change": "-12%",
+                "color": "green"
+              },
+              {
+                "label": "Renewable Energy",
+                "value": "45",
+                "unit": "%",
+                "change": "+5%",
+                "color": "green"
+              },
+              {
+                "label": "Employee Turnover",
+                "value": "8.5",
+                "unit": "%",
+                "change": "-1.2%",
+                "color": "blue"
+              },
+              {
+                "label": "Training Hours",
+                "value": "42",
+                "unit": "hrs/emp",
+                "change": "+10%",
+                "color": "blue"
+              },
+              {
+                "label": "Board Diversity",
+                "value": "40",
+                "unit": "% Female",
+                "change": "+5%",
+                "color": "orange"
+              },
+              {
+                "label": "Suppliers Audited",
+                "value": "100",
+                "unit": "%",
+                "change": "0%",
+                "color": "orange"
+              }
+            ],
+            "minItems": 6,
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "default": "Metric",
+                  "type": "string"
+                },
+                "value": {
+                  "default": "0",
+                  "type": "string"
+                },
+                "unit": {
+                  "default": "-",
+                  "type": "string"
+                },
+                "change": {
+                  "default": "+0%",
+                  "type": "string"
+                },
+                "color": {
+                  "default": "blue",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "label",
+                "value",
+                "unit",
+                "change",
+                "color"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "kpis"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "esg-full-report:esg-tcfd",
+      "name": "11. TCFD Climate Risks",
+      "description": "Table for climate risks and financial impact.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Climate-Related Risks & Opportunities (TCFD)",
+            "type": "string"
+          },
+          "rows": {
+            "default": [
+              {
+                "type": "Transition (Policy)",
+                "risk": "Increased carbon pricing in key markets.",
+                "impact": "Higher operational costs ($5M/yr).",
+                "mitigation": "Invest in renewable energy and efficiency."
+              },
+              {
+                "type": "Transition (Market)",
+                "risk": "Shift in customer preference for green products.",
+                "impact": "Potential revenue loss if portfolio lags.",
+                "mitigation": "Accelerate R&D in eco-friendly products."
+              },
+              {
+                "type": "Physical (Acute)",
+                "risk": "Extreme weather events disrupting supply chain.",
+                "impact": "Production downtime, revenue risk.",
+                "mitigation": "Diversify suppliers, reinforce logistics."
+              },
+              {
+                "type": "Physical (Chronic)",
+                "risk": "Rising temperatures increasing cooling costs.",
+                "impact": "Increased energy OPEX.",
+                "mitigation": "Upgrade cooling systems, green building design."
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "default": "Physical / Transition",
+                  "type": "string"
+                },
+                "risk": {
+                  "default": "Risk Description",
+                  "type": "string"
+                },
+                "impact": {
+                  "default": "Financial Impact",
+                  "type": "string"
+                },
+                "mitigation": {
+                  "default": "Mitigation Strategy",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "risk",
+                "impact",
+                "mitigation"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "rows"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "esg-full-report:esg-ghg",
+      "name": "12. GHG Emissions",
+      "description": "Stacked bar chart for Scope 1, 2, 3.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Greenhouse Gas Emissions (ISO 14064-1)",
+            "type": "string"
+          },
+          "chart_data": {
+            "default": [
+              {
+                "year": "2019",
+                "scope1": 120,
+                "scope2": 80,
+                "scope3": 300
+              },
+              {
+                "year": "2020",
+                "scope1": 110,
+                "scope2": 75,
+                "scope3": 280
+              },
+              {
+                "year": "2021",
+                "scope1": 105,
+                "scope2": 60,
+                "scope3": 290
+              },
+              {
+                "year": "2022",
+                "scope1": 95,
+                "scope2": 50,
+                "scope3": 270
+              },
+              {
+                "year": "2023",
+                "scope1": 85,
+                "scope2": 30,
+                "scope3": 250
+              }
+            ],
+            "minItems": 5,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "year": {
+                  "type": "string"
+                },
+                "scope1": {
+                  "type": "number"
+                },
+                "scope2": {
+                  "type": "number"
+                },
+                "scope3": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "year",
+                "scope1",
+                "scope2",
+                "scope3"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "chart_data"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "esg-full-report:esg-energy",
+      "name": "13. Energy Management",
+      "description": "Dual axis chart: consumption vs intensity.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Energy Consumption & Intensity",
+            "type": "string"
+          },
+          "chart_data": {
+            "default": [
+              {
+                "year": "2019",
+                "consumption": 500,
+                "intensity": 1.2
+              },
+              {
+                "year": "2020",
+                "consumption": 480,
+                "intensity": 1.1
+              },
+              {
+                "year": "2021",
+                "consumption": 510,
+                "intensity": 1.05
+              },
+              {
+                "year": "2022",
+                "consumption": 470,
+                "intensity": 0.95
+              },
+              {
+                "year": "2023",
+                "consumption": 450,
+                "intensity": 0.85
+              }
+            ],
+            "minItems": 5,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "year": {
+                  "type": "string"
+                },
+                "consumption": {
+                  "type": "number"
+                },
+                "intensity": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "year",
+                "consumption",
+                "intensity"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "chart_data"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "esg-full-report:esg-water",
+      "name": "14. Water Management",
+      "description": "Pie chart for water withdrawal sources.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Water Withdrawal by Source",
+            "type": "string"
+          },
+          "chart_data": {
+            "default": [
+              {
+                "name": "Municipal Water",
+                "value": 65
+              },
+              {
+                "name": "Groundwater",
+                "value": 15
+              },
+              {
+                "name": "Rainwater",
+                "value": 10
+              },
+              {
+                "name": "Recycled Water",
+                "value": 10
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "name",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "chart_data"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "esg-full-report:esg-waste",
+      "name": "15. Waste Management",
+      "description": "Stacked bar for waste type and disposal.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Waste Generation & Recycling",
+            "type": "string"
+          },
+          "chart_data": {
+            "default": [
+              {
+                "year": "2019",
+                "recycling": 150,
+                "landfill": 80,
+                "incineration": 20
+              },
+              {
+                "year": "2020",
+                "recycling": 160,
+                "landfill": 70,
+                "incineration": 20
+              },
+              {
+                "year": "2021",
+                "recycling": 180,
+                "landfill": 50,
+                "incineration": 15
+              },
+              {
+                "year": "2022",
+                "recycling": 200,
+                "landfill": 30,
+                "incineration": 10
+              },
+              {
+                "year": "2023",
+                "recycling": 220,
+                "landfill": 10,
+                "incineration": 5
+              }
+            ],
+            "minItems": 5,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "year": {
+                  "type": "string"
+                },
+                "recycling": {
+                  "type": "number"
+                },
+                "landfill": {
+                  "type": "number"
+                },
+                "incineration": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "year",
+                "recycling",
+                "landfill",
+                "incineration"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "chart_data"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "esg-full-report:esg-supply",
+      "name": "16. Supply Chain Management",
+      "description": "Supplier audit statistics.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Sustainable Supply Chain",
+            "type": "string"
+          },
+          "description": {
+            "default": "We work closely with our partners to ensure responsible sourcing.",
+            "type": "string"
+          },
+          "stats": {
+            "default": [
+              {
+                "val": "100%",
+                "label": "Tier 1 Audited"
+              },
+              {
+                "val": "85%",
+                "label": "Conflict-Free Minerals"
+              },
+              {
+                "val": "300+",
+                "label": "Suppliers Trained"
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "val": {
+                  "default": "100%",
+                  "type": "string"
+                },
+                "label": {
+                  "default": "Tier 1 Suppliers Signed Code of Conduct",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "val",
+                "label"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "audit_results": {
+            "default": [
+              {
+                "category": "Labor Rights",
+                "pass_rate": "98%"
+              },
+              {
+                "category": "Health & Safety",
+                "pass_rate": "95%"
+              },
+              {
+                "category": "Environment",
+                "pass_rate": "92%"
+              },
+              {
+                "category": "Ethics",
+                "pass_rate": "99%"
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "category": {
+                  "default": "Labor Rights",
+                  "type": "string"
+                },
+                "pass_rate": {
+                  "default": "98%",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "category",
+                "pass_rate"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "description",
+          "stats",
+          "audit_results"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "esg-full-report:esg-human",
+      "name": "17. Human Capital Development",
+      "description": "Employee training and turnover stats.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Talent Attraction & Retention",
+            "type": "string"
+          },
+          "turnover_rate": {
+            "default": "8.5%",
+            "type": "string"
+          },
+          "training_hours": {
+            "default": "42.5",
+            "type": "string"
+          },
+          "programs": {
+            "default": [
+              "Global Leadership Program",
+              "Digital Upskilling Initiative",
+              "Mental Health & Wellbeing Support"
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "turnover_rate",
+          "training_hours",
+          "programs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "esg-full-report:esg-dei",
+      "name": "18. Diversity, Equity & Inclusion",
+      "description": "Charts for gender and diversity stats.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Diversity & Inclusion",
+            "type": "string"
+          },
+          "gender_data": {
+            "default": [
+              {
+                "name": "Male",
+                "value": 55
+              },
+              {
+                "name": "Female",
+                "value": 45
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "name",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "mgmt_gender_data": {
+            "default": [
+              {
+                "name": "Male",
+                "value": 65
+              },
+              {
+                "name": "Female",
+                "value": 35
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "name",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "gender_data",
+          "mgmt_gender_data"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "esg-full-report:esg-social",
+      "name": "19. Social Impact",
+      "description": "Community investment overview.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Community Investment",
+            "type": "string"
+          },
+          "total_investment": {
+            "default": "$2.5 Million",
+            "type": "string"
+          },
+          "volunteer_hours": {
+            "default": "5,000+ Hours",
+            "type": "string"
+          },
+          "projects": {
+            "default": [
+              {
+                "name": "STEM Education",
+                "desc": "Supporting 50 schools with coding kits.",
+                "image": "https://images.pexels.com/photos/6646917/pexels-photo-6646917.jpeg"
+              },
+              {
+                "name": "Local Reforestation",
+                "desc": "Planted 10,000 trees in urban areas.",
+                "image": "https://images.pexels.com/photos/1072824/pexels-photo-1072824.jpeg"
+              },
+              {
+                "name": "Food Bank Support",
+                "desc": "Provided 100k meals to families.",
+                "image": "https://images.pexels.com/photos/6994963/pexels-photo-6994963.jpeg"
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "default": "Project Name",
+                  "type": "string"
+                },
+                "desc": {
+                  "default": "Description",
+                  "type": "string"
+                },
+                "image": {
+                  "default": "https://images.pexels.com/photos/6646917/pexels-photo-6646917.jpeg",
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "name",
+                "desc",
+                "image"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "total_investment",
+          "volunteer_hours",
+          "projects"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "esg-full-report:esg-index",
+      "name": "20. GRI Content Index",
+      "description": "GRI Table layout.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "GRI Content Index",
+            "type": "string"
+          },
+          "rows": {
+            "default": [
+              {
+                "gri": "GRI 2-1",
+                "desc": "Organizational details",
+                "page": "p. 5",
+                "omission": "-"
+              },
+              {
+                "gri": "GRI 2-6",
+                "desc": "Activities, value chain",
+                "page": "p. 9",
+                "omission": "-"
+              },
+              {
+                "gri": "GRI 2-7",
+                "desc": "Employees",
+                "page": "p. 17",
+                "omission": "-"
+              },
+              {
+                "gri": "GRI 2-9",
+                "desc": "Governance structure",
+                "page": "p. 8",
+                "omission": "-"
+              },
+              {
+                "gri": "GRI 2-22",
+                "desc": "Statement on sustainability",
+                "page": "p. 6",
+                "omission": "-"
+              },
+              {
+                "gri": "GRI 3-1",
+                "desc": "Process to determine material topics",
+                "page": "p. 4",
+                "omission": "-"
+              },
+              {
+                "gri": "GRI 305-1",
+                "desc": "Direct (Scope 1) GHG emissions",
+                "page": "p. 12",
+                "omission": "-"
+              },
+              {
+                "gri": "GRI 305-2",
+                "desc": "Energy indirect (Scope 2) GHG emissions",
+                "page": "p. 12",
+                "omission": "-"
+              }
+            ],
+            "minItems": 8,
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "gri": {
+                  "default": "GRI 2-1",
+                  "type": "string"
+                },
+                "desc": {
+                  "default": "Organizational details",
+                  "type": "string"
+                },
+                "page": {
+                  "default": "p. 5",
+                  "type": "string"
+                },
+                "omission": {
+                  "default": "-",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "gri",
+                "desc",
+                "page",
+                "omission"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "rows"
+        ],
+        "additionalProperties": false
+      }
+    },
     {
       "id": "esg-full-report:back-cover",
       "name": "6. Contact / Back Cover",
@@ -12,15 +1458,18 @@
         "properties": {
           "logo_white": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "white simple company logo icon vector",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -34,18 +1483,21 @@
           },
           "thank_you": {
             "description": "Main heading text. Max 10 words",
+            "default": "Thank You",
             "type": "string",
             "minLength": 5,
             "maxLength": 70
           },
           "contact_info": {
             "description": "Descriptive text. Max 50 words",
+            "default": "Headquarters: 123 Sustainability Ave | Email: contact@example.com | Website: example-corp.com",
             "type": "string",
             "minLength": 10,
             "maxLength": 350
           },
           "disclaimer": {
             "description": "Descriptive text. Max 50 words",
+            "default": "© 2024 Example Corp. All rights reserved.",
             "type": "string",
             "minLength": 10,
             "maxLength": 350
@@ -70,15 +1522,18 @@
         "properties": {
           "bg_image": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "sustainable city green technology sunlight eco-friendly architecture",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -91,22 +1546,25 @@
             "additionalProperties": false
           },
           "report_title": {
-            "description": "Main heading text. Max 10 words",
+            "description": "Main heading text. Max 15 words",
+            "default": "2024 Sustainability Report",
             "type": "string",
             "minLength": 5,
-            "maxLength": 70
+            "maxLength": 105
           },
           "subtitle": {
-            "description": "Descriptive text. Max 50 words",
+            "description": "Descriptive text. Max 25 words",
+            "default": "Creating a Sustainable Future Together",
             "type": "string",
             "minLength": 10,
-            "maxLength": 350
+            "maxLength": 175
           },
           "company_name": {
-            "description": "Descriptive text. Max 50 words",
+            "description": "Descriptive text. Max 10 words",
+            "default": "Example Corp Ltd.",
             "type": "string",
             "minLength": 10,
-            "maxLength": 350
+            "maxLength": 70
           }
         },
         "required": [
@@ -128,21 +1586,29 @@
         "properties": {
           "chart_title": {
             "description": "Main heading text. Max 10 words",
+            "default": "Greenhouse Gas Emissions",
             "type": "string",
             "minLength": 5,
             "maxLength": 70
           },
           "chart_desc": {
             "description": "Descriptive text. Max 50 words",
+            "default": "Our Scope 1 and Scope 2 emissions have decreased significantly due to renewable energy adoption.",
             "type": "string",
             "minLength": 10,
             "maxLength": 350
           },
           "ghg_chart": {
             "description": "Chart configuration",
+            "default": {},
             "type": "object",
             "properties": {
+              "title": {
+                "default": "Emissions (tCO2e)",
+                "type": "string"
+              },
               "type": {
+                "default": "line",
                 "type": "string",
                 "enum": [
                   "line",
@@ -150,6 +1616,24 @@
                 ]
               },
               "data": {
+                "default": [
+                  {
+                    "label": "2020",
+                    "value": 1200
+                  },
+                  {
+                    "label": "2021",
+                    "value": 1100
+                  },
+                  {
+                    "label": "2022",
+                    "value": 950
+                  },
+                  {
+                    "label": "2023",
+                    "value": 800
+                  }
+                ],
                 "minItems": 2,
                 "maxItems": 10,
                 "type": "array",
@@ -158,15 +1642,17 @@
                   "properties": {
                     "label": {
                       "description": "Data label",
+                      "default": "A",
                       "type": "string",
                       "minLength": 1,
                       "maxLength": 20
                     },
                     "value": {
                       "description": "Data value",
+                      "default": 50,
                       "type": "number",
                       "minimum": 0,
-                      "maximum": 1000
+                      "maximum": 10000
                     }
                   },
                   "required": [
@@ -178,6 +1664,7 @@
               }
             },
             "required": [
+              "title",
               "type",
               "data"
             ],
@@ -202,15 +1689,22 @@
         "properties": {
           "appendix_title": {
             "description": "Main heading text. Max 10 words",
+            "default": "GRI Content Index",
             "type": "string",
             "minLength": 5,
             "maxLength": 70
           },
           "gri_table": {
             "description": "Table data with headers and rows",
+            "default": {},
             "type": "object",
             "properties": {
               "headers": {
+                "default": [
+                  "Column 1",
+                  "Column 2",
+                  "Column 3"
+                ],
                 "minItems": 2,
                 "maxItems": 3,
                 "type": "array",
@@ -219,6 +1713,18 @@
                 }
               },
               "rows": {
+                "default": [
+                  [
+                    "Row 1 Col 1",
+                    "Row 1 Col 2",
+                    "Row 1 Col 3"
+                  ],
+                  [
+                    "Row 2 Col 1",
+                    "Row 2 Col 2",
+                    "Row 2 Col 3"
+                  ]
+                ],
                 "minItems": 1,
                 "maxItems": 10,
                 "type": "array",
@@ -254,12 +1760,30 @@
         "properties": {
           "section_title": {
             "description": "Main heading text. Max 10 words",
+            "default": "Key Achievements",
             "type": "string",
             "minLength": 5,
             "maxLength": 70
           },
           "kpis": {
             "description": "Key metrics to display",
+            "default": [
+              {
+                "value": "30%",
+                "label": "Carbon Reduction",
+                "description": "Compared to 2023 baseline"
+              },
+              {
+                "value": "$5M",
+                "label": "Community Investment",
+                "description": "Donated to local charities"
+              },
+              {
+                "value": "45%",
+                "label": "Female Leadership",
+                "description": "Board of Directors diversity"
+              }
+            ],
             "minItems": 1,
             "maxItems": 4,
             "type": "array",
@@ -268,18 +1792,21 @@
               "properties": {
                 "value": {
                   "description": "Metric value",
+                  "default": "100",
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 10
                 },
                 "label": {
                   "description": "Metric label",
+                  "default": "Label",
                   "type": "string",
                   "minLength": 2,
                   "maxLength": 20
                 },
                 "description": {
                   "description": "Metric description",
+                  "default": "",
                   "type": "string",
                   "maxLength": 100
                 }
@@ -310,21 +1837,66 @@
         "properties": {
           "matrix_title": {
             "description": "Main heading text. Max 10 words",
+            "default": "Materiality Matrix",
             "type": "string",
             "minLength": 5,
             "maxLength": 70
           },
           "materiality_chart": {
             "description": "Chart configuration",
+            "default": {},
             "type": "object",
             "properties": {
+              "title": {
+                "default": "Stakeholder Importance vs Business Impact",
+                "type": "string"
+              },
               "type": {
+                "default": "scatter",
                 "type": "string",
                 "enum": [
                   "scatter"
                 ]
               },
               "data": {
+                "default": [
+                  {
+                    "label": "Climate Change",
+                    "x": 90,
+                    "y": 95,
+                    "z": 10
+                  },
+                  {
+                    "label": "Data Privacy",
+                    "x": 85,
+                    "y": 80,
+                    "z": 8
+                  },
+                  {
+                    "label": "Ethics",
+                    "x": 80,
+                    "y": 90,
+                    "z": 9
+                  },
+                  {
+                    "label": "Diversity",
+                    "x": 70,
+                    "y": 75,
+                    "z": 7
+                  },
+                  {
+                    "label": "Water Mgmt",
+                    "x": 60,
+                    "y": 85,
+                    "z": 8
+                  },
+                  {
+                    "label": "Supply Chain",
+                    "x": 75,
+                    "y": 70,
+                    "z": 6
+                  }
+                ],
                 "minItems": 2,
                 "maxItems": 10,
                 "type": "array",
@@ -333,15 +1905,17 @@
                   "properties": {
                     "label": {
                       "description": "Data label",
+                      "default": "A",
                       "type": "string",
                       "minLength": 1,
                       "maxLength": 20
                     },
                     "value": {
                       "description": "Data value",
+                      "default": 50,
                       "type": "number",
                       "minimum": 0,
-                      "maximum": 1000
+                      "maximum": 10000
                     }
                   },
                   "required": [
@@ -353,6 +1927,7 @@
               }
             },
             "required": [
+              "title",
               "type",
               "data"
             ],
@@ -376,21 +1951,25 @@
         "properties": {
           "social_title": {
             "description": "Main heading text. Max 10 words",
+            "default": "Community Engagement",
             "type": "string",
             "minLength": 5,
             "maxLength": 70
           },
           "event_photo": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "volunteers planting trees community service happy diverse group",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -404,6 +1983,20 @@
           },
           "initiatives": {
             "description": "List of bullet points",
+            "default": [
+              {
+                "title": "Volunteer Day",
+                "description": "500 employee hours contributed."
+              },
+              {
+                "title": "Education Fund",
+                "description": "Scholarships for 50 students."
+              },
+              {
+                "title": "Local Sourcing",
+                "description": "Partnered with 20 local farms."
+              }
+            ],
             "minItems": 1,
             "maxItems": 5,
             "type": "array",
@@ -412,12 +2005,14 @@
               "properties": {
                 "title": {
                   "description": "Bullet title",
+                  "default": "Point",
                   "type": "string",
                   "minLength": 3,
                   "maxLength": 30
                 },
                 "description": {
                   "description": "Bullet description",
+                  "default": "Description text",
                   "type": "string",
                   "minLength": 10,
                   "maxLength": 150
@@ -449,18 +2044,57 @@
         "properties": {
           "toc_title": {
             "description": "Main heading text. Max 10 words",
+            "default": "AGENDA",
             "type": "string",
             "minLength": 5,
             "maxLength": 70
           },
           "toc_subtitle": {
-            "description": "Descriptive text. Max 50 words",
+            "description": "Descriptive text. Max 30 words",
+            "default": "Overview of our 2024 sustainability journey.",
             "type": "string",
             "minLength": 10,
-            "maxLength": 350
+            "maxLength": 210
           },
           "chapters": {
             "description": "List of bullet points with icons",
+            "default": [
+              {
+                "title": "01. Introduction",
+                "description": "Message from CEO & About Us",
+                "icon": {
+                  "__icon_query__": "info"
+                }
+              },
+              {
+                "title": "02. Environmental",
+                "description": "Climate Action & Resource Management",
+                "icon": {
+                  "__icon_query__": "leaf"
+                }
+              },
+              {
+                "title": "03. Social",
+                "description": "Human Capital & Community Engagement",
+                "icon": {
+                  "__icon_query__": "users"
+                }
+              },
+              {
+                "title": "04. Governance",
+                "description": "Ethics, Compliance & Risk Management",
+                "icon": {
+                  "__icon_query__": "shield"
+                }
+              },
+              {
+                "title": "05. Appendix",
+                "description": "GRI Content Index & SASB Tables",
+                "icon": {
+                  "__icon_query__": "list"
+                }
+              }
+            ],
             "minItems": 1,
             "maxItems": 5,
             "type": "array",
@@ -469,12 +2103,14 @@
               "properties": {
                 "title": {
                   "description": "Bullet title",
+                  "default": "Point",
                   "type": "string",
                   "minLength": 3,
                   "maxLength": 30
                 },
                 "description": {
                   "description": "Bullet description",
+                  "default": "Description text",
                   "type": "string",
                   "minLength": 10,
                   "maxLength": 150
@@ -484,10 +2120,12 @@
                   "properties": {
                     "__icon_url__": {
                       "description": "Icon URL",
+                      "default": "",
                       "type": "string"
                     },
                     "__icon_query__": {
                       "description": "Icon search query",
+                      "default": "star",
                       "type": "string",
                       "minLength": 2,
                       "maxLength": 20

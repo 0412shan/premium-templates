@@ -28,10 +28,7 @@ export const Schema = z.object({
     __image_prompt__: z.string().min(10).max(100).default("abstract circuit board technology blue dark background").meta({
       description: "Image generation prompt",
     }),
-  }).default({
-    __image_url__: "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
-    __image_prompt__: "abstract circuit board technology blue dark background"
-  }).meta({
+  }).default({}).meta({
     description: "Image with URL and prompt",
   }),
 
@@ -48,25 +45,13 @@ export const Schema = z.object({
   }),
 
   growth_chart: z.object({
-    type: z.enum(["bar", "line"]).default("bar"),
+    title: z.string().optional().default("Chart Title"),
+    type: z.enum(["bar","line"]).default("bar"),
     data: z.array(z.object({
       label: z.string().min(1).max(20).default("A").meta({ description: "Data label" }),
-      value: z.number().min(0).max(1000).default(50).meta({ description: "Data value" }),
-    })).min(2).max(10).default([
-      { label: "A", value: 60 },
-      { label: "B", value: 45 },
-      { label: "C", value: 80 },
-      { label: "D", value: 35 },
-    ]),
-  }).default({
-    type: "bar",
-    data: [
-      { label: "A", value: 60 },
-      { label: "B", value: 45 },
-      { label: "C", value: 80 },
-      { label: "D", value: 35 },
-    ]
-  }).meta({
+      value: z.number().min(0).max(10000).default(50).meta({ description: "Data value" }),
+    })).min(2).max(10).default([{"label":"A","value":60},{"label":"B","value":45},{"label":"C","value":80},{"label":"D","value":35}]),
+  }).default({}).meta({
     description: "Chart configuration",
   }),
 
@@ -74,7 +59,7 @@ export const Schema = z.object({
     value: z.string().min(1).max(10).default("100").meta({ description: "Metric value" }),
     label: z.string().min(2).max(20).default("Label").meta({ description: "Metric label" }),
     description: z.string().max(100).default("").meta({ description: "Metric description" }),
-  })).min(1).max(3).default([{ "value": "25%", "label": "Energy Efficiency", "description": "YoY Improvement" }, { "value": "100%", "label": "Renewable Energy", "description": "Target by 2030" }, { "value": "0", "label": "Incidents", "description": "Safety First" }]).meta({
+  })).min(1).max(3).default([{"value":"25%","label":"Energy Efficiency","description":"YoY Improvement"},{"value":"100%","label":"Renewable Energy","description":"Target by 2030"},{"value":"0","label":"Incidents","description":"Safety First"}]).meta({
     description: "Key metrics to display",
   }),
 
@@ -85,10 +70,7 @@ export const Schema = z.object({
     __image_prompt__: z.string().min(10).max(100).default("red square logo geometric").meta({
       description: "Image generation prompt",
     }),
-  }).default({
-    __image_url__: "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
-    __image_prompt__: "red square logo geometric"
-  }).meta({
+  }).default({}).meta({
     description: "Image with URL and prompt",
   }),
 })
@@ -100,6 +82,13 @@ interface SlideLayoutProps {
 }
 
 const DynamicSlideLayout: React.FC<SlideLayoutProps> = ({ data }) => {
+  const localStyles = {
+    fontFamily: "var(--heading-font-family, Inter)",
+    backgroundColor: '#FFFFFF',
+    '--primary-accent-color': '#9333ea',
+    '--card-background-color': '#FFFFFF',
+  } as React.CSSProperties;
+
   return (
     <>
       <link
@@ -108,14 +97,11 @@ const DynamicSlideLayout: React.FC<SlideLayoutProps> = ({ data }) => {
       />
       <div
         className="w-full rounded-sm max-w-[1280px] shadow-lg max-h-[720px] aspect-video relative z-20 mx-auto overflow-hidden"
-        style={{
-          fontFamily: "var(--heading-font-family, Inter)",
-          backgroundColor: 'var(--card-background-color, #FFFFFF)',
-        }}
+        style={localStyles}
       >
         <div className="relative w-full h-full">
-          <div style={{ position: 'absolute', left: '0%', top: '0%', width: '30%', height: '100%', zIndex: 0 }}>
-            <div className="w-full h-full overflow-hidden" style={{ backgroundColor: 'var(--tertiary-accent-color, #E5E7EB)' }}>
+          <div style={{ position: 'absolute', left: '0%', top: '0%', width: '30%', height: '100%', zIndex: 0, opacity: 0.9 }}>
+            <div className="w-full h-full overflow-hidden" style={{ backgroundColor: 'var(--tertiary-accent-color, #E5E7EB)', borderRadius: '0px' }}>
               {data?.sidebar_bg?.__image_url__ && (
                 <img
                   src={data.sidebar_bg.__image_url__}
@@ -134,7 +120,7 @@ const DynamicSlideLayout: React.FC<SlideLayoutProps> = ({ data }) => {
           </div>
 
           <div style={{ position: 'absolute', left: '2%', top: '15%', width: '26%', height: '60%', zIndex: 10 }}>
-            <p className="text-lg leading-relaxed" style={{ color: 'var(--text-body-color, #6B7280)' }}>
+            <p className="text-lg leading-relaxed" style={{ color: 'var(--text-body-color, #6B7280)', textAlign: 'left' }}>
               {data?.sidebar_text || "Driving the future of technology through advanced manufacturing processes."}
             </p>
           </div>
@@ -148,7 +134,7 @@ const DynamicSlideLayout: React.FC<SlideLayoutProps> = ({ data }) => {
           <div style={{ position: 'absolute', left: '35%', top: '25%', width: '60%', height: '45%', zIndex: 1 }}>
             <div className="w-full h-64">
               <ResponsiveContainer width="100%" height="100%">
-                {(data?.growth_chart?.type as string) === 'pie' ? (
+                {data?.growth_chart?.type === 'pie' ? (
                   <PieChart>
                     <Pie data={data?.growth_chart?.data || []} dataKey="value" nameKey="label" cx="50%" cy="50%" outerRadius={80} label>
                       {(data?.growth_chart?.data || []).map((_, i) => (
@@ -158,7 +144,7 @@ const DynamicSlideLayout: React.FC<SlideLayoutProps> = ({ data }) => {
                     <Tooltip />
                     <Legend />
                   </PieChart>
-                ) : (data?.growth_chart?.type as string) === 'line' ? (
+                ) : data?.growth_chart?.type === 'line' ? (
                   <LineChart data={data?.growth_chart?.data || []}>
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="label" />
@@ -200,7 +186,7 @@ const DynamicSlideLayout: React.FC<SlideLayoutProps> = ({ data }) => {
           </div>
 
           <div style={{ position: 'absolute', left: '90%', top: '2%', width: '8%', height: '8%', zIndex: 5 }}>
-            <div className="w-full h-full overflow-hidden" style={{ backgroundColor: 'var(--tertiary-accent-color, #E5E7EB)' }}>
+            <div className="w-full h-full overflow-hidden" style={{ backgroundColor: 'var(--tertiary-accent-color, #E5E7EB)', borderRadius: '0px' }}>
               {data?.logo_accent?.__image_url__ && (
                 <img
                   src={data.logo_accent.__image_url__}

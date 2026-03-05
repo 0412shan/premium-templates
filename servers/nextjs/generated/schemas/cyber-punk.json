@@ -12,15 +12,18 @@
         "properties": {
           "bg": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "cyberpunk city street rain neon lights pink blue dark futuristic",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -34,18 +37,21 @@
           },
           "title": {
             "description": "Main heading text. Max 10 words",
+            "default": "FUTURE TECH 2077",
             "type": "string",
             "minLength": 5,
             "maxLength": 70
           },
           "subtitle": {
             "description": "Descriptive text. Max 15 words",
+            "default": "The next generation of digital evolution",
             "type": "string",
             "minLength": 10,
             "maxLength": 105
           },
           "tag": {
             "description": "Descriptive text. Max 50 words",
+            "default": "SYSTEM_READY",
             "type": "string",
             "minLength": 10,
             "maxLength": 350
@@ -70,15 +76,22 @@
         "properties": {
           "title": {
             "description": "Main heading text. Max 10 words",
+            "default": "CORE MODULES",
             "type": "string",
             "minLength": 5,
             "maxLength": 70
           },
           "specs": {
             "description": "Table data with headers and rows",
+            "default": {},
             "type": "object",
             "properties": {
               "headers": {
+                "default": [
+                  "Column 1",
+                  "Column 2",
+                  "Column 3"
+                ],
                 "minItems": 2,
                 "maxItems": 2,
                 "type": "array",
@@ -87,6 +100,18 @@
                 }
               },
               "rows": {
+                "default": [
+                  [
+                    "Row 1 Col 1",
+                    "Row 1 Col 2",
+                    "Row 1 Col 3"
+                  ],
+                  [
+                    "Row 2 Col 1",
+                    "Row 2 Col 2",
+                    "Row 2 Col 3"
+                  ]
+                ],
                 "minItems": 1,
                 "maxItems": 5,
                 "type": "array",
@@ -106,15 +131,18 @@
           },
           "hero": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "holographic user interface 3d visualization blue wireframe",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -131,6 +159,182 @@
           "title",
           "specs",
           "hero"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "cyber-punk:03_data_stream",
+      "name": "Data Stream Analysis",
+      "description": "Complex chart layout with code aesthetic",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "description": "Main heading text. Max 10 words",
+            "default": "NETWORK TRAFFIC",
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 70
+          },
+          "main_chart": {
+            "description": "Chart configuration",
+            "default": {},
+            "type": "object",
+            "properties": {
+              "title": {
+                "default": "Chart Title",
+                "type": "string"
+              },
+              "type": {
+                "default": "area",
+                "type": "string",
+                "enum": [
+                  "area",
+                  "line"
+                ]
+              },
+              "data": {
+                "default": [
+                  {
+                    "label": "A",
+                    "value": 60
+                  },
+                  {
+                    "label": "B",
+                    "value": 45
+                  },
+                  {
+                    "label": "C",
+                    "value": 80
+                  },
+                  {
+                    "label": "D",
+                    "value": 35
+                  }
+                ],
+                "minItems": 2,
+                "maxItems": 10,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "description": "Data label",
+                      "default": "A",
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 20
+                    },
+                    "value": {
+                      "description": "Data value",
+                      "default": 50,
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 10000
+                    }
+                  },
+                  "required": [
+                    "label",
+                    "value"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "title",
+              "type",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          "sub_chart": {
+            "description": "Chart configuration",
+            "default": {},
+            "type": "object",
+            "properties": {
+              "title": {
+                "default": "Chart Title",
+                "type": "string"
+              },
+              "type": {
+                "default": "radar",
+                "type": "string",
+                "enum": [
+                  "pie",
+                  "radar"
+                ]
+              },
+              "data": {
+                "default": [
+                  {
+                    "label": "A",
+                    "value": 60
+                  },
+                  {
+                    "label": "B",
+                    "value": 45
+                  },
+                  {
+                    "label": "C",
+                    "value": 80
+                  },
+                  {
+                    "label": "D",
+                    "value": 35
+                  }
+                ],
+                "minItems": 2,
+                "maxItems": 10,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "description": "Data label",
+                      "default": "A",
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 20
+                    },
+                    "value": {
+                      "description": "Data value",
+                      "default": 50,
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 10000
+                    }
+                  },
+                  "required": [
+                    "label",
+                    "value"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "title",
+              "type",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          "code_log": {
+            "description": "Descriptive text. Max 100 words",
+            "default": "> INITIALIZING SEQUENCE...\n> DATA PACKET RECEIVED\n> OPTIMIZATION COMPLETE",
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 700
+          }
+        },
+        "required": [
+          "title",
+          "main_chart",
+          "sub_chart",
+          "code_log"
         ],
         "additionalProperties": false
       }

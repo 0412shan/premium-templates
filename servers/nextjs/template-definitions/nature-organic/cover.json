@@ -33,6 +33,7 @@
                 "level": 1,
                 "align": "center",
                 "zIndex": 10,
+                "maxWords": 10,
                 "defaultValue": "Harmony with Nature"
             },
             {
@@ -46,6 +47,8 @@
                 ],
                 "align": "center",
                 "zIndex": 10,
+                "maxWords": 15,
+                "overflow": "shrink",
                 "defaultValue": "2024 CSR Report"
             }
         ]

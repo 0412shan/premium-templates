@@ -1,0 +1,500 @@
+{
+  "name": "creative-vibrant",
+  "ordered": true,
+  "slides": [
+    {
+      "id": "creative-vibrant:vibrant-cover",
+      "name": "01. Vibrant Cover",
+      "description": "Bold typographic cover with collage elements.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "year": {
+            "default": "2024",
+            "type": "string"
+          },
+          "title": {
+            "default": "IMPACT REPORT",
+            "type": "string"
+          },
+          "subtitle": {
+            "default": "Unleashing Creativity for Good.",
+            "type": "string"
+          },
+          "hero_image": {
+            "default": {
+              "__image_url__": "https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg",
+              "__image_prompt__": "diverse group of people laughing colorful"
+            },
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "URL",
+                "default": "https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Prompt",
+                "default": "diverse group of people laughing colorful",
+                "type": "string"
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "year",
+          "title",
+          "subtitle",
+          "hero_image"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "creative-vibrant:vibrant-toc",
+      "name": "02. Vibrant Map TOC",
+      "description": "Visual map style table of contents.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "The Adventure",
+            "type": "string"
+          },
+          "stops": {
+            "default": [
+              {
+                "num": "01",
+                "label": "Our Why"
+              },
+              {
+                "num": "02",
+                "label": "The Crew"
+              },
+              {
+                "num": "03",
+                "label": "Big Wins"
+              },
+              {
+                "num": "04",
+                "label": "Stories"
+              },
+              {
+                "num": "05",
+                "label": "Join Us"
+              }
+            ],
+            "minItems": 5,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "num": {
+                  "default": "1",
+                  "type": "string"
+                },
+                "label": {
+                  "default": "Start",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "num",
+                "label"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "stops"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "creative-vibrant:vibrant-letter",
+      "name": "03. Vibrant Founder Letter",
+      "description": "Zine style interview layout.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "headline": {
+            "default": "WE ARE JUST GETTING STARTED",
+            "type": "string"
+          },
+          "quote": {
+            "default": "Creativity isn't just about art; it's about solving the world's toughest problems in new ways.",
+            "type": "string",
+            "maxLength": 200
+          },
+          "body": {
+            "default": "This year has been a rollercoaster of breakthroughs. We challenged the status quo, broke a few rules, and built something truly meaningful for our community...",
+            "type": "string",
+            "maxLength": 800
+          },
+          "founder": {
+            "default": "Mia K.",
+            "type": "string"
+          },
+          "image": {
+            "default": {
+              "__image_url__": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+              "__image_prompt__": "cool creative person portrait colorful"
+            },
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Prompt",
+                "default": "cool creative person portrait colorful",
+                "type": "string"
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "headline",
+          "quote",
+          "body",
+          "founder",
+          "image"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "creative-vibrant:vibrant-team",
+      "name": "04. Vibrant Crew",
+      "description": "Polaroid style team page.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Meet the Misfits",
+            "type": "string"
+          },
+          "team": {
+            "default": [
+              {
+                "name": "Leo",
+                "role": "Design Wizard"
+              },
+              {
+                "name": "Zoe",
+                "role": "Code Ninja"
+              },
+              {
+                "name": "Max",
+                "role": "Hype Beast"
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "default": "Name",
+                  "type": "string"
+                },
+                "role": {
+                  "default": "Superpower",
+                  "type": "string"
+                },
+                "image": {
+                  "default": {
+                    "__image_url__": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg"
+                  },
+                  "type": "object",
+                  "properties": {
+                    "__image_url__": {
+                      "description": "URL",
+                      "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "__image_url__"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "name",
+                "role",
+                "image"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "team"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "creative-vibrant:vibrant-impact",
+      "name": "05. Vibrant Impact Bubbles",
+      "description": "Bubble style statistics.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Making Waves",
+            "type": "string"
+          },
+          "stats": {
+            "default": [
+              {
+                "val": "10K+",
+                "label": "Trees Planted",
+                "color": "purple"
+              },
+              {
+                "val": "$5M",
+                "label": "Donated",
+                "color": "yellow"
+              },
+              {
+                "val": "500",
+                "label": "Workshops",
+                "color": "pink"
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "val": {
+                  "default": "50K",
+                  "type": "string"
+                },
+                "label": {
+                  "default": "Lives Touched",
+                  "type": "string"
+                },
+                "color": {
+                  "default": "pink",
+                  "type": "string",
+                  "enum": [
+                    "pink",
+                    "purple",
+                    "yellow"
+                  ]
+                }
+              },
+              "required": [
+                "val",
+                "label",
+                "color"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "stats"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "creative-vibrant:vibrant-story",
+      "name": "06. Vibrant Our Story",
+      "description": "Text heavy layout with brutalist elements.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "heading": {
+            "default": "HOW IT STARTED",
+            "type": "string"
+          },
+          "paragraph1": {
+            "default": "It began in a garage with nothing but a laptop and a dream. We wanted to disrupt the industry...",
+            "type": "string",
+            "maxLength": 400
+          },
+          "paragraph2": {
+            "default": "Fast forward to today, we are a global movement. But we never lost that punk spirit.",
+            "type": "string",
+            "maxLength": 400
+          },
+          "tag": {
+            "default": "EST. 2020",
+            "type": "string"
+          }
+        },
+        "required": [
+          "heading",
+          "paragraph1",
+          "paragraph2",
+          "tag"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "creative-vibrant:vibrant-vision",
+      "name": "07. Vibrant Vision",
+      "description": "Gradient background with big text.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "vision_statement": {
+            "default": "TO INSPIRE THE NEXT GENERATION OF CREATORS",
+            "type": "string"
+          },
+          "sub_text": {
+            "default": "We believe in a world where everyone has the tools to build their dreams.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "vision_statement",
+          "sub_text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "creative-vibrant:vibrant-gallery",
+      "name": "08. Vibrant Community Gallery",
+      "description": "Photo collage of community events.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "COMMUNITY LOVE",
+            "type": "string"
+          },
+          "images": {
+            "default": [
+              {
+                "url": "https://images.pexels.com/photos/1181438/pexels-photo-1181438.jpeg"
+              },
+              {
+                "url": "https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg"
+              },
+              {
+                "url": "https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg"
+              },
+              {
+                "url": "https://images.pexels.com/photos/3184339/pexels-photo-3184339.jpeg"
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "default": "https://images.pexels.com/photos/1181438/pexels-photo-1181438.jpeg",
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "url"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "images"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "creative-vibrant:vibrant-action",
+      "name": "09. Vibrant Call to Action",
+      "description": "Strong CTA layout.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "headline": {
+            "default": "READY TO JOIN?",
+            "type": "string"
+          },
+          "subtext": {
+            "default": "Don't sit on the sidelines. Be part of the change.",
+            "type": "string"
+          },
+          "button_text": {
+            "default": "SIGN UP NOW",
+            "type": "string"
+          }
+        },
+        "required": [
+          "headline",
+          "subtext",
+          "button_text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "creative-vibrant:vibrant-back",
+      "name": "10. Vibrant Back Cover",
+      "description": "Colorful closing page.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "website": {
+            "default": "www.vibrant-impact.org",
+            "type": "string"
+          },
+          "social": {
+            "default": "@VibrantImpact",
+            "type": "string"
+          }
+        },
+        "required": [
+          "website",
+          "social"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

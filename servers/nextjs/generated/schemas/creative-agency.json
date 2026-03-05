@@ -12,15 +12,18 @@
         "properties": {
           "blob1": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "abstract organic blob shape yellow vector style flat",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -34,15 +37,18 @@
           },
           "blob2": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "abstract organic blob shape teal vector style flat",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -56,12 +62,14 @@
           },
           "title": {
             "description": "Main heading text. Max 10 words",
+            "default": "WE CREATE MAGIC",
             "type": "string",
             "minLength": 5,
             "maxLength": 70
           },
           "sub": {
             "description": "Descriptive text. Max 50 words",
+            "default": "Digital Marketing • Branding • Design",
             "type": "string",
             "minLength": 10,
             "maxLength": 350
@@ -86,21 +94,25 @@
         "properties": {
           "title": {
             "description": "Main heading text. Max 10 words",
+            "default": "MEET THE CREATORS",
             "type": "string",
             "minLength": 5,
             "maxLength": 70
           },
           "p1": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "portrait creative designer glasses colorful background studio",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -114,21 +126,25 @@
           },
           "n1": {
             "description": "Descriptive text. Max 50 words",
+            "default": "Alex - Art Director",
             "type": "string",
             "minLength": 10,
             "maxLength": 350
           },
           "p2": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "portrait young developer smiling diverse",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -142,21 +158,25 @@
           },
           "n2": {
             "description": "Descriptive text. Max 50 words",
+            "default": "Sam - Lead Dev",
             "type": "string",
             "minLength": 10,
             "maxLength": 350
           },
           "p3": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "portrait marketing manager professional casual",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -170,6 +190,7 @@
           },
           "n3": {
             "description": "Descriptive text. Max 50 words",
+            "default": "Jordan - Strategy",
             "type": "string",
             "minLength": 10,
             "maxLength": 350
@@ -197,21 +218,25 @@
         "properties": {
           "title": {
             "description": "Main heading text. Max 10 words",
+            "default": "Recent Work",
             "type": "string",
             "minLength": 5,
             "maxLength": 70
           },
           "w1": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "modern website ui design mockup laptop",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -225,15 +250,18 @@
           },
           "w2": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "branding package identity stationery colorful",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -247,15 +275,18 @@
           },
           "w3": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "mobile app interface iphone mockup dark mode",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -269,15 +300,18 @@
           },
           "w4": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "social media campaign graphics instagram post style",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100

@@ -1,0 +1,835 @@
+{
+  "name": "retail-lifestyle",
+  "ordered": true,
+  "slides": [
+    {
+      "id": "retail-lifestyle:retail-cover",
+      "name": "01. Lifestyle Cover",
+      "description": "Split image with bold typography.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "year": {
+            "default": "2024",
+            "type": "string"
+          },
+          "brand": {
+            "default": "URBAN thread.",
+            "type": "string"
+          },
+          "title": {
+            "default": "Conscious Living Report",
+            "type": "string"
+          },
+          "tagline": {
+            "default": "Style that sustains.",
+            "type": "string"
+          },
+          "bg_image": {
+            "default": {
+              "__image_url__": "https://images.pexels.com/photos/5709661/pexels-photo-5709661.jpeg",
+              "__image_prompt__": "diverse group of friends wearing sustainable fashion"
+            },
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "URL",
+                "default": "https://images.pexels.com/photos/5709661/pexels-photo-5709661.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Prompt",
+                "default": "diverse group of friends wearing sustainable fashion",
+                "type": "string"
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "year",
+          "brand",
+          "title",
+          "tagline",
+          "bg_image"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "retail-lifestyle:retail-manifesto",
+      "name": "02. Brand Manifesto",
+      "description": "Large centered typography.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "heading": {
+            "default": "We believe in...",
+            "type": "string"
+          },
+          "manifesto": {
+            "default": "Creating fashion that respects the people who make it and the planet we share. We are redefining modern luxury through transparency, craft, and circularity.",
+            "type": "string"
+          },
+          "signature_text": {
+            "default": "The Urban Thread Team",
+            "type": "string"
+          }
+        },
+        "required": [
+          "heading",
+          "manifesto",
+          "signature_text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "retail-lifestyle:retail-product",
+      "name": "03. Product Showcase",
+      "description": "Image gallery with text.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "This Season's Heroes",
+            "type": "string"
+          },
+          "p1_name": {
+            "default": "The Recycled Coat",
+            "type": "string"
+          },
+          "p1_img": {
+            "default": "https://images.pexels.com/photos/837140/pexels-photo-837140.jpeg",
+            "type": "string",
+            "format": "uri"
+          },
+          "p2_name": {
+            "default": "Organic Denim",
+            "type": "string"
+          },
+          "p2_img": {
+            "default": "https://images.pexels.com/photos/52518/jeans-pants-blue-shop-52518.jpeg",
+            "type": "string",
+            "format": "uri"
+          },
+          "p3_name": {
+            "default": "Vegan Leather",
+            "type": "string"
+          },
+          "p3_img": {
+            "default": "https://images.pexels.com/photos/1036623/pexels-photo-1036623.jpeg",
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "title",
+          "p1_name",
+          "p1_img",
+          "p2_name",
+          "p2_img",
+          "p3_name",
+          "p3_img"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "retail-lifestyle:retail-material",
+      "name": "04. Material Innovation",
+      "description": "Collage for fabric tech.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Material Matters",
+            "type": "string"
+          },
+          "description": {
+            "default": "We're phasing out virgin polyester. Meet our new sustainable heroes.",
+            "type": "string"
+          },
+          "tech1": {
+            "default": "Mushroom Leather (Mylo)",
+            "type": "string"
+          },
+          "tech2": {
+            "default": "Recycled Ocean Plastic",
+            "type": "string"
+          },
+          "tech3": {
+            "default": "Organic Cotton",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "description",
+          "tech1",
+          "tech2",
+          "tech3"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "retail-lifestyle:retail-genz",
+      "name": "05. Gen Z Consumers",
+      "description": "Infographic for target audience.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Capturing Gen Z",
+            "type": "string"
+          },
+          "stat_1": {
+            "default": "75%",
+            "type": "string"
+          },
+          "desc_1": {
+            "default": "Prioritize sustainability over brand name.",
+            "type": "string"
+          },
+          "stat_2": {
+            "default": "3x",
+            "type": "string"
+          },
+          "desc_2": {
+            "default": "More likely to buy second-hand.",
+            "type": "string"
+          },
+          "bg_color": {
+            "default": "#fbcfe8",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "stat_1",
+          "desc_1",
+          "stat_2",
+          "desc_2",
+          "bg_color"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "retail-lifestyle:retail-omni",
+      "name": "06. Omnichannel Sales",
+      "description": "Stacked bar for sales channels.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Sales by Channel",
+            "type": "string"
+          },
+          "data": {
+            "default": [
+              {
+                "year": "2020",
+                "store": 40,
+                "online": 60
+              },
+              {
+                "year": "2021",
+                "store": 30,
+                "online": 70
+              },
+              {
+                "year": "2022",
+                "store": 45,
+                "online": 55
+              },
+              {
+                "year": "2023",
+                "store": 50,
+                "online": 50
+              },
+              {
+                "year": "2024",
+                "store": 55,
+                "online": 45
+              }
+            ],
+            "minItems": 5,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "year": {
+                  "type": "string"
+                },
+                "store": {
+                  "type": "number"
+                },
+                "online": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "year",
+                "store",
+                "online"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "data"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "retail-lifestyle:retail-social",
+      "name": "07. Social Media Reach",
+      "description": "iPhone mockups with stats.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Community & Culture",
+            "type": "string"
+          },
+          "followers": {
+            "default": "2.5M",
+            "type": "string"
+          },
+          "platform": {
+            "default": "Instagram & TikTok",
+            "type": "string"
+          },
+          "hashtag": {
+            "default": "#UrbanThriftFlip",
+            "type": "string"
+          },
+          "posts": {
+            "default": "150k+ User Posts",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "followers",
+          "platform",
+          "hashtag",
+          "posts"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "retail-lifestyle:retail-circular",
+      "name": "08. Circular Economy",
+      "description": "Process chart for resale.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Refashioned Loop",
+            "type": "string"
+          },
+          "steps": {
+            "default": [
+              "Buy It",
+              "Love It",
+              "Return It",
+              "Resell / Recycle"
+            ],
+            "minItems": 4,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "steps"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "retail-lifestyle:retail-trace",
+      "name": "09. Transparent Supply Chain",
+      "description": "Map focusing on makers.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Who Made My Clothes?",
+            "type": "string"
+          },
+          "fact": {
+            "default": "100% of our Tier 1 factories are published online with full audit reports.",
+            "type": "string"
+          },
+          "makers": {
+            "default": [
+              "Organic Cotton / India",
+              "Weaving Mill / Portugal",
+              "Assembly / Vietnam"
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "fact",
+          "makers"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "retail-lifestyle:retail-fairtrade",
+      "name": "10. Fair Trade Impact",
+      "description": "Split screen text and list.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Fair Trade Certified",
+            "type": "string"
+          },
+          "logo_url": {
+            "default": "https://upload.wikimedia.org/wikipedia/commons/4/41/Fairtrade-logo.svg",
+            "type": "string"
+          },
+          "benefits": {
+            "default": [
+              "Guaranteed Minimum Price for Farmers",
+              "Community Development Premiums",
+              "No Child or Forced Labor"
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "logo_url",
+          "benefits"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "retail-lifestyle:retail-store",
+      "name": "11. Store Concept",
+      "description": "Photo grid for retail interior.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "The New Store Experience",
+            "type": "string"
+          },
+          "description": {
+            "default": "Designed with recycled materials, community spaces, and zero-waste refill stations.",
+            "type": "string"
+          },
+          "img1": {
+            "default": "https://images.pexels.com/photos/1036857/pexels-photo-1036857.jpeg",
+            "type": "string",
+            "format": "uri"
+          },
+          "img2": {
+            "default": "https://images.pexels.com/photos/264507/pexels-photo-264507.jpeg",
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "title",
+          "description",
+          "img1",
+          "img2"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "retail-lifestyle:retail-app",
+      "name": "12. Loyalty App",
+      "description": "Phone mockup with growth stats.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Digital Membership",
+            "type": "string"
+          },
+          "users": {
+            "default": "1.2M",
+            "type": "string"
+          },
+          "active_rate": {
+            "default": "65%",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "users",
+          "active_rate"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "retail-lifestyle:retail-packaging",
+      "name": "13. Packaging",
+      "description": "Before and after illustration.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Unboxing Better",
+            "type": "string"
+          },
+          "old": {
+            "default": "Plastic Polybags",
+            "type": "string"
+          },
+          "nnew": {
+            "default": "Compostable Cassava",
+            "type": "string"
+          },
+          "reduction": {
+            "default": "-40 Tons of Plastic",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "old",
+          "nnew",
+          "reduction"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "retail-lifestyle:retail-inclusion",
+      "name": "14. Inclusive Workplace",
+      "description": "Photo grid of diverse team.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Everyone is Welcome",
+            "type": "string"
+          },
+          "stat": {
+            "default": "50%",
+            "type": "string"
+          },
+          "label": {
+            "default": "BIPOC Representation in HQ",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "stat",
+          "label"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "retail-lifestyle:retail-volunteer",
+      "name": "15. Volunteering",
+      "description": "Scribble effect with photos.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Giving Back Days",
+            "type": "string"
+          },
+          "hours": {
+            "default": "5,000+",
+            "type": "string"
+          },
+          "label": {
+            "default": "Employee Volunteer Hours",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "hours",
+          "label"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "retail-lifestyle:retail-cruelty",
+      "name": "16. Cruelty Free",
+      "description": "Cute animal icon style.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Forever Cruelty Free",
+            "type": "string"
+          },
+          "labels": {
+            "default": [
+              "PETA Approved",
+              "Leaping Bunny Certified",
+              "100% Vegan Materials"
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "labels"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "retail-lifestyle:retail-water",
+      "name": "17. Water Savings",
+      "description": "Water drop chart.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Water Impact",
+            "type": "string"
+          },
+          "data": {
+            "default": [
+              {
+                "year": "2020",
+                "saved": 100
+              },
+              {
+                "year": "2021",
+                "saved": 250
+              },
+              {
+                "year": "2022",
+                "saved": 400
+              },
+              {
+                "year": "2023",
+                "saved": 650
+              },
+              {
+                "year": "2024",
+                "saved": 900
+              }
+            ],
+            "minItems": 5,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "year": {
+                  "type": "string"
+                },
+                "saved": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "year",
+                "saved"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "data"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "retail-lifestyle:retail-sales",
+      "name": "18. Sales Mix",
+      "description": "Donut chart for categories.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "What You Loved",
+            "type": "string"
+          },
+          "data": {
+            "default": [
+              {
+                "name": "Apparel",
+                "value": 45,
+                "color": "#c2410c"
+              },
+              {
+                "name": "Accessories",
+                "value": 25,
+                "color": "#fb923c"
+              },
+              {
+                "name": "Home",
+                "value": 20,
+                "color": "#fcd34d"
+              },
+              {
+                "name": "Beauty",
+                "value": 10,
+                "color": "#a8a29e"
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                },
+                "color": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "value",
+                "color"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "data"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "retail-lifestyle:retail-future",
+      "name": "19. Future Collection",
+      "description": "Teaser for upcoming season.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "default": "Coming 2025: Desert Drift",
+            "type": "string"
+          },
+          "description": {
+            "default": "Inspired by arid landscapes and resilient flora. 100% natural dyes.",
+            "type": "string"
+          },
+          "bg_image": {
+            "default": "https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg",
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "title",
+          "description",
+          "bg_image"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "retail-lifestyle:retail-back",
+      "name": "20. Back Cover",
+      "description": "Social handles and QR.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "brand": {
+            "default": "URBAN thread.",
+            "type": "string"
+          },
+          "cta": {
+            "default": "Join the Movement",
+            "type": "string"
+          },
+          "handle": {
+            "default": "@urbanthread",
+            "type": "string"
+          },
+          "web": {
+            "default": "urbanthread.com",
+            "type": "string"
+          }
+        },
+        "required": [
+          "brand",
+          "cta",
+          "handle",
+          "web"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

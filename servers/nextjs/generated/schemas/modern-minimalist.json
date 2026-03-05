@@ -1,7 +1,160 @@
 {
   "name": "modern-minimalist",
-  "ordered": false,
+  "ordered": true,
   "slides": [
+    {
+      "id": "modern-minimalist:minimal-cover",
+      "name": "1. Minimalist Cover",
+      "description": "Clean, bold typography cover for modern reports.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "year": {
+            "description": "Main heading text. Max 10 words",
+            "default": "2024",
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 70
+          },
+          "title": {
+            "description": "Main heading text. Max 10 words",
+            "default": "ANNUAL ENVIRONMENTAL IMPACT",
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 70
+          },
+          "subtitle": {
+            "description": "Descriptive text. Max 50 words",
+            "default": "Transparency & Action - Sustainable Development",
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 350
+          },
+          "accent_image": {
+            "description": "Image with URL and prompt",
+            "default": {
+              "__image_url__": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+              "__image_prompt__": "minimalist abstract white architecture blue sky"
+            },
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Image generation prompt",
+                "default": "minimalist abstract white architecture blue sky",
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 100
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "year",
+          "title",
+          "subtitle",
+          "accent_image"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "modern-minimalist:minimal-toc",
+      "name": "2. Table of Contents",
+      "description": "Clean, numbered list for report sections.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "description": "Main heading text.",
+            "default": "Table of Contents",
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 40
+          },
+          "chapters": {
+            "description": "List of chapters",
+            "default": [
+              {
+                "number": "01",
+                "title": "Executive Summary",
+                "description": "Message from our CEO and 2024 overview."
+              },
+              {
+                "number": "02",
+                "title": "Environmental Impact",
+                "description": "Carbon footprint reduction and energy efficiency."
+              },
+              {
+                "number": "03",
+                "title": "Social Responsibility",
+                "description": "Community engagement and employee welfare."
+              },
+              {
+                "number": "04",
+                "title": "Governance",
+                "description": "Ethical standards and board structure."
+              },
+              {
+                "number": "05",
+                "title": "Future Outlook",
+                "description": "Goals and roadmap for 2025 and beyond."
+              }
+            ],
+            "minItems": 1,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "number": {
+                  "description": "Chapter number",
+                  "default": "01",
+                  "type": "string"
+                },
+                "title": {
+                  "description": "Chapter title",
+                  "default": "Chapter Title",
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 50
+                },
+                "description": {
+                  "description": "Chapter description",
+                  "default": "Brief description of the chapter content.",
+                  "type": "string",
+                  "minLength": 5,
+                  "maxLength": 100
+                }
+              },
+              "required": [
+                "number",
+                "title",
+                "description"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "title",
+          "chapters"
+        ],
+        "additionalProperties": false
+      }
+    },
     {
       "id": "modern-minimalist:minimal-content",
       "name": "3. Executive Letter",
@@ -12,33 +165,661 @@
         "properties": {
           "msg_title": {
             "description": "Main heading text. Max 10 words",
+            "default": "A Letter from Our CEO",
             "type": "string",
             "minLength": 5,
             "maxLength": 70
           },
           "msg_body": {
             "description": "Descriptive text. Max 300 words",
+            "default": "Sustainability is not just a buzzword for us. It is the cornerstone of our business strategy...",
             "type": "string",
             "minLength": 10,
             "maxLength": 2100
           },
           "signature": {
             "description": "Descriptive text. Max 50 words",
+            "default": "– John Doe, CEO",
             "type": "string",
             "minLength": 10,
             "maxLength": 350
           },
           "portrait": {
             "description": "Image with URL and prompt",
+            "default": {
+              "__image_url__": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+              "__image_prompt__": "professional CEO portrait grey background minimalist"
+            },
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "professional CEO portrait grey background minimalist",
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 100
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "msg_title",
+          "msg_body",
+          "signature",
+          "portrait"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "modern-minimalist:minimal-team",
+      "name": "3. Leadership Team",
+      "description": "Grid layout for team members with photos.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "section_title": {
+            "description": "Section heading.",
+            "default": "Our Leadership Team",
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 50
+          },
+          "team_members": {
+            "description": "List of team members",
+            "default": [
+              {
+                "name": "Jane Doe",
+                "role": "CEO",
+                "image": {
+                  "__image_url__": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                  "__image_prompt__": "woman professional headshot smiling"
+                }
+              },
+              {
+                "name": "John Smith",
+                "role": "CTO",
+                "image": {
+                  "__image_url__": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                  "__image_prompt__": "man professional headshot glasses"
+                }
+              },
+              {
+                "name": "Emily Chen",
+                "role": "COO",
+                "image": {
+                  "__image_url__": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                  "__image_prompt__": "woman professional headshot business attire"
+                }
+              },
+              {
+                "name": "Michael Wong",
+                "role": "CFO",
+                "image": {
+                  "__image_url__": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                  "__image_prompt__": "man professional headshot suit"
+                }
+              }
+            ],
+            "minItems": 1,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "description": "Member name",
+                  "default": "Name",
+                  "type": "string",
+                  "minLength": 2,
+                  "maxLength": 30
+                },
+                "role": {
+                  "description": "Member role",
+                  "default": "Role",
+                  "type": "string",
+                  "minLength": 2,
+                  "maxLength": 50
+                },
+                "image": {
+                  "description": "Member photo",
+                  "default": {
+                    "__image_url__": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                    "__image_prompt__": "professional headshot portrait"
+                  },
+                  "type": "object",
+                  "properties": {
+                    "__image_url__": {
+                      "description": "Photo URL",
+                      "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "__image_prompt__": {
+                      "description": "Photo prompt",
+                      "default": "professional headshot portrait",
+                      "type": "string",
+                      "minLength": 5,
+                      "maxLength": 50
+                    }
+                  },
+                  "required": [
+                    "__image_url__",
+                    "__image_prompt__"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "name",
+                "role",
+                "image"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "section_title",
+          "team_members"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "modern-minimalist:minimal-strategy",
+      "name": "4. ESG Strategy",
+      "description": "Three column layout for strategy pillars.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "strategy_title": {
+            "description": "Main heading text.",
+            "default": "Our ESG Strategy",
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 60
+          },
+          "pillars": {
+            "description": "List of 3 strategy pillars",
+            "default": [
+              {
+                "title": "Environmental",
+                "description": "Committed to net-zero emissions by 2050 through renewable energy adoption and waste reduction initiatives."
+              },
+              {
+                "title": "Social",
+                "description": "Fostering inclusive growth, ensuring fair labor practices, and supporting community development programs."
+              },
+              {
+                "title": "Governance",
+                "description": "Upholding the highest standards of ethics, transparency, and accountability in all our operations."
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "description": "Pillar title",
+                  "default": "Pillar",
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 30
+                },
+                "description": {
+                  "description": "Pillar description",
+                  "default": "Description of this strategic pillar.",
+                  "type": "string",
+                  "minLength": 10,
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "title",
+                "description"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "strategy_title",
+          "pillars"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "modern-minimalist:minimal-stats",
+      "name": "4. Impact by Numbers",
+      "description": "Large numbers layout without frames.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "stat_title": {
+            "description": "Main heading text. Max 10 words",
+            "default": "IMPACT BY NUMBERS",
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 70
+          },
+          "metrics_list": {
+            "description": "Key metrics to display",
+            "default": [
+              {
+                "value": "100%",
+                "label": "RENEWABLE",
+                "description": "Global energy usage"
+              },
+              {
+                "value": "0",
+                "label": "WASTE",
+                "description": "To landfill since 2020"
+              },
+              {
+                "value": "5M",
+                "label": "PLANTED",
+                "description": "Trees in urban areas"
+              }
+            ],
+            "minItems": 1,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "description": "Metric value",
+                  "default": "100",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10
+                },
+                "label": {
+                  "description": "Metric label",
+                  "default": "Label",
+                  "type": "string",
+                  "minLength": 2,
+                  "maxLength": 20
+                },
+                "description": {
+                  "description": "Metric description",
+                  "default": "",
+                  "type": "string",
+                  "maxLength": 100
+                }
+              },
+              "required": [
+                "value",
+                "label",
+                "description"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "stat_title",
+          "metrics_list"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "modern-minimalist:minimal-charts",
+      "name": "5. Data Visualization",
+      "description": "Rich data visualization with multiple charts.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "page_title": {
+            "description": "Main heading text.",
+            "default": "Sustainability Performance",
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 70
+          },
+          "chart_1_title": {
+            "description": "Title for left chart",
+            "default": "CO2 Emissions Reduction (Tons)",
+            "type": "string"
+          },
+          "chart_1_data": {
+            "description": "Data for bar chart",
+            "default": [
+              {
+                "name": "2020",
+                "value": 5000
+              },
+              {
+                "name": "2021",
+                "value": 4200
+              },
+              {
+                "name": "2022",
+                "value": 3500
+              },
+              {
+                "name": "2023",
+                "value": 2800
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "default": "2020",
+                  "type": "string"
+                },
+                "value": {
+                  "default": 100,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "name",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "chart_2_title": {
+            "description": "Title for right chart",
+            "default": "Renewable Energy Usage (%)",
+            "type": "string"
+          },
+          "chart_2_data": {
+            "description": "Data for area chart",
+            "default": [
+              {
+                "name": "Q1",
+                "value": 20
+              },
+              {
+                "name": "Q2",
+                "value": 35
+              },
+              {
+                "name": "Q3",
+                "value": 50
+              },
+              {
+                "name": "Q4",
+                "value": 65
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "default": "Q1",
+                  "type": "string"
+                },
+                "value": {
+                  "default": 20,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "name",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "page_title",
+          "chart_1_title",
+          "chart_1_data",
+          "chart_2_title",
+          "chart_2_data"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "modern-minimalist:minimal-image-text",
+      "name": "7. Full Image with Text",
+      "description": "Impactful full-screen image with overlay text.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "bg_image": {
+            "description": "Background image",
+            "default": {
+              "__image_url__": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+              "__image_prompt__": "nature landscape wide angle"
+            },
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "Background URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Image prompt",
+                "default": "nature landscape wide angle",
+                "type": "string",
+                "minLength": 5,
+                "maxLength": 50
+              }
+            },
+            "required": [
+              "__image_url__",
+              "__image_prompt__"
+            ],
+            "additionalProperties": false
+          },
+          "heading": {
+            "description": "Overlay heading.",
+            "default": "Building a Greener Future",
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 50
+          },
+          "text_content": {
+            "description": "Overlay description text.",
+            "default": "We are dedicated to sustainable practices that protect our planet for future generations. Join us on this journey.",
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 250
+          }
+        },
+        "required": [
+          "bg_image",
+          "heading",
+          "text_content"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "modern-minimalist:minimal-grid-text",
+      "name": "8. Key Initiatives",
+      "description": "Grid layout for text-heavy content.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "page_heading": {
+            "description": "Page heading.",
+            "default": "Key Initiatives 2024",
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 50
+          },
+          "initiatives": {
+            "description": "List of key initiatives",
+            "default": [
+              {
+                "title": "Supply Chain Optimization",
+                "content": "Working closely with suppliers to reduce carbon footprint in logistics and ensuring ethical sourcing of raw materials."
+              },
+              {
+                "title": "Waste Reduction Program",
+                "content": "Implemented a zero-waste policy in all corporate offices, achieving a 90% diversion rate from landfills."
+              },
+              {
+                "title": "Community Outreach",
+                "content": "Partnered with local NGOs to support education and environmental awareness programs in underserved communities."
+              },
+              {
+                "title": "Green Energy Transition",
+                "content": "Transitioned 80% of our global operations to renewable energy sources, aiming for 100% by 2025."
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "description": "Initiative title",
+                  "default": "Initiative Title",
+                  "type": "string",
+                  "minLength": 5,
+                  "maxLength": 40
+                },
+                "content": {
+                  "description": "Initiative description",
+                  "default": "Detailed description of this initiative. Explain the goals, actions taken, and the results achieved.",
+                  "type": "string",
+                  "minLength": 20,
+                  "maxLength": 300
+                }
+              },
+              "required": [
+                "title",
+                "content"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "page_heading",
+          "initiatives"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "modern-minimalist:minimal-back-cover",
+      "name": "6. Back Cover",
+      "description": "Simple closing page with contact information.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "title": {
+            "description": "Main closing text.",
+            "default": "Thank You",
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 40
+          },
+          "company_name": {
+            "description": "Company name.",
+            "default": "Modern Corp Inc.",
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 50
+          },
+          "website": {
+            "description": "Website URL.",
+            "default": "https://www.moderncorp.com",
+            "type": "string",
+            "format": "uri"
+          },
+          "contact_email": {
+            "description": "Contact email.",
+            "default": "contact@moderncorp.com",
+            "type": "string",
+            "format": "email",
+            "pattern": "^(?!\\.)(?!.*\\.\\.)([A-Za-z0-9_'+\\-\\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+          }
+        },
+        "required": [
+          "title",
+          "company_name",
+          "website",
+          "contact_email"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "modern-minimalist:minimal-content",
+      "name": "3. Executive Letter",
+      "description": "Content heavy layout with signature style.",
+      "json_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "msg_title": {
+            "description": "Main heading text. Max 10 words",
+            "default": "A Letter from Our CEO",
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 70
+          },
+          "msg_body": {
+            "description": "Descriptive text. Max 200 words",
+            "default": "Sustainability is not just a buzzword for us...",
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 1400
+          },
+          "signature": {
+            "description": "Descriptive text. Max 50 words",
+            "default": "– John Doe, CEO",
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 350
+          },
+          "portrait": {
+            "description": "Image with URL and prompt",
+            "default": {},
+            "type": "object",
+            "properties": {
+              "__image_url__": {
+                "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+                "type": "string",
+                "format": "uri"
+              },
+              "__image_prompt__": {
+                "description": "Image generation prompt",
+                "default": "professional CEO portrait grey background minimalist",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -70,33 +851,39 @@
         "properties": {
           "year": {
             "description": "Main heading text. Max 10 words",
+            "default": "2024",
             "type": "string",
             "minLength": 5,
             "maxLength": 70
           },
           "title": {
-            "description": "Main heading text. Max 10 words",
+            "description": "Main heading text. Max 12 words",
+            "default": "ANNUAL ENVIRONMENTAL IMPACT",
             "type": "string",
             "minLength": 5,
-            "maxLength": 70
+            "maxLength": 84
           },
           "subtitle": {
-            "description": "Descriptive text. Max 50 words",
+            "description": "Descriptive text. Max 20 words",
+            "default": "Transparency & Action - Sustainable Development",
             "type": "string",
             "minLength": 10,
-            "maxLength": 350
+            "maxLength": 140
           },
           "accent_image": {
             "description": "Image with URL and prompt",
+            "default": {},
             "type": "object",
             "properties": {
               "__image_url__": {
                 "description": "Image URL",
+                "default": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
                 "type": "string",
                 "format": "uri"
               },
               "__image_prompt__": {
                 "description": "Image generation prompt",
+                "default": "minimalist abstract white architecture blue sky",
                 "type": "string",
                 "minLength": 10,
                 "maxLength": 100
@@ -128,12 +915,30 @@
         "properties": {
           "stat_title": {
             "description": "Main heading text. Max 10 words",
+            "default": "IMPACT BY NUMBERS",
             "type": "string",
             "minLength": 5,
             "maxLength": 70
           },
           "metrics_list": {
             "description": "Key metrics to display",
+            "default": [
+              {
+                "value": "100%",
+                "label": "RENEWABLE",
+                "description": "Global energy usage"
+              },
+              {
+                "value": "0",
+                "label": "WASTE",
+                "description": "To landfill since 2020"
+              },
+              {
+                "value": "5M",
+                "label": "PLANTED",
+                "description": "Trees in urban areas"
+              }
+            ],
             "minItems": 1,
             "maxItems": 3,
             "type": "array",
@@ -142,18 +947,21 @@
               "properties": {
                 "value": {
                   "description": "Metric value",
+                  "default": "100",
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 10
                 },
                 "label": {
                   "description": "Metric label",
+                  "default": "Label",
                   "type": "string",
                   "minLength": 2,
                   "maxLength": 20
                 },
                 "description": {
                   "description": "Metric description",
+                  "default": "",
                   "type": "string",
                   "maxLength": 100
                 }
